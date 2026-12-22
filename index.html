@@ -435,6 +435,8 @@ svg.art{overflow:visible}
 .gamefield .opt.hint{outline:5px solid #ffd43b;outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .chips .chip{background:#fff3bf;border-radius:12px;padding:6px 12px;font-weight:800;font-size:clamp(18px,2.8vh,24px);box-shadow:0 3px 0 #ffe066}
+.subj .mv,.unit .mv,.pill .mv,.shelf .mv,.shelfall .mv{animation:none!important}
+.gamefield .opt.bal{text-shadow:0 2px 3px rgba(0,0,0,.55)}
 
 </style>
 </head>
@@ -2030,7 +2032,7 @@ function xSteps(){
   return {key:name,art:pic,caption:cap(name),prompt:`<div class="sentence small">First: ${st[i]}.</div>`,q:"What comes right after this?",speak:EN(`${name}. ${st[i]}. What comes right after this?`),opts:shuffle([ans].concat(wr)).map(x=>({html:L(x),txt:x,ok:x===ans,cls:"word1"})),grid:"c1",learn:learnEN(pic,st.map(x=>x===ans?`<b>${x}</b>`:x).join(" → "))};
 }
 /* picture reading: our own scenes built from the game's drawings */
-const put=(n,x,y,s)=>D[n]?`<g transform="translate(${x} ${y}) scale(${(s/120).toFixed(3)})">${D[n]}</g>`:"";
+const put=(n,x,y,s)=>D[n]?`<g transform="translate(${x} ${y}) scale(${(s/120).toFixed(3)})"><g class="m-${MOTION[n]||"pop"}"><g class="mv" style="transform-box:fill-box;transform-origin:center">${D[n]}</g></g></g>`:"";
 const SCENES=[
  {name:"In the park",bg:`<rect width="400" height="220" fill="#d0ebff"/><rect y="150" width="400" height="70" fill="#8ce99a"/>`,
   items:[["sun",320,10,60],["kite",200,6,60],["tree",10,60,140],["bird",40,40,44],["girl",150,110,100],["ball",250,170,46],["flower",320,150,64]],
