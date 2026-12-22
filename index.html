@@ -226,6 +226,52 @@ main{flex:1 1 auto;min-height:0;display:grid;gap:10px;padding:0 10px 10px;
 .live.power .h-whole{animation:powerB .9s ease-in-out infinite}.live.power .h-armL{transform:rotate(120deg)}.live.power .h-armR{transform:rotate(-120deg)}
 @keyframes powerB{0%,100%{filter:drop-shadow(0 0 0 #ffd43b)}50%{filter:drop-shadow(0 0 14px #ffd43b);transform:scale(1.04)}}
 .autonote{height:0}
+/* v4.4: big stars, prizes, livelier characters, speed button */
+.bigstars{display:flex;justify-content:center;gap:4px;margin:6px 0 2px}
+.bigstars .bigstar:nth-child(2){transform:translateY(-14px)}
+.bigstar{opacity:0;animation:starPop .7s cubic-bezier(.3,1.6,.5,1) forwards;filter:drop-shadow(0 6px 0 rgba(232,164,0,.25))}
+.bigstars .bigstar:nth-child(2){animation-name:starPop2}
+@keyframes starPop{0%{opacity:0;transform:scale(.2) rotate(-60deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes starPop2{0%{opacity:0;transform:translateY(-14px) scale(.2) rotate(60deg)}100%{opacity:1;transform:translateY(-14px) scale(1.12) rotate(0)}}
+.result .score{font-size:20px;font-weight:800;margin-bottom:6px}
+.shelf{margin-top:10px;background:#fff8e1;border-radius:16px;padding:6px 10px}.shelf small{font-weight:800;color:#b08900}.shelf div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.shelfall{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:10px 0}
+#prizePill{cursor:pointer;border:0}
+.modal.prize{background:rgba(40,20,70,.6)}
+.prizecard{position:relative;background:linear-gradient(180deg,#fff7e0,#ffe3f1);border-radius:32px;padding:18px 18px 22px;width:min(440px,94vw);text-align:center;overflow:hidden;box-shadow:0 12px 0 rgba(0,0,0,.15);animation:pop .4s}
+.prizecard h2{margin:0;font-size:26px;color:#c2255c}
+.prizecard .won{font-size:22px;font-weight:900;color:#5f3dc4;margin:6px 0 12px;opacity:0;animation:fadeIn .4s 1.4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.pstage{position:relative;height:240px;display:grid;place-items:center}
+.rays{position:absolute;width:260px;height:260px;border-radius:50%;background:repeating-conic-gradient(#fff3bf 0 12deg,transparent 12deg 24deg);opacity:.7;animation:rays 6s linear infinite;z-index:0}
+@keyframes rays{to{transform:rotate(360deg)}}
+.treat{position:relative;z-index:1;animation:treatIn 1.1s cubic-bezier(.3,1.5,.5,1) both,floaty 2.4s 1.1s ease-in-out infinite}
+@keyframes treatIn{0%{transform:scale(0) rotate(-200deg)}100%{transform:scale(1) rotate(0)}}
+.giftwrap{position:relative;width:190px;height:230px;z-index:1}
+.giftwrap>div{position:absolute;left:0;right:0}
+.giftwrap .box{bottom:0;animation:shake .18s 4 .1s}
+.giftwrap .lid{bottom:0;animation:shake .18s 4 .1s,lidOff .7s .85s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes lidOff{to{transform:translate(70px,-150px) rotate(40deg);opacity:0}}
+.giftwrap .toy{bottom:30px;display:grid;place-items:center;transform:translateY(60px) scale(.3);opacity:0;animation:toyUp .8s 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes toyUp{to{transform:translateY(-40px) scale(1);opacity:1}}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:confFall 2s ease-in forwards}
+@keyframes confFall{to{transform:translateY(520px) rotate(720deg)}}
+.pow{position:absolute;z-index:3;pointer-events:none;transform:scale(0)}
+.pow.go{animation:powGo .7s ease-out forwards}
+@keyframes powGo{0%{transform:scale(0) rotate(-20deg);opacity:1}40%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:0}}
+.live .h-eyes{transform-origin:80px 56px;animation:blink 3.6s infinite}
+.live.dash .h-whole{animation:dash 1.4s ease-in-out}
+@keyframes dash{0%,100%{transform:translateX(0)}30%{transform:translateX(-26px) skewX(8deg)}70%{transform:translateX(26px) skewX(-8deg)}}
+.live.dash .h-legL{animation:runL .2s linear infinite alternate}.live.dash .h-legR{animation:runL .2s linear infinite alternate-reverse}
+.live .h-cape{animation:cape 1.1s ease-in-out infinite}
+.ele .e-earL{transform-origin:46px 70px;animation:earL 1.4s ease-in-out infinite}.ele .e-earR{transform-origin:94px 70px;animation:earR 1.4s ease-in-out infinite}
+@keyframes earL{50%{transform:rotate(-12deg) scaleX(1.06)}}@keyframes earR{50%{transform:rotate(12deg) scaleX(1.06)}}
+.ele .e-trunk{transform-origin:70px 84px;animation:trunk 2s ease-in-out infinite}@keyframes trunk{50%{transform:rotate(9deg)}}
+.blive.wave.ele .e-trunk{animation:trunkUp .5s ease-in-out infinite alternate}@keyframes trunkUp{to{transform:rotate(-55deg)}}
+.speed{width:46px;height:46px;border-radius:14px;background:#efeaff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.speed small{font-size:9px;font-weight:800;color:#7a6fd0}.speed b{font-size:10.5px;color:#4b3fc4}
+@media (prefers-reduced-motion:reduce){.rays,.treat,.giftwrap *,.confetti i{animation:none!important;opacity:1!important;transform:none!important}}
 
 </style>
 </head>
@@ -238,6 +284,7 @@ main{flex:1 1 auto;min-height:0;display:grid;gap:10px;padding:0 10px 10px;
     </div>
     <div class="hbtns">
       <div class="pill"><span id="starIcon"></span><span id="starCount">0</span></div>
+      <button class="pill btn" id="prizePill" aria-label="My prizes"><span id="prizeIcon"></span><span id="prizeCount">0</span></button>
       <button class="btn icon" id="btnFull" aria-label="Full screen"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#6c5ce7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="btn icon" id="btnSet" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#6c5ce7" stroke-width="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#6c5ce7" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </div>
@@ -678,18 +725,38 @@ D.calf=`<ellipse cx="62" cy="72" rx="34" ry="20" fill="#fff"/><circle cx="50" cy
 <ellipse cx="28" cy="56" rx="16" ry="14" fill="#fff"/><ellipse cx="20" cy="62" rx="8" ry="6" fill="#ffc9c9"/><circle cx="28" cy="50" r="2.5" fill="#343a40"/><path d="M14 46 l-8 -4 M40 44 l8 -6" fill="none" style="stroke-width:4;stroke-linecap:round"/>`;
 D.chick=`<circle cx="60" cy="72" r="30" fill="#ffe066"/><circle cx="60" cy="40" r="20" fill="#ffe066"/><circle cx="54" cy="36" r="3" fill="#343a40"/><circle cx="68" cy="36" r="3" fill="#343a40"/><path d="M56 44 L60 52 L64 44Z" fill="#ff922b"/>
 <path d="M50 100 l-4 10 M70 100 l4 10" fill="none" style="stroke:#ff922b;stroke-width:4"/><path d="M34 70 Q24 76 34 84" fill="#ffd43b"/>`;
+/* ---------- prizes (v4.4) ---------- */
+D.icecream=`<path d="M40 64 L60 116 L80 64Z" fill="#e8a65d"/><path d="M44 72 L76 72 M48 82 L72 82 M52 92 L68 92 M46 64 L66 110 M74 64 L54 110" fill="none" style="stroke:#c0782f;stroke-width:2"/>
+<circle cx="48" cy="58" r="16" fill="#ff8cc6"/><circle cx="72" cy="58" r="16" fill="#a5e8ff"/><circle cx="60" cy="40" r="17" fill="#fff3bf"/><circle cx="60" cy="20" r="6" fill="#e03131"/><path d="M60 14 q4 -8 10 -8" fill="none" style="stroke:#2f9e44;stroke-width:2.5"/>
+<g class="ns"><circle cx="52" cy="36" r="2" fill="#ff6b6b"/><circle cx="66" cy="44" r="2" fill="#4dabf7"/><circle cx="62" cy="32" r="2" fill="#51cf66"/></g>`;
+D.lollipop=`<path d="M60 70 V116" fill="none" style="stroke:#f1f3f5;stroke-width:7;stroke-linecap:round"/><circle cx="60" cy="46" r="34" fill="#ff6b9d"/>
+<path d="M60 46 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12 a16 16 0 1 1 16 16 a20 20 0 1 1 -20 -20 a24 24 0 1 1 24 24" fill="none" style="stroke:#fff;stroke-width:5"/>
+<path d="M48 78 q12 8 24 0 l-4 8 q-8 4 -16 0z" fill="#4dabf7"/>`;
+D.giftbox=`<rect x="18" y="52" width="84" height="60" rx="6" fill="#845ef7"/><rect x="52" y="52" width="16" height="60" fill="#ffd43b"/><path d="M18 70 H102" fill="none" style="stroke:#6741d9;stroke-width:3"/>`;
+D.giftlid=`<rect x="12" y="38" width="96" height="18" rx="5" fill="#9775fa"/><rect x="52" y="38" width="16" height="18" fill="#ffd43b"/>
+<path d="M60 38 C46 18 30 22 34 32 C38 40 54 38 60 38 C66 38 82 40 86 32 C90 22 74 18 60 38Z" fill="#ffd43b"/>`;
+D.teddy=`<circle cx="34" cy="30" r="13" fill="#b07a4f"/><circle cx="86" cy="30" r="13" fill="#b07a4f"/><circle cx="34" cy="30" r="6" fill="#e9c39b" class="ns"/><circle cx="86" cy="30" r="6" fill="#e9c39b" class="ns"/>
+<ellipse cx="60" cy="88" rx="30" ry="26" fill="#b07a4f"/><ellipse cx="60" cy="92" rx="16" ry="14" fill="#e9c39b"/><circle cx="60" cy="46" r="28" fill="#b07a4f"/><ellipse cx="60" cy="56" rx="12" ry="9" fill="#e9c39b"/>
+<circle cx="50" cy="42" r="3.5" fill="#343a40"/><circle cx="70" cy="42" r="3.5" fill="#343a40"/><ellipse cx="60" cy="52" rx="4" ry="3" fill="#343a40"/><path d="M55 59 q5 4 10 0" fill="none" style="stroke-width:2"/>
+<circle cx="32" cy="80" r="10" fill="#b07a4f"/><circle cx="88" cy="80" r="10" fill="#b07a4f"/><circle cx="44" cy="110" r="11" fill="#b07a4f"/><circle cx="76" cy="110" r="11" fill="#b07a4f"/><path d="M48 70 L60 78 L72 70 L66 80 H54Z" fill="#e03131"/>`;
+D.toycar=D.car.replace('#ff6b6b','#20c997');
 
 /* ---------- Veera: an original kid hero, and Tiku: a small robot buddy ---------- */
 const THEMES=[
- {suit:"#2f6fed",cape:"#e84a5f",band:"#e84a5f",boot:"#3a2e4d",bolt:"#ffd23f",scene:"city"},
- {suit:"#20bf6b",cape:"#ff9f1a",band:"#ff9f1a",boot:"#1e5631",bolt:"#fff3a0",scene:"forest"},
- {suit:"#8e44ad",cape:"#ffd23f",band:"#ffd23f",boot:"#3a2e4d",bolt:"#ffd23f",scene:"space"},
- {suit:"#e84a5f",cape:"#2f6fed",band:"#2f6fed",boot:"#3a2e4d",bolt:"#fff",scene:"beach"},
- {suit:"#343a40",cape:"#fcc419",band:"#fcc419",boot:"#fcc419",bolt:"#fcc419",scene:"hills"}
+ {suit:"#2f6fed",cape:"#e84a5f",band:"#e84a5f",boot:"#3a2e4d",bolt:"#ffd23f",scene:"city",acc:"mask"},
+ {suit:"#20bf6b",cape:"#ff9f1a",band:"#ff9f1a",boot:"#1e5631",bolt:"#fff3a0",scene:"forest",acc:"none"},
+ {suit:"#8e44ad",cape:"#ffd23f",band:"#ffd23f",boot:"#3a2e4d",bolt:"#ffd23f",scene:"space",acc:"helmet"},
+ {suit:"#e84a5f",cape:"#2f6fed",band:"#2f6fed",boot:"#3a2e4d",bolt:"#fff",scene:"beach",acc:"shades"},
+ {suit:"#343a40",cape:"#fcc419",band:"#fcc419",boot:"#fcc419",bolt:"#fcc419",scene:"hills",acc:"crown"}
 ];
 function themeVars(t){return `--suit:${t.suit};--cape:${t.cape};--band:${t.band};--boot:${t.boot};--bolt:${t.bolt}`;}
 
-function heroSvg(extra){
+const ACC={none:"",
+ mask:`<path d="M54 50 Q80 42 106 50 L104 62 Q92 58 86 62 Q80 56 74 62 Q68 58 56 62Z" fill="#2b2233" opacity=".9"/><ellipse cx="68" cy="56" rx="6" ry="6" fill="#fff"/><ellipse cx="92" cy="56" rx="6" ry="6" fill="#fff"/><circle cx="69" cy="57" r="3.5" fill="#2b2233" class="ns"/><circle cx="93" cy="57" r="3.5" fill="#2b2233" class="ns"/>`,
+ helmet:`<path d="M44 52 A36 36 0 0 1 116 52" fill="#e7f5ff" opacity=".55"/><path d="M44 52 A36 36 0 0 1 116 52" fill="none" style="stroke:#a5d8ff;stroke-width:4"/><circle cx="80" cy="16" r="5" fill="#ff6b6b"/><path d="M80 21 v-8" fill="none"/>`,
+ shades:`<rect x="58" y="49" width="20" height="13" rx="5" fill="#2b2233"/><rect x="82" y="49" width="20" height="13" rx="5" fill="#2b2233"/><path d="M78 54 h4" fill="none" style="stroke-width:3"/><path d="M62 52 l6 0" fill="none" style="stroke:#fff;stroke-width:2"/>`,
+ crown:`<path d="M58 22 L62 4 L72 16 L80 0 L88 16 L98 4 L102 22Z" fill="#ffd43b"/><circle cx="80" cy="12" r="3" fill="#e03131" class="ns"/>`};
+function heroSvg(extra,theme){
   return `<svg class="hero art" viewBox="0 0 160 230" aria-hidden="true">
   <g class="h-whole">
     <g class="h-cape"><path d="M58 92 Q80 86 102 92 L124 196 Q112 188 102 198 Q92 186 80 198 Q68 186 58 198 Q48 188 36 196Z" style="fill:var(--cape)"/></g>
@@ -712,11 +779,28 @@ function heroSvg(extra){
       <path d="M60 46 l14 3 M100 46 l-14 3" fill="none" style="stroke-width:3.5"/>
       <path class="h-mouth" d="M70 70 Q80 80 90 70" fill="#fff"/>
       <circle cx="60" cy="66" r="4" fill="#ff8f8f" class="ns" opacity=".5"/><circle cx="100" cy="66" r="4" fill="#ff8f8f" class="ns" opacity=".5"/>
+      ${ACC[(theme&&theme.acc)||"none"]||""}
     </g>
     ${extra||""}
   </g></svg>`;
 }
 
+function elephantSvg(){
+  return `<svg class="buddy art" viewBox="0 0 140 180" aria-hidden="true">
+  <g class="b-whole">
+    <rect x="40" y="140" width="18" height="28" rx="7" fill="#91a7c6"/><rect x="82" y="140" width="18" height="28" rx="7" fill="#91a7c6"/>
+    <ellipse cx="70" cy="122" rx="40" ry="32" fill="#a5b9d6"/><ellipse cx="70" cy="128" rx="20" ry="16" fill="#c5d3e8"/>
+    <g class="e-earL"><path d="M44 58 C14 46 6 86 22 100 C34 110 46 96 50 84Z" fill="#91a7c6"/><path d="M40 64 C22 60 18 84 28 92 C36 98 42 90 44 84Z" fill="#ffc9de" class="ns"/></g>
+    <g class="e-earR"><path d="M96 58 C126 46 134 86 118 100 C106 110 94 96 90 84Z" fill="#91a7c6"/><path d="M100 64 C118 60 122 84 112 92 C104 98 98 90 96 84Z" fill="#ffc9de" class="ns"/></g>
+    <circle cx="70" cy="70" r="32" fill="#a5b9d6"/>
+    <g class="e-trunk"><path d="M62 82 C60 104 58 116 70 126 C76 130 84 124 80 118 C72 112 74 100 78 82Z" fill="#a5b9d6"/><path d="M64 98 h12 M64 106 h11 M66 114 h9" fill="none" style="stroke:#7f93b2;stroke-width:2"/></g>
+    <g class="b-eyes"><circle cx="58" cy="64" r="6" fill="#fff"/><circle cx="82" cy="64" r="6" fill="#fff"/><circle cx="59" cy="65" r="3.5" fill="#2b2233" class="ns"/><circle cx="83" cy="65" r="3.5" fill="#2b2233" class="ns"/></g>
+    <circle cx="50" cy="78" r="5" fill="#ffadc8" class="ns" opacity=".7"/><circle cx="90" cy="78" r="5" fill="#ffadc8" class="ns" opacity=".7"/>
+    <path d="M56 40 q14 -14 28 0" fill="#ff8787"/><circle cx="70" cy="34" r="5" fill="#ffd43b"/>
+  </g></svg>`;
+}
+function powSvg(word){const pts=[...Array(16)].map((_,i)=>{const a=i*Math.PI/8,r=i%2?34:52;return (60+r*Math.cos(a)).toFixed(1)+","+(60+r*Math.sin(a)).toFixed(1);}).join(" ");
+  return `<svg viewBox="0 0 120 120" width="110" height="110"><polygon points="${pts}" fill="#ffd43b" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/><text x="60" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#e03131" stroke="#fff" stroke-width="1.5" font-family="Arial Black,Arial,sans-serif">${word}</text></svg>`;}
 function buddySvg(){
   return `<svg class="buddy art" viewBox="0 0 140 180" aria-hidden="true">
   <g class="b-whole">
@@ -1582,12 +1666,14 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.3 · 22 Dec 2026";
+const VERSION="v4.4 · 22 Dec 2026";
 const KEY="kidsgames_level4_v4";
-let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true};
+let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
 if(store.rateV!==43){store.rate=0.72;store.rateV=43;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}const c=$("#starCount");if(c)c.textContent=store.stars;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}const c=$("#starCount");if(c)c.textContent=store.stars;const p=$("#prizeCount");if(p)p.textContent=(store.prizes||[]).length;}
+const SPEEDS=[["Slow",0.72],["Medium",0.9],["Fast",1.08]];
+function speedIdx(){let b=0,d=9;SPEEDS.forEach((x,i)=>{const e=Math.abs(x[1]-store.rate);if(e<d){d=e;b=i;}});return b;}
 
 /* ---------- sounds ---------- */
 let actx=null;
@@ -1628,12 +1714,18 @@ function say(parts,slow,onEnd){
 
 /* ---------- characters ---------- */
 let themeIdx=0,moveTimer=null,busyUntil=0;
-const HMOVES=["punch","kick","combo","jump","spin","uppercut","flykick","power","run","combo"],BMOVES=["wave","dance","flip","idle","wave"];
+const HMOVES=["punch","kick","combo","jump","spin","uppercut","flykick","power","dash","run","combo","dash"],BMOVES=["wave","dance","flip","idle","wave"];
 function applyTheme(){const t=THEMES[themeIdx%THEMES.length];
   $("#sideL").setAttribute("style",themeVars(t));$("#sideL .scene").innerHTML=sceneSvg(t.scene);
+  $("#heroChar").innerHTML=heroSvg("",t);
+  const ele=Math.floor(themeIdx/2)%2===1,bc=$("#buddyChar");
+  if(bc._ele!==ele){bc._ele=ele;bc.innerHTML=ele?elephantSvg():buddySvg();bc.classList.toggle("ele",ele);const nm=$("#sideR .name");if(nm)nm.textContent=ele?"Gaja":"Tiku";}
   $("#sideR .scene").innerHTML=sceneSvg(THEMES[(themeIdx+2)%THEMES.length].scene);}
-function heroMove(m,ms){const c=$("#heroChar");c.className="char live "+m;if(ms){busyUntil=Date.now()+ms;setTimeout(()=>{if(Date.now()>=busyUntil-20)c.className="char live idle";},ms);}}
-function buddyMove(m,ms){const c=$("#buddyChar");c.className="char blive "+m;if(ms)setTimeout(()=>{c.className="char blive idle";},ms);}
+const FIGHT={punch:1,kick:1,combo:1,flykick:1,uppercut:1,dash:1},POWW=["POW!","BAM!","WHAM!","ZOOM!","BOOM!","HI-YA!"];
+function pow(){const s=$("#sideL");if(!s)return;let p=s.querySelector(".pow");if(!p){p=el("div","pow");s.appendChild(p);}
+  p.innerHTML=powSvg(pick(POWW));p.style.left=(15+rnd(45))+"%";p.style.top=(18+rnd(30))+"%";p.classList.remove("go");void p.offsetWidth;p.classList.add("go");}
+function heroMove(m,ms){const c=$("#heroChar");c.className="char live "+m;if(FIGHT[m])setTimeout(pow,250);if(ms){busyUntil=Date.now()+ms;setTimeout(()=>{if(Date.now()>=busyUntil-20)c.className="char live idle";},ms);}}
+function buddyMove(m,ms){const c=$("#buddyChar"),e=c._ele?" ele":"";c.className="char blive "+m+e;if(ms)setTimeout(()=>{c.className="char blive idle"+(c._ele?" ele":"");},ms);}
 function bubble(id,txt){const b=$(id);b.textContent=txt;b.classList.add("show");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("show"),1600);}
 function startMoves(){clearInterval(moveTimer);moveTimer=setInterval(()=>{
   if(Date.now()<busyUntil)return;
@@ -1715,7 +1807,8 @@ function next(){
   const K=el("div","card"+(SUB.lang==="ta"?" tcard":""));C.appendChild(K);
   const sb=el("div","speakrow");
   const sp=el("button","btn speak",speakerSvg);sp.setAttribute("aria-label","Speak");sp.addEventListener("click",()=>done?say(answerSpeech(),false,afterSpeak):say(cur.speak));sb.appendChild(sp);
-  const sl=el("button","btn speak slow",speakerSvg+"<small>Slow</small>");sl.setAttribute("aria-label","Speak slowly");sl.addEventListener("click",()=>done?say(answerSpeech(),true,afterSpeak):say(cur.speak,true));sb.appendChild(sl);
+  const sl=el("button","btn speed",`<small>Voice</small><b>${SPEEDS[speedIdx()][0]}</b>`);sl.setAttribute("aria-label","Voice speed");
+  sl.addEventListener("click",()=>{const i=(speedIdx()+1)%SPEEDS.length;store.rate=SPEEDS[i][1];save();sl.querySelector("b").textContent=SPEEDS[i][0];done?say(answerSpeech(),false,afterSpeak):say(cur.speak);});sb.appendChild(sl);
   K.appendChild(sb);
   K.appendChild(el("div","q",cur.q||""));
   if(cur.passage)K.appendChild(el("div","passage",cur.passage));
@@ -1731,7 +1824,7 @@ function next(){
     cur.opts.forEach(o=>{const b=el("button","btn opt "+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;b.addEventListener("click",e=>answer(b,b._ok,e));box.appendChild(b);});
     K.appendChild(box);}
   K.appendChild(el("div","fb"));
-  if(qn>1&&qn%3===0){themeIdx++;applyTheme();}
+  if(qn>1){themeIdx++;applyTheme();}
   setTimeout(()=>say(cur.speak),250);
 }
 function answerSpeech(){const Ln=cur.learn||[];return (Ln[2]&&Ln[2].length)?Ln[2]:[[strip(Ln[1]||""),SUB.lang]];}
@@ -1763,23 +1856,54 @@ function answer(b,ok,e){
     if(tries>=2){const box=$("#center .opts");if(box)[...box.children].forEach(x=>{if(x._ok)x.classList.add("hint");});}
   }
 }
+function bigStar(f,i,sz){const id="bs"+i+"_"+Date.now()%100000;
+  return `<svg class="bigstar" style="animation-delay:${.25+i*.45}s" width="${sz}" height="${sz}" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="${f}" stop-color="#ffc927"/><stop offset="${f}" stop-color="#e9e3fb"/></linearGradient>
+  <radialGradient id="${id}s" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <path d="M50 6l12.6 27.4 29.9 3.4-22.3 20.3 6.2 29.5L50 71.6 23.6 86.6l6.2-29.5L7.5 36.8l29.9-3.4z" fill="url(#${id})" stroke="${f>0?"#e8a400":"#d3c9f0"}" stroke-width="5" stroke-linejoin="round"/>
+  ${f>0?`<path d="M50 6l12.6 27.4 29.9 3.4-22.3 20.3 6.2 29.5L50 71.6 23.6 86.6l6.2-29.5L7.5 36.8l29.9-3.4z" fill="url(#${id}s)" class="ns"/>`:""}</svg>`;}
+const PRIZE_NAME={cake:"a cake",icecream:"an ice cream",lollipop:"a lollipop",frog:"a frog toy",teddy:"a teddy bear",toycar:"a toy car",ball:"a ball"};
+function showPrize(starsWon,lang){
+  if(starsWon<1)return;
+  const gift=starsWon>=3,item=gift?pick(["frog","teddy","toycar","ball"].filter(x=>D[x])):starsWon>=2?pick(["icecream","cake","lollipop"]):"lollipop";
+  store.prizes=(store.prizes||[]).concat([item]).slice(-60);save();
+  const M=el("div","modal prize");
+  const conf=Array.from({length:28},(_,k)=>`<i style="left:${rnd(100)}%;background:${pick(["#ff6b6b","#ffd43b","#51cf66","#4dabf7","#cc5de8","#ff922b"])};animation-delay:${(rnd(80)/100).toFixed(2)}s;animation-duration:${(1.6+rnd(14)/10).toFixed(1)}s"></i>`).join("");
+  const title=lang==="ta"?"உனக்கு ஒரு பரிசு!":"A surprise for you!";
+  const won=lang==="ta"?"அருமை! இதோ உன் பரிசு!":`You won ${PRIZE_NAME[item]||"a prize"}!`;
+  const stage=gift?`<div class="giftwrap"><div class="toy">${art(item,150)}</div><div class="box">${art("giftbox",190)}</div><div class="lid">${art("giftlid",190)}</div></div>`
+                  :`<div class="treat">${art(item,190)}</div>`;
+  M.innerHTML=`<div class="prizecard"><div class="confetti">${conf}</div><h2>${title}</h2><div class="pstage">${stage}<div class="rays"></div></div><div class="won">${won}</div><button class="btn next" id="pOk">Yay!</button></div>`;
+  document.body.appendChild(M);tone([523,659,784,1046,1318],.12);
+  setTimeout(()=>{if(gift)tone([392,523,659,784,1046],.1);say([[won,lang]]);},gift?1500:600);
+  const close=()=>M.remove();M.querySelector("#pOk").onclick=close;M.addEventListener("click",e=>{if(e.target===M)close();});
+}
 function finish(){
   const key=bestKey(SUB,UNIT,LVL),prev=store.best[key],sc10=Math.round(score*10/TOTAL);if(prev==null||sc10>prev)store.best[key]=sc10;save();
-  const R=ui().res,pc=score/TOTAL,m=pc>=.9?R[0]:pc>=.6?R[1]:R[2];
+  const pc=score/TOTAL,starsWon=Math.round(pc*6)/2; // 0, 0.5 ... 3
+  const R=ui().res,m=pc>=.9?R[0]:pc>=.6?R[1]:R[2];
   const C=$("#center");C.innerHTML="";
-  const K=el("div","card result",`${art(UNIT.art,140,"#f3efff")}<h2>${m}</h2><div class="stars">${Array.from({length:TOTAL},(_,i)=>starSvg(28,i<score)).join("")}</div><div style="font-size:20px;font-weight:800">${score} / ${TOTAL} · ${ui().levels[LVL-1]}</div>`);
+  const big=[0,1,2].map(i=>bigStar(Math.max(0,Math.min(1,starsWon-i)),i,110)).join("");
+  const shelf=(store.prizes||[]).slice(-10).map(n=>art(n,40)).join("");
+  const K=el("div","card result",`<h2>${m}</h2><div class="bigstars">${big}</div><div class="score">${score} / ${TOTAL} · ${ui().levels[LVL-1]}</div>`);
   const r=el("div","row");
   const re=el("button","btn next retest","Retest");re.addEventListener("click",()=>start(SUB,UNIT,LVL,true));r.appendChild(re);
   const again=el("button","btn next","Play again");again.addEventListener("click",()=>start(SUB,UNIT,LVL));r.appendChild(again);
-  if(LVL<3&&score/TOTAL>=.8){const up=el("button","btn next up",ui().levels[LVL]+arrowR);up.addEventListener("click",()=>start(SUB,UNIT,LVL+1));r.appendChild(up);}
+  if(LVL<3&&pc>=.8){const up=el("button","btn next up",ui().levels[LVL]+arrowR);up.addEventListener("click",()=>start(SUB,UNIT,LVL+1));r.appendChild(up);}
   const idx=SUB.units.indexOf(UNIT);
   if(idx<SUB.units.length-1){const nx=el("button","btn next","Next lesson"+arrowR);nx.addEventListener("click",()=>levelPick(SUB,SUB.units[idx+1]));r.appendChild(nx);}
   const h=el("button","btn ghost","Home");h.addEventListener("click",home);r.appendChild(h);
   K.appendChild(r);
+  if(starsWon<1)K.appendChild(el("div","note",SUB.lang==="ta"?"இன்னும் ஒரு முறை விளையாடி பரிசு வெல்லலாம்!":"Play again to win a surprise prize!"));
+  if(shelf)K.appendChild(el("div","shelf",`<small>My prizes</small><div>${shelf}</div>`));
   K.appendChild(el("div","note",`Retest = the same ${TOTAL} questions again. Play again = new questions.`));
   C.appendChild(K);
-  heroMove("cheer",2600);buddyMove("dance",2600);bubble("#bubL",m);happy();sparks(innerWidth/2,innerHeight/3);say([[m,SUB.lang]]);
+  [0,1,2].forEach(i=>{if(starsWon-i>0)setTimeout(()=>tone([660+i*120,880+i*120],.12),250+i*450);});
+  heroMove("cheer",2600);buddyMove("dance",2600);bubble("#bubL",m);sparks(innerWidth/2,innerHeight/3);say([[m,SUB.lang]]);
+  setTimeout(()=>{if(document.body.contains(K))showPrize(starsWon,SUB.lang);},1800);
 }
+function showShelf(){const M=el("div","modal");const all=store.prizes||[];
+  M.innerHTML=`<div class="sheet"><h2>My prizes</h2><div class="shelfall">${all.length?all.map(n=>art(n,56)).join(""):"Win stars to collect prizes!"}</div><div class="row"><button class="btn next" id="shC">OK</button></div></div>`;
+  document.body.appendChild(M);M.querySelector("#shC").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});}
 
 /* ---------- settings ---------- */
 function openSettings(){
@@ -1816,8 +1940,8 @@ function toggleFull(){const d=document,de=d.documentElement;
 
 /* ---------- boot ---------- */
 function boot(){
-  $("#starIcon").innerHTML=starSvg(22);save();const vv=$("#ver");if(vv)vv.textContent=VERSION;
-  $("#heroChar").innerHTML=heroSvg();$("#buddyChar").innerHTML=buddySvg();applyTheme();
+  $("#starIcon").innerHTML=starSvg(22);const pi=$("#prizeIcon");if(pi)pi.innerHTML=art("giftbox",24);const pp=$("#prizePill");if(pp)pp.addEventListener("click",showShelf);save();const vv=$("#ver");if(vv)vv.textContent=VERSION;
+  $("#buddyChar").innerHTML=buddySvg();$("#buddyChar")._ele=false;applyTheme();
   $("#btnSet").addEventListener("click",openSettings);
   const fs=$("#btnFull");if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)fs.addEventListener("click",toggleFull);else fs.classList.add("hide");
   $("#heroChar").addEventListener("click",()=>{heroMove(pick(["flykick","spin","punch","kick"]),1400);bubble("#bubL",pick(["Hi-yaa!","Power!","Let's go!","Veera!"]));});
