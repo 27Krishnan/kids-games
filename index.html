@@ -346,6 +346,96 @@ main{flex:1 1 auto;min-height:0;display:grid;gap:10px;padding:0 10px 10px;
 .live.stomp .fx-dust{animation:dust 1s ease-out}
 @keyframes dust{0%,50%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:0;transform:scale(1.6) translateY(-6px)}}
 
+/* v4.8: every picture moves its own way for about 2 seconds */
+svg.art{overflow:visible}
+.mv{transform-origin:60px 60px;animation-delay:.25s;animation-fill-mode:both}
+.m-pop .mv{animation:mPop .6s cubic-bezier(.3,1.5,.6,1) .1s both}
+@keyframes mPop{from{transform:scale(.5)}to{transform:scale(1)}}
+.m-kite .mv{animation:mKite 1.8s ease-in-out .2s}
+@keyframes mKite{0%{transform:translate(-10px,30px) rotate(-14deg)}35%{transform:translate(8px,-12px) rotate(10deg)}65%{transform:translate(-6px,-6px) rotate(-8deg)}100%{transform:none}}
+.m-flap .mv{animation:mFlap .45s ease-in-out .2s 4}
+@keyframes mFlap{50%{transform:translateY(-10px) rotate(-6deg) scaleY(.94)}}
+.m-flutter .mv{animation:mFlut .22s ease-in-out .2s 8}
+@keyframes mFlut{50%{transform:translateY(-6px) scaleX(.7)}}
+.m-plane .mv{animation:mPlane 1.4s cubic-bezier(.2,.8,.3,1) .2s both}
+@keyframes mPlane{0%{transform:translate(-60px,34px) rotate(-12deg);opacity:0}30%{opacity:1}100%{transform:none}}
+.m-launch .mv{animation:mLaunch 1.5s ease-out .2s both}
+@keyframes mLaunch{0%{transform:translateY(46px)}15%,25%{transform:translate(-2px,40px)}20%,30%{transform:translate(2px,42px)}70%{transform:translateY(-14px)}100%{transform:none}}
+.m-bounce .mv{transform-origin:60px 112px;animation:mBounce .55s ease-in-out .2s 3}
+@keyframes mBounce{0%,100%{transform:translateY(0) scale(1.08,.92)}45%{transform:translateY(-22px) scale(.96,1.04)}}
+.m-drive .mv{animation:mDrive 1.4s cubic-bezier(.2,.8,.3,1) .2s both}
+@keyframes mDrive{0%{transform:translateX(-70px)}60%{transform:translateX(6px)}70%{transform:translateY(-3px)}80%{transform:none}90%{transform:translateY(-2px)}100%{transform:none}}
+.m-rock .mv{transform-origin:60px 96px;animation:mRock .6s ease-in-out .2s 3}
+@keyframes mRock{25%{transform:rotate(-9deg) translateY(-3px)}75%{transform:rotate(9deg) translateY(2px)}}
+.m-swim .mv{animation:mSwim .6s ease-in-out .2s 3}
+@keyframes mSwim{25%{transform:translateX(-10px) skewY(4deg)}75%{transform:translateX(10px) skewY(-4deg)}}
+.m-sway .mv{transform-origin:60px 112px;animation:mSway .7s ease-in-out .2s 3}
+@keyframes mSway{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.m-spin .mv{animation:mSpin 1.6s ease-in-out .2s}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+.m-twinkle .mv{animation:mTw .5s ease-in-out .2s 4}
+@keyframes mTw{50%{transform:scale(1.2) rotate(6deg)}}
+.m-ring .mv{transform-origin:60px 18px;animation:mRing .12s linear .2s 12}
+@keyframes mRing{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+.m-beat .mv{animation:mBeat .8s ease-in-out .2s 2}
+@keyframes mBeat{15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+.m-glow .mv{animation:mGlow .9s ease-in-out .2s 2}
+@keyframes mGlow{50%{filter:drop-shadow(0 0 12px #ffd43b) brightness(1.15)}}
+.m-drop .mv{animation:mDrop .6s cubic-bezier(.3,.8,.4,1.2) .2s 2}
+@keyframes mDrop{0%{transform:translateY(-26px);opacity:.3}100%{transform:none;opacity:1}}
+.m-walk .mv{transform-origin:60px 112px;animation:mWalk .4s ease-in-out .2s 5 alternate}
+@keyframes mWalk{0%{transform:translateX(-8px) rotate(-3deg)}50%{transform:translateY(-5px)}100%{transform:translateX(8px) rotate(3deg)}}
+.m-jelly .mv{transform-origin:60px 112px;animation:mJelly .6s ease-in-out .2s 2}
+@keyframes mJelly{30%{transform:scale(1.18,.84)}60%{transform:scale(.9,1.1)}80%{transform:scale(1.04,.97)}}
+.m-wave .mv{transform-origin:20px 60px;animation:mWave .5s ease-in-out .2s 3}
+@keyframes mWave{25%{transform:skewY(7deg)}75%{transform:skewY(-7deg)}}
+
+/* v4.8: mini games */
+.gamewrap{margin-top:8px}
+.ghint{text-align:center;font-weight:800;font-size:15px;color:#6c5ce7;margin:2px 0 6px}
+.opts.gamefield{display:block;position:relative;height:clamp(240px,40vh,330px);border-radius:22px;overflow:hidden;margin-top:4px}
+.gamefield.bubble{background:linear-gradient(#a5d8ff,#e7f5ff)}
+.gamefield.balloon{background:linear-gradient(#d0ebff,#fff4e6)}
+.gamefield.basket{background:linear-gradient(#fff9db,#ebfbee)}
+.gamefield .opt{position:absolute;transform-origin:center}
+.gamefield .opt.bub{width:clamp(96px,16vh,120px);height:clamp(96px,16vh,120px);margin-left:calc(clamp(96px,16vh,120px) / -2);border-radius:50%;padding:6px;background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.55) 13% 40%,rgba(165,216,255,.35) 70%,rgba(255,255,255,.75));border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(77,171,247,.35);animation:bubA 3s ease-in-out infinite alternate;font-size:18px}
+.gamefield .opt.bub.db{animation-name:bubB}
+.gamefield .opt.bub svg{width:62%;height:auto}.gamefield .opt.bub .lbl{font-size:12px}
+@keyframes bubA{0%{transform:translate(-12px,10px)}50%{transform:translate(10px,-14px)}100%{transform:translate(-4px,18px)}}
+@keyframes bubB{0%{transform:translate(12px,-8px)}50%{transform:translate(-10px,16px)}100%{transform:translate(6px,-16px)}}
+.gamefield .opt.bub.good{background:transparent;border-color:transparent;box-shadow:none;animation:none}
+.gamefield .opt.bub.good::after,.gamefield .opt.bal.good::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px dashed #ffd43b;animation:burst .5s ease-out forwards}
+@keyframes burst{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.gamefield .opt.bal{width:clamp(92px,14vh,112px);height:clamp(110px,17vh,136px);margin-left:calc(clamp(92px,14vh,112px) / -2);bottom:-150px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7) 0 10%,var(--bc) 34%);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);box-shadow:inset -8px -10px 0 rgba(0,0,0,.12);animation:rise 7.5s linear infinite;font-size:22px;padding:4px}
+.gamefield .opt.bal .oen{font-size:clamp(15px,2.3vh,19px)}
+.gamefield .opt.bal::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:40px;background:#868e96}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * (clamp(240px,40vh,330px) + 170px)))}}
+.gamefield .opt.bal.good{animation-play-state:paused;background:radial-gradient(circle,#fff3bf,#ffd43b);transform:none}
+.gamefield .opt.bal.dim,.gamefield .opt.bal.bad{animation-play-state:paused}
+.gamefield .opt.item{top:12px;width:clamp(84px,14vh,104px);margin-left:calc(clamp(84px,14vh,104px) / -2);touch-action:none;cursor:grab;z-index:2;padding:6px}
+.gamefield .opt.item svg{width:80%;height:auto}
+.gamefield .opt.item.drag{cursor:grabbing;box-shadow:0 10px 18px rgba(0,0,0,.2);z-index:4}
+.gamefield .basket{position:absolute;left:50%;bottom:6px;width:clamp(150px,26vh,190px);transform:translateX(-50%);z-index:1}
+.gamefield .basket svg{width:100%;height:auto;display:block}
+.gamefield .basket.dim{opacity:1}
+.gamefield .opt.dim{opacity:.4}
+/* What is missing? memory game */
+.memo{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.memo .mi{background:#fff;border-radius:18px;padding:6px;box-shadow:0 4px 0 #e3dcf7;position:relative}
+.memo .mi svg{width:clamp(60px,10vh,80px);height:auto}
+.memo .mi.gone svg{animation:gone .4s ease-in 2.6s forwards}
+.memo .mi.gone::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:#6c5ce7;opacity:0;animation:appear .3s 3s forwards}
+@keyframes gone{to{transform:scale(0) rotate(90deg);opacity:0}}
+.opts.later{animation:appear .3s 3.1s both}
+@keyframes appear{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+.memo .lookline{width:100%;text-align:center;font-weight:800;color:#6c5ce7}
+/* picture reading scenes */
+.stage svg.readscene{width:min(100%,520px);height:auto;border-radius:18px}
+@media (prefers-reduced-motion:reduce){.mv,.gamefield .opt{animation:none!important}}
+.gamefield .opt.hint{outline:5px solid #ffd43b;outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chips .chip{background:#fff3bf;border-radius:12px;padding:6px 12px;font-weight:800;font-size:clamp(18px,2.8vh,24px);box-shadow:0 3px 0 #ffe066}
+
 </style>
 </head>
 <body>
@@ -813,6 +903,35 @@ D.teddy=`<circle cx="34" cy="30" r="13" fill="#b07a4f"/><circle cx="86" cy="30" 
 <circle cx="50" cy="42" r="3.5" fill="#343a40"/><circle cx="70" cy="42" r="3.5" fill="#343a40"/><ellipse cx="60" cy="52" rx="4" ry="3" fill="#343a40"/><path d="M55 59 q5 4 10 0" fill="none" style="stroke-width:2"/>
 <circle cx="32" cy="80" r="10" fill="#b07a4f"/><circle cx="88" cy="80" r="10" fill="#b07a4f"/><circle cx="44" cy="110" r="11" fill="#b07a4f"/><circle cx="76" cy="110" r="11" fill="#b07a4f"/><path d="M48 70 L60 78 L72 70 L66 80 H54Z" fill="#e03131"/>`;
 D.toycar=D.car.replace('#ff6b6b','#20c997');
+
+/* ---------- drawings for the Class 1-2 stage and Jaadui Pitara lessons, v4.8 ---------- */
+D.monkey=`<path d="M86 92 Q112 92 108 64 Q106 52 98 56" fill="none" style="stroke:#8b5a2b;stroke-width:6"/>
+<ellipse cx="60" cy="88" rx="22" ry="24" fill="#a9713a"/><ellipse cx="60" cy="92" rx="13" ry="15" fill="#f3d2a2"/>
+<path d="M40 80 Q26 92 34 106" fill="none" style="stroke:#a9713a;stroke-width:9"/><path d="M80 80 Q94 92 86 106" fill="none" style="stroke:#a9713a;stroke-width:9"/>
+<ellipse cx="50" cy="110" rx="9" ry="5" fill="#a9713a"/><ellipse cx="70" cy="110" rx="9" ry="5" fill="#a9713a"/>
+<circle cx="32" cy="42" r="11" fill="#a9713a"/><circle cx="88" cy="42" r="11" fill="#a9713a"/><circle cx="32" cy="42" r="6" fill="#f3d2a2" class="ns"/><circle cx="88" cy="42" r="6" fill="#f3d2a2" class="ns"/>
+<circle cx="60" cy="44" r="26" fill="#a9713a"/><path d="M42 44 Q42 28 60 30 Q78 28 78 44 Q78 64 60 64 Q42 64 42 44Z" fill="#f3d2a2"/>
+<circle cx="52" cy="42" r="4" fill="#2b2233" class="ns"/><circle cx="68" cy="42" r="4" fill="#2b2233" class="ns"/><circle cx="53" cy="41" r="1.3" fill="#fff" class="ns"/><circle cx="69" cy="41" r="1.3" fill="#fff" class="ns"/>
+<path d="M57 50 h6" fill="none" style="stroke-width:2.5"/><path d="M52 56 Q60 62 68 56" fill="none"/>`;
+D.bicycle=`<circle cx="30" cy="80" r="20" fill="none" style="stroke-width:5"/><circle cx="90" cy="80" r="20" fill="none" style="stroke-width:5"/>
+<circle cx="30" cy="80" r="3" fill="#868e96"/><circle cx="90" cy="80" r="3" fill="#868e96"/>
+<path d="M30 80 L52 50 H84 L90 80 M52 50 L62 80 L84 50 M62 80 L30 80" fill="none" style="stroke:#e03131;stroke-width:5"/>
+<path d="M48 42 H62" fill="none" style="stroke:#2b2233;stroke-width:7"/><path d="M52 50 L50 44" fill="none" style="stroke:#e03131;stroke-width:5"/>
+<path d="M84 50 L80 34 H90" fill="none" style="stroke:#495057;stroke-width:5"/><circle cx="94" cy="36" r="4" fill="#ffd43b"/>
+<circle cx="62" cy="80" r="6" fill="#adb5bd"/><path d="M62 80 l8 6" fill="none" style="stroke-width:4"/>`;
+D.cloud=`<path d="M26 86 Q8 86 10 70 Q12 56 28 58 Q30 36 52 38 Q62 22 80 30 Q96 30 98 48 Q114 50 112 68 Q110 86 92 86Z" fill="#f8f9fa"/>
+<path d="M30 74 Q34 70 38 74" fill="none" style="stroke:#adb5bd;stroke-width:2"/>`;
+D.banana=`<path d="M22 40 Q24 96 82 98 Q100 98 104 88 Q66 88 48 62 Q36 46 34 30Z" fill="#ffd43b"/><path d="M34 30 l-2 -10 l6 0 z" fill="#5c940d"/>
+<path d="M30 46 Q40 80 80 92" fill="none" style="stroke:#f59f00;stroke-width:2"/>`;
+D.temple=`<path d="M60 10 L76 40 H44Z" fill="#ff922b"/><rect x="40" y="40" width="40" height="10" fill="#ffa94d"/><path d="M60 4 v8" fill="none"/><path d="M57 4 h8 l-4 3z" fill="#e03131"/>
+<rect x="24" y="50" width="72" height="56" fill="#ffe8cc"/><rect x="18" y="104" width="84" height="8" fill="#e8590c"/>
+<path d="M50 106 V78 Q60 66 70 78 V106Z" fill="#a0461b"/><rect x="30" y="60" width="12" height="14" fill="#ffd8a8"/><rect x="78" y="60" width="12" height="14" fill="#ffd8a8"/>`;
+D.letter=`<rect x="14" y="32" width="92" height="60" rx="6" fill="#fff9db"/><path d="M14 36 L60 68 L106 36" fill="none" style="stroke-width:3"/><rect x="84" y="38" width="14" height="16" fill="#ff6b6b"/>`;
+D.soap=`<rect x="22" y="52" width="76" height="40" rx="18" fill="#ffc9de"/><path d="M36 64 Q46 58 58 64" fill="none" style="stroke:#fff;stroke-width:4"/>
+<circle cx="40" cy="38" r="8" fill="#e7f5ff" opacity=".9"/><circle cx="60" cy="30" r="11" fill="#e7f5ff" opacity=".9"/><circle cx="82" cy="40" r="7" fill="#e7f5ff" opacity=".9"/>`;
+D.wheat=`<path d="M60 112 V30" fill="none" style="stroke:#e8a25c;stroke-width:4"/>
+<g fill="#ffc078"><ellipse cx="52" cy="40" rx="6" ry="10" transform="rotate(-30 52 40)"/><ellipse cx="68" cy="40" rx="6" ry="10" transform="rotate(30 68 40)"/><ellipse cx="52" cy="58" rx="6" ry="10" transform="rotate(-30 52 58)"/><ellipse cx="68" cy="58" rx="6" ry="10" transform="rotate(30 68 58)"/><ellipse cx="52" cy="76" rx="6" ry="10" transform="rotate(-30 52 76)"/><ellipse cx="68" cy="76" rx="6" ry="10" transform="rotate(30 68 76)"/><ellipse cx="60" cy="24" rx="6" ry="11"/></g>`;
+D.roti=`<ellipse cx="60" cy="66" rx="46" ry="40" fill="#f4c37d"/><g fill="#c97b2c" class="ns"><circle cx="44" cy="54" r="5"/><circle cx="72" cy="50" r="4"/><circle cx="62" cy="78" r="6"/><circle cx="82" cy="74" r="3.5"/><circle cx="40" cy="80" r="3"/></g>`;
 
 /* ---------- Veera: an original kid hero, and Tiku: a small robot buddy ---------- */
 const THEMES=[
@@ -1860,6 +1979,203 @@ const SUBJECTS=[
   {group:"DAV Public Schools · UKG",id:"hashave",t:"Using has and have",art:"book",ref:"English",gen:xHasHave}]}
 ];
 
+/* =====================================================================
+   CONTENT v4.8: NCERT Jaadui Pitara games (in Extra) and a new
+   "Class 1–2" stage. All questions are written by us; topic names
+   follow the public chapter and syllabus lists named in each group.
+   ===================================================================== */
+const lv3=(key,a,b,c)=>byLv(key,a,b,c);
+const icon=x=>D[x]?art(x,72)+`<span class="lbl">${cap(x)}</span>`:L(cap(x));
+function catGame(key,table,label){
+  table=table.filter(x=>x[0]);const cats=[...new Set(table.map(x=>x[1]))];
+  const [item,c]=next1(key,table),others=table.filter(x=>x[1]!==c);
+  const mk=(list,ans)=>shuffle(list).map(x=>({html:icon(x),txt:x,ok:x===ans,name:x,cls:D[x]?"":"word1"}));
+  if(LVL===1){const o=pick(cats.filter(z=>z!==c)),pair=shuffle([c,o]);
+    return {key:item+"#1",art:D[item]?item:null,prompt:D[item]?"":`<div class="bigletter place">${item}</div>`,caption:D[item]?item:"",q:`Is it ${label(pair[0])} or ${label(pair[1])}?`,speak:EN(`${item}. Is it ${label(pair[0])}, or ${label(pair[1])}?`),
+      opts:pair.map(z=>({html:L(cap(label(z))),txt:z,ok:z===c,cls:"word1"})),grid:"c2",learn:learnEN(D[item]?item:null,`${cap(item)} is <b>${label(c)}</b>.`)};}
+  if(LVL===2){const wr=sample([...new Set(others.map(x=>x[0]))],2);
+    return {key:item+"#2",q:`Which one is ${label(c)}?`,speak:EN(`Which one is ${label(c)}?`),opts:mk([item].concat(wr),item),grid:"c3",learn:learnEN(D[item]?item:null,`${cap(item)} is <b>${label(c)}</b>.`)};}
+  const big=cats.filter(z=>z!==c&&table.filter(x=>x[1]===z).length>=3);
+  if(!big.length){const wr=sample([...new Set(others.map(x=>x[0]))],3);return {key:item+"#3",q:`Which one is ${label(c)}?`,speak:EN(`Which one is ${label(c)}?`),opts:mk([item].concat(wr),item),grid:"c2",learn:learnEN(D[item]?item:null,`${cap(item)} is <b>${label(c)}</b>.`)};}
+  const c2=pick(big),same=sample(table.filter(x=>x[1]===c2).map(x=>x[0]),3);
+  return {key:item+"#3",q:`Which one is NOT ${label(c2)}?`,speak:EN(`Which one is not ${label(c2)}?`),opts:mk(same.concat([item]),item),grid:"c2",learn:learnEN(D[item]?item:null,`${cap(item)} is not ${label(c2)}. It is <b>${label(c)}</b>.`)};
+}
+
+/* ---------------- NCERT Jaadui Pitara (Extra section) ---------------- */
+const MEMO=["apple","ball","kite","cat","fish","car","star","tree","bus","duck","cake","umbrella","boat","bell","sun","flower","frog","hat","cup","book","clock","banana","monkey","bicycle","cow","rocket"];
+function xMissing(){
+  const pool=MEMO.filter(x=>D[x]),miss=next1("memo",pool),n=LVL===1?3:LVL===2?4:5;
+  const items=shuffle([miss].concat(sample(pool.filter(x=>x!==miss),n-1)));
+  const shown=items.filter(x=>x!==miss),wr=sample(shown,2).concat(LVL===3?[pick(pool.filter(x=>!items.includes(x)))]:[]);
+  return {key:"memo-"+miss,later:true,nogame:true,prompt:`<div class="memo"><div class="lookline">Look carefully!</div>${items.map(x=>`<div class="mi${x===miss?" gone":""}">${art(x,72)}</div>`).join("")}</div>`,
+    q:"Which picture went away?",speak:EN("Look at the pictures. One will go away. Which picture went away?"),opts:picOpt([miss].concat(wr),miss,x=>cap(x)),grid:LVL===3?"c2":"c3",learn:learnEN(miss,`The <b>${miss}</b> went away.`)};
+}
+const SORTT=[["owl","bird"],["peacock","bird"],["crow","bird"],["hen","bird"],["duck","bird"],["ant","insect"],["bee","insect"],["butterfly","insect"],["fly","insect"],["apple","fruit"],["lemon","fruit"],["banana","fruit"],["carrot","vegetable"],["spinach","vegetable"],["cauli","vegetable"],["peas","vegetable"],["bus","vehicle"],["car","vehicle"],["train","vehicle"],["ship","vehicle"],["aeroplane","vehicle"],["bicycle","vehicle"],["sweater","clothes"],["tshirt","clothes"],["raincoat","clothes"],["coat","clothes"],["chair","furniture"],["table","furniture"],["bed","furniture"],["pot","utensil"],["cup","utensil"]].filter(x=>D[x[0]]);
+const SORTL={bird:"a bird",insect:"an insect",fruit:"a fruit",vegetable:"a vegetable",vehicle:"a vehicle",clothes:"something we wear",furniture:"furniture",utensil:"a kitchen utensil"};
+const xSort=()=>catGame("sort",SORTT,c=>SORTL[c]);
+const STEPS=[["bathing","soap",["Take off your dirty clothes","Pour water and rub soap","Wash off the soap","Dry yourself with a towel"]],
+ ["washing clothes","tshirt",["Soak the clothes in soapy water","Scrub the clothes","Rinse them in clean water","Hang them up to dry"]],
+ ["egg to hen","chick",["The hen lays an egg","The egg cracks open","A chick comes out","The chick grows into a hen"]],
+ ["peeling a banana","banana",["Hold the banana","Pull the skin down","Put the peel in the bin","Eat the banana"]],
+ ["the journey of wheat","wheat",["The farmer sows the seeds","Wheat plants grow tall","Wheat is cut and made into flour","We make rotis from the flour"]],
+ ["brushing teeth","toothbrush",["Put toothpaste on the brush","Brush up and down","Rinse your mouth","Wash the brush"]]];
+function xSteps(){
+  const k=next1("steps",STEPS.map((s,i)=>i)),[name,pic,st]=STEPS[k],oth=STEPS.filter((s,i)=>i!==k).flatMap(s=>s[2]);
+  const show=st.map((x,i)=>i).join("");
+  if(LVL===1){const i=rnd(3),ans=st[i+1],wr=sample(st.filter((x,j)=>j!==i&&j!==i+1),1).concat(sample(oth,1));
+    return {key:name,art:pic,caption:cap(name),prompt:`<div class="sentence small">${st[i]}.</div>`,q:"What comes next?",speak:EN(`${name}. ${st[i]}. What comes next?`),opts:shuffle([ans].concat(wr)).map(x=>({html:L(x),txt:x,ok:x===ans,cls:"word1"})),grid:"c1",learn:learnEN(pic,st.map(x=>x===ans?`<b>${x}</b>`:x).join(" → "))};}
+  if(LVL===2){const first=Math.random()<.5,ans=first?st[0]:st[3],wr=sample(st.slice(1,3),2);
+    return {key:name,art:pic,caption:cap(name),q:first?"What do we do FIRST?":"What do we do LAST?",speak:EN(`${name}. What do we do ${first?"first":"last"}?`),opts:shuffle([ans].concat(wr)).map(x=>({html:L(x),txt:x,ok:x===ans,cls:"word1"})),grid:"c1",learn:learnEN(pic,st.map(x=>x===ans?`<b>${x}</b>`:x).join(" → "))};}
+  const i=rnd(3),ans=st[i+1],wr=st.filter((x,j)=>j!==i&&j!==i+1).concat(sample(oth,1)).slice(0,3);
+  return {key:name,art:pic,caption:cap(name),prompt:`<div class="sentence small">First: ${st[i]}.</div>`,q:"What comes right after this?",speak:EN(`${name}. ${st[i]}. What comes right after this?`),opts:shuffle([ans].concat(wr)).map(x=>({html:L(x),txt:x,ok:x===ans,cls:"word1"})),grid:"c1",learn:learnEN(pic,st.map(x=>x===ans?`<b>${x}</b>`:x).join(" → "))};
+}
+/* picture reading: our own scenes built from the game's drawings */
+const put=(n,x,y,s)=>D[n]?`<g transform="translate(${x} ${y}) scale(${(s/120).toFixed(3)})">${D[n]}</g>`:"";
+const SCENES=[
+ {name:"In the park",bg:`<rect width="400" height="220" fill="#d0ebff"/><rect y="150" width="400" height="70" fill="#8ce99a"/>`,
+  items:[["sun",320,10,60],["kite",200,6,60],["tree",10,60,140],["bird",40,40,44],["girl",150,110,100],["ball",250,170,46],["flower",320,150,64]],
+  facts:[["What is flying in the sky?","a kite",["a bus","a cow","a boat"]],["Where is the bird?","on the tree",["in the water","under the ball","on the bus"]],["What is near the girl's feet?","a ball",["a fish","a cake","a clock"]],["What is shining in the sky?","the sun",["a lamp","the moon","a star"]]]},
+ {name:"In the village",bg:`<rect width="400" height="220" fill="#fff4e6"/><rect y="150" width="400" height="70" fill="#b2f2bb"/><path d="M0 196 Q100 180 200 196 T400 196 V220 H0Z" fill="#74c0fc"/>`,
+  items:[["sun",30,10,56],["hut",120,60,120],["tree",290,40,130],["cow",20,110,90],["hen",250,130,60],["boat",330,170,56]],
+  facts:[["What kind of house is in the village?","a hut",["a tall building","an igloo","a tent"]],["Which animal gives us milk here?","the cow",["the hen","the boat","the tree"]],["What is on the water?","a boat",["a bus","a cow","a hut"]],["Which bird is near the tree?","a hen",["a peacock","an owl","a crow"]]]},
+ {name:"On the road",bg:`<rect width="400" height="220" fill="#e7f5ff"/><rect y="160" width="400" height="60" fill="#868e96"/><path d="M0 190 H400" stroke="#fff" stroke-width="4" stroke-dasharray="20 16"/>`,
+  items:[["school",250,30,140],["trafficlight",10,40,130],["bus",90,110,110],["car",270,150,70],["boy",200,120,80]],
+  facts:[["Which big vehicle is on the road?","a bus",["a ship","an aeroplane","a boat"]],["What helps the cars stop and go?","the traffic light",["the school","the boy","the sun"]],["Which building is on the road?","a school",["a hospital","a hut","a temple"]],["Who is walking near the school?","a boy",["a cow","a lion","a fish"]]]},
+ {name:"At the railway station",bg:`<rect width="400" height="220" fill="#fff9db"/><rect y="150" width="400" height="70" fill="#ced4da"/><path d="M0 200 H400 M0 212 H400" stroke="#495057" stroke-width="4"/>`,
+  items:[["clock",170,10,70],["train",10,80,170],["girl",230,90,100],["umbrella",310,110,80]],
+  facts:[["What is at the station?","a train",["a ship","a rocket","a bicycle"]],["What shows the time at the station?","the clock",["the train","the umbrella","the girl"]],["What is the girl carrying?","an umbrella",["a ball","a kite","a cake"]],["Where do trains run?","on rails",["in the sky","in the sea","on clouds"]]]},
+ {name:"At the beach",bg:`<rect width="400" height="220" fill="#a5d8ff"/><rect y="110" width="400" height="60" fill="#4dabf7"/><rect y="165" width="400" height="55" fill="#ffe8a3"/>`,
+  items:[["sun",330,6,56],["ship",40,60,90],["fish",180,120,50],["crab",270,170,54],["umbrella",110,130,90]],
+  facts:[["What is sailing on the sea?","a ship",["a train","a car","a bus"]],["What is swimming in the water?","a fish",["a cow","a hen","a dog"]],["What is walking on the sand?","a crab",["a lion","a bus","a cat"]],["What gives shade on the beach?","the umbrella",["the fish","the crab","the ship"]]]}];
+function xRead(){
+  const all=SCENES.flatMap((s,i)=>s.facts.map((f,j)=>[i,j])),[i,j]=next1("read",all),s=SCENES[i],[q,a,w]=s.facts[j];
+  return {key:s.name+q,scene:`<svg class="art readscene" viewBox="0 0 400 220" aria-hidden="true">${s.bg}${s.items.map(x=>put(...x)).join("")}</svg>`,caption:s.name,q,speak:EN(`${s.name}. ${q}`),opts:mcq(a,w),grid:N()===4?"c2":"c3",learn:learnEN(null,`${s.name}: <b>${cap(a)}</b>`)};
+}
+
+/* ---------------- Class 1–2 stage: NCERT Mridang Class 1 ---------------- */
+const HANDS1=[["We clap with our ...","hands",["ears","nose","eyes"],"hand"],["We wave our hand to say ...","hello",["sorry","please","thank you"],"hand"],["We hold a spoon in our ...","hand",["foot","ear","nose"],"hand"],["How many hands do we have?","two",["one","three","five"],"hand"],["We wash our hands before we ...","eat",["sleep","sing","run"],"soap"],["We see with our ...","eyes",["hands","feet","knees"],"eye"]];
+const HANDS2=[["We write with a pencil in our ...","hand",["leg","ear","nose"],"book"],["We use our hands to ___ a ball.","catch",["smell","hear","taste"],"ball"],["We fold our hands to say ...","namaste",["goodbye","sorry","run"],"hand"],["Hands help us to ___ pictures.","draw",["hear","smell","taste"],"book"],["After playing in the mud, we wash our hands with ...","soap",["sand","oil","mud"],"soap"],["We cover our mouth with a hand when we ...","sneeze",["sing","read","walk"],"hand"]];
+const HANDS3=[["Which of these do we do with our hands?","tie shoe laces",["hear music","smell a flower","see a rainbow"],"hand"],["Which word means hitting our hands together to make a sound?","clap",["hop","blink","sniff"],"hand"],["We should keep our nails short and ...","clean",["dirty","long","black"],"hand"],["Ravi helps his mother. He uses his hands to ___ the plants.","water",["smell","hear","see"],"plant"],["Which one needs both hands?","clapping",["blinking","hopping","smiling"],"hand"],["Our hands have ___ fingers in all.","ten",["five","eight","twenty"],"hand"]];
+const CAP1=[["What did the man sell?","caps",["fruits","shoes","books"],"hat"],["Where did the monkeys sit?","in a tree",["in a hut","in the river","in a bus"],"tree"],["Who took the caps?","the monkeys",["the birds","the cows","the children"],"monkey"],["The man was tired. What did he do under the tree?","he slept",["he swam","he sang","he cooked"],"tree"],["Monkeys like to copy. Copy means ...","do the same thing",["run away","eat food","go to sleep"],"monkey"],["What did the monkeys put on their heads?","the caps",["shoes","plates","rings"],"hat"]];
+const CAP2=[["When the man woke up, his basket was ...","empty",["full","on fire","in the river"],"hat"],["The man looked up and saw his caps on the ...","monkeys",["clouds","birds","houses"],"monkey"],["The man shook his fist. The monkeys ...","shook their fists",["went to sleep","ran home","started crying"],"monkey"],["The man threw his cap on the ground. The monkeys ...","threw their caps down",["kept the caps","ate the caps","hid the caps"],"hat"],["At the end, the man ___ the caps.","picked up",["lost","burnt","gave away"],"hat"],["The man got his caps back because monkeys love to ...","copy",["sleep","eat","shout"],"monkey"]];
+const CAP3=[["What did the cap-seller do FIRST?","He walked to sell his caps",["He threw his cap down","He picked up the caps","He saw the monkeys with caps"],"hat"],["What did he do LAST?","He picked up the caps and went away",["He slept under the tree","He shook his fist","He walked to the market"],"hat"],["Why did the monkeys throw their caps down?","They copied the man",["They were angry","The wind blew","The caps were wet"],"monkey"],["Which word best tells about the cap-seller?","clever",["lazy","rude","scared"],"hat"],["Which word best tells about the monkeys?","naughty",["sleepy","sad","quiet"],"monkey"],["What does the story teach us?","Think calmly to solve a problem",["Never go to a market","Monkeys are bad","Always sleep under trees"],"tree"]];
+
+/* ---------------- NCERT Mridang Class 2 ---------------- */
+const BIKE1=[["How many wheels does a bicycle have?","two",["three","four","one"],"bicycle"],["What do we ring so people move aside?","the bell",["the wheel","the seat","the chain"],"bell"],["We sit on the ___ of a bicycle.","seat",["bell","wheel","pedal"],"bicycle"],["We push the ___ with our feet.","pedals",["handle","bell","seat"],"bicycle"],["We hold the ___ with our hands.","handle",["pedals","wheels","chain"],"bicycle"],["A bicycle moves when we ...","pedal",["sing","sleep","clap"],"bicycle"]];
+const BIKE2=[["What should we wear on our head when we ride?","a helmet",["a paper hat","a crown","a scarf"],"bicycle"],["Where should children ride a bicycle?","in a safe place like a park",["in the middle of a busy road","on a railway track","inside the kitchen"],"park"],["The bicycle chain helps to turn the ...","back wheel",["bell","seat","handle"],"bicycle"],["A bicycle does not need petrol. It runs on ...","our leg power",["water","electricity","milk"],"bicycle"],["Riding a bicycle keeps our body ...","fit and strong",["sleepy","sick","dirty"],"bicycle"],["When the light is red, the bicycle must ...","stop",["go fast","turn around","keep ringing"],"trafficred"]];
+const BIKE3=[["Which part of a bicycle stops it?","the brakes",["the bell","the seat","the basket"],"bicycle"],["Which is NOT a part of a bicycle?","a steering wheel",["a pedal","a chain","a bell"],"bicycle"],["Why does a bicycle have a light?","to be seen at night",["to cook food","to make music","to keep it cool"],"bulb"],["A cycle with three wheels is called a ...","tricycle",["motorcycle","bus","train"],"bicycle"],["Which word rhymes with 'ride'?","slide",["ring","road","run"],"bicycle"],["What is the safest way to cross a busy road with a bicycle?","Get down and walk it across",["Ride very fast","Close your eyes","Ride across without looking"],"trafficlight"]];
+const TOUCH1=[["A feather feels ...","soft",["hard","hot","sharp"],"feather"],["An ice cream feels ...","cold",["hot","rough","hard"],"icecream"],["A teddy bear feels ...","soft",["hard","sharp","hot"],"teddy"],["A bell feels ...","hard",["soft","fluffy","wet"],"bell"],["The sun feels ...","hot",["cold","soft","wet"],"sun"],["A sweater feels ...","warm",["cold","sharp","wet"],"sweater"]];
+const TOUCH2=[["Close your eyes. You touch something cold and sweet. It is ...","an ice cream",["a hot roti","a stone","a book"],"icecream"],["Close your eyes. You hear 'ring ring'. It is ...","a phone",["a cat","a tree","a cake"],"phone"],["Close your eyes. You smell something sweet in the garden. It is ...","a flower",["a shoe","a bus","a clock"],"flower"],["The bark of a tree feels ...","rough",["smooth","soft","sticky"],"tree"],["An apple feels ...","smooth",["rough","fluffy","sharp"],"apple"],["Rain on our hands feels ...","wet",["dry","hot","hard"],"rain"]];
+const TOUCH3=[["Which one feels rough?","the bark of a tree",["a silk scarf","a glass marble","a feather"],"tree"],["Which one feels smooth?","a glass bottle",["sandpaper","a coconut shell","a brick"],"apple"],["Which one is sticky?","honey",["water","sand","milk"],"honey"],["We cannot see the wind, but we can ___ it.","feel",["eat","paint","hold"],"kite"],["People who cannot see can read raised dots with their fingers. This writing is called ...","Braille",["Tamil","cursive","Morse code"],"book"],["Which sense tells you the milk is hot before you drink it?","touch",["sight","hearing","smell"],"milk"]];
+const TOWN1=[["Where do we go when we are sick?","hospital",["park","shop","school"],"hospital"],["Where do we learn and read?","school",["hospital","police station","shop"],"school"],["Where do we play on swings?","park",["post office","hospital","shop"],"park"],["Where do we post a letter?","post office",["park","school","shop"],"postoffice"],["Where do we buy fruits?","shop",["school","hospital","park"],"shop"],["Who helps us if we are lost?","a police officer",["a cat","a tree","a ball"],"police"]];
+const TOWN2=[["On the way to school, we cross the road at the ...","zebra crossing",["river","rooftop","bus top"],"trafficlight"],["Where do grown-ups keep money safe?","bank",["park","bakery","zoo"],"shop"],["Where do trains stop?","railway station",["bus stop","post office","school"],"train"],["Where do we borrow books to read?","library",["bakery","garage","bank"],"book"],["Where can we see many wild animals?","zoo",["school","hospital","bank"],"lion"],["The fire engine comes from the ...","fire station",["police station","post office","bank"],"fireengine"]];
+const TOWN3=[["Which place helps us send a parcel?","post office",["hospital","park","library"],"postoffice"],["Which place should be kept quiet?","hospital",["playground","market","fair"],"hospital"],["Where do we buy medicines?","chemist shop",["bakery","toy shop","shoe shop"],"hospital"],["Which is the safest way to walk to school?","on the footpath",["in the middle of the road","between moving cars","on the railway line"],"school"],["A map helps us to ...","find our way",["cook food","sing songs","grow plants"],"earth"],["A small place with farms and huts is a ...","village",["city","planet","forest"],"hut"]];
+const CLOUD1=[["When it rains, we carry an ...","umbrella",["ice cream","kite","ball"],"umbrella"],["Dark clouds bring ...","rain",["toys","sweets","stars"],"cloud"],["On a sunny day the sky is ...","bright",["dark","green","pink"],"sun"],["A windy day is good for flying a ...","kite",["boat","bus","cake"],"kite"],["Clouds float in the ...","sky",["river","box","ground"],"cloud"],["After the rain, we may see a ...","rainbow",["moon","train","tree"],"rainbow"]];
+const CLOUD2=[["White fluffy clouds look like ...","cotton",["stones","fire","ink"],"cloud"],["We wear a raincoat on a ___ day.","rainy",["sunny","windy","snowy"],"raincoat"],["We wear a sweater on a ___ day.","cold",["hot","rainy","sunny"],"sweater"],["Which weather is best for drying clothes?","sunny",["rainy","foggy","stormy"],"sun"],["Clouds are made of tiny drops of ...","water",["milk","sand","oil"],"cloud"],["A loud sound in the sky during a storm is ...","thunder",["music","a bell","a horn"],"cloud"]];
+const CLOUD3=[["What do we call the bright flash in the sky during a storm?","lightning",["sunshine","moonlight","starlight"],"cloud"],["Which word tells about the weather?","cloudy",["happy","tasty","heavy"],"cloud"],["Mira says a cloud looks like an elephant. She is using her ...","imagination",["nose","umbrella","pencil"],"cloud"],["Why do clouds move across the sky?","the wind pushes them",["they have legs","birds pull them","the sun eats them"],"cloud"],["Which pair goes together?","rain and umbrella",["sun and sweater","snow and swimsuit","wind and candle"],"umbrella"],["The rainy season in India is called the ...","monsoon",["summer camp","winter fog","spring time"],"rain"]];
+const CROW1=[["What colour is a crow?","black",["pink","green","white"],"crow"],["A crow says ...","caw caw",["moo moo","quack quack","meow"],"crow"],["A crow has two ...","wings",["tails","horns","trunks"],"crow"],["Where does a monkey like to climb?","trees",["rivers","clouds","cars"],"monkey"],["A monkey loves to eat ...","bananas",["stones","paper","soap"],"banana"],["A crow builds a ...","nest",["hut","kennel","hive"],"nest"]];
+const CROW2=[["Crows help keep our streets clean by eating ...","leftover food",["flowers","stones","clothes"],"crow"],["A monkey uses its long ___ to hold branches.","tail",["ears","nose","teeth"],"monkey"],["In an old story, a thirsty crow dropped ___ into a pot to raise the water.","pebbles",["leaves","feathers","sweets"],"pot"],["The thirsty crow was ...","clever",["lazy","sleepy","rude"],"crow"],["A group of monkeys is called a ...","troop",["herd","flock","school"],"monkey"],["A crow can ___ high in the sky.","fly",["swim","crawl","dig"],"crow"]];
+const CROW3=[["Why did the thirsty crow drop pebbles into the pot?","to bring the water up",["to break the pot","to make music","to build a nest"],"pot"],["Which word describes a smart monkey?","clever",["clumsy","careless","forgetful"],"monkey"],["Which one is NOT true about crows?","Crows cannot fly",["Crows are black","Crows say caw caw","Crows build nests"],"crow"],["Monkeys and crows both like to stay in ...","trees",["the sea","deserts","igloos"],"tree"],["What does the thirsty crow teach us?","Never give up",["Always sleep","Never drink water","Fly away from problems"],"crow"],["Which animal can hang from a branch by its tail?","monkey",["crow","cow","fish"],"monkey"]];
+const IND1=[["Our country is ...","India",["Africa","the moon","the sea"],"flag"],["People in Tamil Nadu speak ...","Tamil",["French","Chinese","Spanish"],"flag"],["Our national flag has ___ colours and a blue wheel.","three",["two","five","ten"],"flag"],["We are all ...","Indians",["aliens","fish","birds"],"flag"],["The blue wheel in our flag is the ...","Ashoka Chakra",["sun wheel","bus wheel","clock"],"flag"],["People in India speak ___ languages.","many",["no","only one","only two"],"flag"]];
+const IND2=[["People in Kerala speak ...","Malayalam",["Tamil","Bengali","Punjabi"],"flag"],["People in Karnataka speak ...","Kannada",["Marathi","Odia","Assamese"],"flag"],["People in West Bengal speak ...","Bengali",["Telugu","Kannada","Tamil"],"flag"],["People in Andhra Pradesh and Telangana speak ...","Telugu",["Malayalam","Gujarati","Punjabi"],"flag"],["People in Maharashtra speak ...","Marathi",["Tamil","Odia","Bengali"],"flag"],["People in Gujarat speak ...","Gujarati",["Kannada","Tamil","Assamese"],"flag"]];
+const IND3=[["'Vanakkam' in Tamil and 'Namaste' in Hindi are ways to say ...","hello",["goodbye","sorry","thank you"],"flag"],["Unity in diversity means ...","we are different but together",["everyone is the same","we fight a lot","we live alone"],"flag"],["Our national anthem is ...","Jana Gana Mana",["Twinkle Twinkle","Happy Birthday","Baa Baa Black Sheep"],"flag"],["The capital of India is ...","New Delhi",["Chennai","Mumbai","Kolkata"],"flag"],["People in Punjab speak ...","Punjabi",["Tamil","Malayalam","Odia"],"flag"],["People in Odisha speak ...","Odia",["Kannada","Marathi","Telugu"],"flag"]];
+
+/* ---------------- English practice for Class 1–2 (our own) ---------------- */
+const NAMET=[["teacher","person"],["doctor","person"],["farmer","person"],["girl","person"],["boy","person"],["cow","animal"],["lion","animal"],["dog","animal"],["frog","animal"],["monkey","animal"],["school","place"],["park","place"],["hospital","place"],["zoo","place"],["village","place"],["ball","thing"],["book","thing"],["cup","thing"],["chair","thing"],["kite","thing"]];
+const NAMEL={person:"a person",animal:"an animal",place:"a place",thing:"a thing"};
+const xNaming=()=>catGame("naming",NAMET,c=>NAMEL[c]);
+const SING2=[["The cat","happy","cat"],["The sun","hot","sun"],["My bag","heavy",null],["The ball","red","ball"],["Ravi","in the park","park"],["The kite","in the sky","kite"],["The cake","sweet","cake"]];
+const PLUR2=[["The cats","happy","cat"],["The birds","in the tree","bird"],["My shoes","new",null],["The balls","red","ball"],["Ravi and Mira","in the park","park"],["The kites","in the sky","kite"],["The stars","bright","star"]];
+function xIsAre(){
+  const pl=Math.random()<.5,[s,c,pic]=next1(pl?"plu":"sin",pl?PLUR2:SING2);
+  if(LVL===1){const a=pl?"are":"is";return {key:s+c,art:pic,prompt:`<div class="sentence">${s} ___ ${c}.</div>`,q:"Choose is or are.",speak:EN(`${s}, blank, ${c}. Is, or are?`),opts:fixed(["is","are"],a),grid:"c2",learn:learnEN(pic,`${s} <b>${a}</b> ${c}.`)};}
+  if(LVL===2){const past=Math.random()<.5,a=past?(pl?"were":"was"):(pl?"are":"is"),pre=past?"Yesterday, ":"";
+    return {key:s+c,art:pic,prompt:`<div class="sentence">${pre}${pre?s.charAt(0).toLowerCase()+s.slice(1):s} ___ ${c}.</div>`.replace("ravi","Ravi"),q:past?"Choose was or were.":"Choose is or are.",speak:EN(`${pre}${s}, blank, ${c}.`),opts:fixed(past?["was","were"]:["is","are"],a),grid:"c2",learn:learnEN(pic,`${pre}${pre?s.charAt(0).toLowerCase()+s.slice(1):s} <b>${a}</b> ${c}.`.replace("ravi","Ravi"))};}
+  const past=Math.random()<.5,a=past?(pl?"were":"was"):(pl?"are":"is"),pre=past?"Yesterday, ":"Today, ",sub=s.charAt(0).toLowerCase()+s.slice(1);
+  return {key:s+c,art:pic,prompt:`<div class="sentence">${pre}${sub.replace("ravi","Ravi")} ___ ${c}.</div>`,q:"Fill in the blank.",speak:EN(`${pre}${s}, blank, ${c}.`),opts:fixed(shuffle(["is","are","was","were"]),a),grid:"c2",learn:learnEN(pic,`${pre}${sub.replace("ravi","Ravi")} <b>${a}</b> ${c}.`)};
+}
+const SENTS1=["The sun is hot.","I see a kite.","The cat is fat.","We like to play.","The bus is big.","Birds can fly."];
+const SENTS2=["The cat is on the mat.","Fish swim in the water.","My mother cooks food.","I love my family.","We go to school.","The ball is under the bed."];
+const SENTS3=["The monkey climbs the tall tree.","Mira flies a kite in the park.","We drink clean water every day.","The farmer grows rice in the field.","My father reads the newspaper.","The crow drinks water from the pot."];
+function xOrder(){
+  const s=next1("sent",byL(SENTS1,SENTS2,SENTS3)),words=s.replace(".","").split(" "),right=s;
+  const jumble=()=>{let w;do{w=shuffle(words);}while(w.join(" ")===words.join(" "));return w;};
+  const shown=jumble(),wr=new Set();let g=0;
+  while(wr.size<N()-1&&g<50){g++;const w=jumble(),t=cap(w.join(" ").toLowerCase().replace(/\bi\b/g,"I").replace("mira","Mira"))+".";if(t!==right&&!/^(Is|Are|Can|Do|We|I) /.test(t)||t!==right&&w[0]===words[0])wr.add(t);}
+  return {key:s,prompt:`<div class="chips">${shown.map(w=>`<span class="chip">${w}</span>`).join(" ")}</div>`,q:"Which sentence is in the right order?",speak:EN("Put the words in the right order. Which sentence is right?"),opts:shuffle([right].concat([...wr])).map(x=>({html:L(x),txt:x,ok:x===right,cls:"word1"})),grid:"c1",nogame:true,learn:learnEN(null,`<b>${right}</b>`)};
+}
+const GEN=[["boy","girl"],["man","woman"],["king","queen"],["father","mother"],["brother","sister"],["uncle","aunt"],["grandfather","grandmother"],["son","daughter"],["prince","princess"],["lion","lioness"],["tiger","tigress"],["husband","wife"],["nephew","niece"],["rooster","hen"]];
+function xGender(){
+  const [m,f]=next1("gen",LVL===1?GEN.slice(0,7):GEN),toF=LVL===1||Math.random()<.6,ask=toF?m:f,ans=toF?f:m;
+  const pool=GEN.map(x=>toF?x[1]:x[0]);
+  return {key:m,prompt:`<div class="bigletter place">${ask}</div>`,q:toF?"What is the girl word?":"What is the boy word?",speak:EN(`${ask}. What is the ${toF?"girl":"boy"} word?`),opts:wordOpts(ans,pool),grid:N()===4?"c2":"c3",learn:learnEN(null,`${m} → <b>${f}</b>`)};
+}
+
+/* ---------------- EVS from CBSE schools' Class 1–2 syllabi ---------------- */
+const SEAS1=[["In summer, the weather is ...","hot",["cold","snowy","dark"],"sun"],["In winter, we wear ...","sweaters",["swimsuits","raincoats","thin vests"],"sweater"],["In the rainy season, we use ...","umbrellas",["sunglasses","sweaters","kites"],"umbrella"],["A cold ice cream feels nice in ...","summer",["winter","the night","the snow"],"icecream"],["In spring, we see many ...","flowers",["snowmen","umbrellas","sweaters"],"flower"],["Which season has the most rain?","rainy season",["summer","winter","spring"],"rain"]];
+const SEAS2=[["The rainy season is also called the ...","monsoon",["holiday","harvest","festival"],"rain"],["In winter, days are ___ and nights are long.","short",["long","hot","wet"],"moon"],["In summer, we should drink plenty of ...","water",["oil","soda","nothing"],"tap"],["Many trees drop their leaves in ...","autumn",["monsoon","spring","the rainy season"],"leaf"],["Which clothes are best for summer?","cotton clothes",["woollen clothes","leather jackets","raincoats"],"tshirt"],["We often see fog on ___ mornings.","winter",["summer","sunny","hot"],"cloud"]];
+const SEAS3=[["Which pair goes together?","winter and blanket",["summer and sweater","rainy season and sunglasses","spring and snowman"],"sweater"],["Which season comes after winter?","spring",["autumn","monsoon","none"],"flower"],["Why do we feel hot in summer?","the sun shines strongly",["the moon is near","it rains a lot","the wind is cold"],"sun"],["Farmers are happy in the monsoon because ...","rain waters their crops",["schools close","they can fly kites","it is cold"],"rain"],["Which season is best for a picnic in the park?","spring",["the heavy monsoon","a stormy night","a very hot summer noon"],"park"],["In winter, snow falls in ...","the mountains",["the desert","the sea","the kitchen"],"mountain"]];
+const COMM1=[["We talk to Grandma far away using a ...","phone",["spoon","ball","cup"],"phone"],["We put a letter inside an ...","envelope",["oven","umbrella","egg"],"envelope"],["We watch the news on the ...","TV",["fan","bed","tap"],"tv"],["The postman brings us ...","letters",["rain","stars","trees"],"letter"],["We talk to a friend next to us by ...","speaking",["posting a letter","climbing a tree","sending a parcel"],"boy"],["We read the news in a ...","newspaper",["teapot","shoe","pillow"],"book"]];
+const COMM2=[["Which one sends a message the fastest?","a phone call",["a letter by post","a parcel","a postcard"],"phone"],["A message typed and sent on a computer or phone is an ...","email",["envelope","eraser","engine"],"phone"],["People who cannot hear can talk using ...","sign language",["loud music","whistles","drums"],"hand"],["A letter needs a ___ before we post it.","stamp",["spoon","balloon","ribbon"],"envelope"],["Traffic lights talk to drivers using ...","colours",["songs","letters","smells"],"trafficlight"],["We send greeting cards on ...","festivals and birthdays",["rainy nights only","school tests","bath time"],"cake"]];
+const COMM3=[["Which is NOT a way to send a message?","sleeping",["writing","talking","drawing"],"bed"],["Long ago, people sent messages tied to ...","pigeons",["mobile phones","emails","video calls"],"bird"],["Which one lets us see and talk at the same time?","a video call",["a letter","a radio","a newspaper"],"phone"],["Why do we write an address on a letter?","so the postman knows where to take it",["to make it pretty","to make it heavy","to keep it secret"],"envelope"],["Waving goodbye is talking with our ...","hands",["ears","nose","feet"],"hand"],["A school bell tells us ...","when a class starts or ends",["what to eat","the weather","a story"],"bell"]];
+const TIME1=[["We wake up in the ...","morning",["night","evening","afternoon"],"sun"],["We sleep at ...","night",["noon","morning","lunch time"],"moon"],["The sun rises in the ...","east",["west","north","south"],"sun"],["We eat lunch in the ...","afternoon",["midnight","early morning","night"],"rice"],["We see stars at ...","night",["noon","morning","lunch time"],"star"],["The sun sets in the ...","west",["east","north","south"],"sun"]];
+const TIME2=[["Which day comes after Monday?","Tuesday",["Sunday","Friday","Thursday"],"calendar"],["Which day comes before Sunday?","Saturday",["Monday","Wednesday","Friday"],"calendar"],["A week has ___ days.","seven",["five","ten","twelve"],"calendar"],["Most people write with their right hand. The other hand is the ___ hand.","left",["top","back","front"],"hand"],["A clock tells us the ...","time",["weather","colour","smell"],"clock"],["When you face the rising sun, you are facing ...","east",["west","south","north"],"sun"]];
+const TIME3=[["If the sun rises in front of you, it sets ...","behind you",["in front of you","on your head","under your feet"],"sun"],["Which tool shows us directions?","a compass",["a spoon","a ruler","a kettle"],"earth"],["Which comes last in a day?","night",["morning","noon","afternoon"],"moon"],["Twelve months make one ...","year",["week","day","hour"],"calendar"],["Which month comes after June?","July",["May","August","January"],"calendar"],["Which month comes first in the year?","January",["March","December","June"],"calendar"]];
+const SKY1=[["We see the sun in the ...","day",["night","dark","dream"],"sun"],["The moon shines at ...","night",["noon","lunch time","morning"],"moon"],["Stars look like tiny ...","twinkling lights",["balls of wool","green leaves","fish"],"star"],["We live on the planet ...","Earth",["Mars","Sun","Moon"],"earth"],["The sun gives us light and ...","heat",["rain","snow","ice"],"sun"],["An astronaut travels in a ...","rocket",["boat","bus","bicycle"],"rocket"]];
+const SKY2=[["The sun is a big ...","star",["planet","moon","cloud"],"sun"],["The moon goes round the ...","Earth",["Mars","stars","clouds"],"moon"],["The Earth goes round the ...","Sun",["Moon","Mars","stars"],"earth"],["The moon has no light of its own. It shines with light from the ...","Sun",["Earth","stars","lamps"],"moon"],["A group of stars that makes a shape in the sky is a ...","constellation",["cloud","rainbow","comet"],"star"],["The red planet is ...","Mars",["Earth","Jupiter","Venus"],"mars"]];
+const SKY3=[["Why can't we see stars in the day?","the sun is too bright",["stars go to sleep","clouds eat them","they fall down"],"star"],["The first person to walk on the moon was ...","Neil Armstrong",["Kalpana Chawla","Rakesh Sharma","A. P. J. Abdul Kalam"],"astronaut"],["The first Indian to go to space was ...","Rakesh Sharma",["Neil Armstrong","Mahatma Gandhi","C. V. Raman"],"astronaut"],["Which planet has big rings?","Saturn",["Earth","Mars","Mercury"],"saturn"],["India's mission that landed near the moon's south pole in 2023 is ...","Chandrayaan-3",["Mangalyaan","Apollo 11","Gaganyaan"],"rocket"],["The biggest planet is ...","Jupiter",["Earth","Mars","Venus"],"jupiter"]];
+const FOOD1=[["Rice and roti give us ...","energy",["sleep","colour","noise"],"rice"],["Milk helps us grow ...","strong",["sleepy","sick","tired"],"milk"],["Fruits and vegetables keep us ...","healthy",["ill","weak","sad"],"apple"],["We should eat ___ food.","fresh",["stale","dirty","rotten"],"apple"],["Before eating, we should ...","wash our hands",["play in mud","go to sleep","shout"],"soap"],["Which is healthy food?","carrot",["chips","candy","cola"],"carrot"]];
+const FOOD2=[["Dal, milk and paneer help our body to ...","grow and build muscles",["sleep more","stay dirty","get sick"],"milk"],["Fruits and green vegetables protect us from ...","illness",["rain","friends","school"],"spinach"],["A meal with every kind of food we need is a ___ diet.","balanced",["junk","empty","sweet"],"rice"],["We get milk from a ...","cow",["hen","tree","cloud"],"cow"],["Honey is made by ...","bees",["cows","ants","fish"],"bee"],["Which food can we eat without cooking?","an apple",["raw rice","dry dal","flour"],"apple"]];
+const FOOD3=[["Rice belongs to which food group?","energy-giving food",["body-building food","protective food","junk food"],"rice"],["Milk belongs to which food group?","body-building food",["energy-giving food","junk food","protective food"],"milk"],["Spinach belongs to which food group?","protective food",["energy-giving food","body-building food","junk food"],"spinach"],["Which food must be cooked before eating?","rice",["apple","banana","cucumber"],"rice"],["We should brush our teeth after eating because ...","it keeps our teeth clean",["it makes us sleepy","it makes food tasty","it makes teeth long"],"toothbrush"],["Which is junk food?","a packet of chips",["a bowl of dal","an orange","a glass of milk"],"cake"]];
+const HOUSE1=[["A house made of mud and straw is a ___ house.","kutcha",["pucca","glass","paper"],"hut"],["A house made of bricks and cement is a ___ house.","pucca",["kutcha","ice","paper"],"house"],["An igloo is made of ...","ice",["bricks","wood","mud"],"igloo"],["A tent is made of ...","cloth",["stone","ice","glass"],"tent"],["A house keeps us ...","safe",["wet","hungry","lost"],"house"],["A dog lives in a ...","kennel",["nest","hive","igloo"],"kennel"]];
+const HOUSE2=[["Houses in rainy places have ___ roofs.","sloping",["flat","no","paper"],"house"],["Houses in hot, dry places often have ___ roofs.","flat",["sloping","ice","cloth"],"house"],["A houseboat floats on ...","water",["sand","snow","clouds"],"boat"],["A house built on tall poles above water is a ...","stilt house",["igloo","tent","tree house"],"hut"],["A tall building with many homes is an ...","apartment",["igloo","tent","hut"],"house"],["People who move from place to place often live in ...","tents",["igloos","palaces","apartments"],"tent"]];
+const HOUSE3=[["Why do houses in the hills have sloping roofs?","so rain and snow slide off",["to look funny","to keep birds away","to stop the wind"],"mountain"],["Which is NOT used to build a pucca house?","straw",["bricks","cement","steel"],"house"],["Why is a kutcha house not safe in heavy rain?","the mud can wash away",["it is too strong","it is made of steel","it has no door"],"hut"],["Where would you find an igloo?","in very cold, snowy places",["in hot deserts","in rainforests","at the beach"],"igloo"],["A caravan is a house on ...","wheels",["water","trees","ice"],"car"],["Which house is best for a very hot desert?","thick walls and small windows",["glass walls","ice walls","no walls"],"desert"]];
+const FAB1=[["Cotton clothes are good for ...","summer",["winter","snow","ice"],"tshirt"],["Woollen clothes keep us ...","warm",["cool","wet","dirty"],"sweater"],["A raincoat keeps us ...","dry",["wet","hot","dirty"],"raincoat"],["Wool comes from ...","sheep",["cows","trees","fish"],"sheep"],["We wear a uniform to ...","school",["bed","the bath","swim"],"school"],["Cotton comes from a ...","plant",["sheep","stone","cloud"],"plant"]];
+const FAB2=[["Silk comes from the ...","silkworm",["sheep","cotton plant","goat"],"caterpillar"],["A raincoat is made of ...","plastic",["cotton","wool","paper"],"raincoat"],["Doctors and nurses wear ___ at work.","uniforms",["costumes","pyjamas","swimsuits"],"stetho"],["We should wear ___ clothes every day.","clean",["dirty","torn","wet"],"tshirt"],["Strong bags and ropes are made from ...","jute",["silk","ice","paper"],"plant"],["Firefighters wear special clothes that protect them from ...","fire",["food","music","books"],"fireengine"]];
+const FAB3=[["Which is a natural fibre?","cotton",["nylon","polyester","plastic"],"plant"],["Which is a man-made fibre?","nylon",["cotton","wool","silk"],"raincoat"],["Which order makes a cotton shirt?","plant → thread → cloth → shirt",["shirt → cloth → thread → plant","cloth → plant → shirt → thread","thread → shirt → plant → cloth"],"tshirt"],["Why do we like dark clothes in winter?","they soak up the sun's heat",["they look sad","they are lighter","they keep us wet"],"sweater"],["Which clothes are best for a rainy day?","a raincoat and boots",["a silk dress","a woollen sweater only","a party suit"],"raincoat"],["Wool is spun into yarn and then ...","knitted into sweaters",["cooked","planted","melted"],"wool"]];
+const WAT1=[["We get water at home from a ...","tap",["tree","bus","book"],"tap"],["Rain fills our ...","rivers and lakes",["shoes","books","beds"],"river"],["We should drink ___ water.","clean",["dirty","muddy","sea"],"tap"],["Turn off the tap to ___ water.","save",["waste","break","heat"],"tap"],["Fish live in ...","water",["sand","trees","clouds"],"fish"],["Plants need ___ to grow.","water",["oil","milk","soda"],"plant"]];
+const WAT2=[["Water from under the ground comes up through a ...","well",["cloud","roof","shop"],"tap"],["We can make water safe by ___ it.","boiling",["freezing","painting","shaking"],"pot"],["Water in the sea is ...","salty",["sweet","sugary","fizzy"],"boat"],["When water gets very cold, it becomes ...","ice",["steam","sand","oil"],"igloo"],["When water is heated, it turns into ...","steam",["ice","stone","milk"],"pot"],["We should keep our drinking water ...","covered",["open to flies","dirty","in the mud"],"pot"]];
+const WAT3=[["Which is the water cycle in the right order?","sun heats water → clouds form → rain falls",["rain falls → sun heats water → clouds sleep","clouds form → sand falls → sun sets","rain falls → ice melts → clouds eat"],"cloud"],["Collecting rainwater to use later is called ...","rainwater harvesting",["water wasting","water painting","water racing"],"rain"],["Which is a good way to save water?","use a bucket, not a running hose",["leave the tap open","play with the hose","wash the car every day"],"tap"],["Which water is safe to drink?","boiled and filtered water",["pond water","sea water","puddle water"],"pot"],["Why should we not throw rubbish into rivers?","it makes the water dirty",["it makes fish happy","it cleans the river","it makes the river bigger"],"river"],["Which is a source of water?","a lake",["a desert","a sand dune","a rock"],"river"]];
+const BONE1=[["Inside our body there are many ...","bones",["stones","toys","flowers"],"boy"],["Bones make our body ...","strong",["soft like jelly","wet","sleepy"],"boy"],["Milk helps make our bones ...","strong",["weak","blue","small"],"milk"],["The bones of the head make the ...","skull",["knee","toe","ear"],"brain"],["Muscles help us to ...","move",["sleep","see","smell"],"ball"],["We should sit and stand ...","straight",["bent","upside down","on one toe"],"boy"]];
+const BONE2=[["The skull protects our ...","brain",["stomach","hands","feet"],"brain"],["The ribs protect our heart and ...","lungs",["eyes","nails","hair"],"lungs"],["The long bone down our back is the ...","backbone",["skull","ribs","toes"],"boy"],["Bones meet each other at ...","joints",["muscles","nails","teeth"],"hand"],["Exercise makes our muscles ...","strong",["weak","soft","sleepy"],"ball"],["Our elbows and knees are ...","joints",["muscles","organs","nails"],"hand"]];
+const BONE3=[["About how many bones does a grown-up have?","206",["20","2000","6"],"boy"],["Which joint helps us bend our leg?","knee",["elbow","wrist","neck"],"boy"],["The heart is also a ...","muscle",["bone","joint","nail"],"heart"],["What helps our bones stay strong?","milk and sunlight",["chips and soda","sleeping all day","sweets"],"milk"],["Why should we wear a helmet when cycling?","to protect our skull and brain",["to look tall","to keep our hair dry","to hear better"],"bicycle"],["Which is the longest bone in our body?","the thigh bone",["a finger bone","an ear bone","a rib"],"boy"]];
+const CEL1=[["Pongal is the harvest festival of ...","Tamil Nadu",["Punjab","Assam","Gujarat"],"sun"],["Diwali is the festival of ...","lights",["kites","colours","water"],"diya"],["Holi is the festival of ...","colours",["lights","kites","boats"],"flower"],["On Independence Day we hoist the ...","national flag",["kite","balloon","umbrella"],"flag"],["Christmas is celebrated in ...","December",["June","April","August"],"star"],["On Children's Day we remember ...","Jawaharlal Nehru",["Neil Armstrong","Santa Claus","Rakesh Sharma"],"flag"]];
+const CEL2=[["Independence Day is on ...","15 August",["26 January","2 October","14 November"],"flag"],["Republic Day is on ...","26 January",["15 August","25 December","1 May"],"flag"],["Gandhi Jayanti is on ...","2 October",["15 August","14 November","26 January"],"flag"],["Children's Day is on ...","14 November",["2 October","26 January","5 September"],"flag"],["Onam is the harvest festival of ...","Kerala",["Punjab","Assam","Bihar"],"flower"],["Baisakhi is the harvest festival of ...","Punjab",["Kerala","Tamil Nadu","Assam"],"wheat"]];
+const CEL3=[["Bihu is the harvest festival of ...","Assam",["Kerala","Punjab","Tamil Nadu"],"rice"],["Makar Sankranti is famous for flying ...","kites",["boats","rockets","balloons"],"kite"],["At Pongal, we thank the sun, the cows and the ...","farmers",["cars","clouds","shops"],"cow"],["Teachers' Day in India is on ...","5 September",["15 August","14 November","2 October"],"book"],["Eid is celebrated with prayers and ...","sharing sweets",["flying rockets","throwing colours","snowball fights"],"cake"],["Why do people celebrate harvest festivals?","to thank nature for good crops",["to start the rainy season","to close schools","to plant trees in winter"],"wheat"]];
+
+/* ---------------- add to the subjects ---------------- */
+(function(){
+  const X=SUBJECTS.find(s=>s.id==="x"),JP="NCERT · Jaadui Pitara play kit";
+  X.units.push({group:JP,id:"jmiss",t:"What Is Missing? (memory game)",art:"star",ref:"Memory and 'What is missing' cards",gen:xMissing},
+    {group:JP,id:"jsort",t:"Sort It Out",art:"butterfly",ref:"Classification cards",gen:xSort},
+    {group:JP,id:"jsteps",t:"Step by Step",art:"chick",ref:"Sequential thinking cards",gen:xSteps},
+    {group:JP,id:"jread",t:"Picture Reading",art:"train",ref:"Picture reading posters",gen:xRead});
+  const M1="NCERT · Class 1 English book (Mridang)",M2="NCERT · Class 2 English book (Mridang)",EP="Class 1–2 English practice",DB="Don Bosco School Liluah · Class 1–2 EVS",DP="Delhi Public School Haridwar · Class II EVS";
+  SUBJECTS.push({id:"c12",name:"Class 1–2: Next Step",lang:"en",color:"#f08c00",art:"bicycle",book:"A step above LKG, from NCERT Class 1–2 books and CBSE schools' Class 1–2 syllabi. No maths yet.",units:[
+   {group:M1,id:"hands",t:"Two Little Hands",art:"hand",ref:"Unit 1: My Family and Me",gen:()=>lv3("hands",HANDS1,HANDS2,HANDS3)},
+   {group:M1,id:"capseller",t:"The Cap-seller and the Monkeys",art:"monkey",ref:"Unit 2: Life Around Us",gen:()=>lv3("cap",CAP1,CAP2,CAP3)},
+   {group:M2,id:"bike",t:"My Bicycle",art:"bicycle",ref:"Unit 1: Fun with Friends",gen:()=>lv3("bike",BIKE1,BIKE2,BIKE3)},
+   {group:M2,id:"touch",t:"Seeing Without Seeing: Touch and Feel",art:"feather",ref:"Unit 2: Welcome to My World",gen:()=>lv3("touch",TOUCH1,TOUCH2,TOUCH3)},
+   {group:M2,id:"town",t:"Between Home and School: My Town",art:"school",ref:"Unit 3: Going Places",gen:()=>lv3("town",TOWN1,TOWN2,TOWN3)},
+   {group:M2,id:"clouds",t:"A Show of Clouds: Weather",art:"cloud",ref:"Unit 4: Life Around Us",gen:()=>lv3("cloud",CLOUD1,CLOUD2,CLOUD3)},
+   {group:M2,id:"crow",t:"The Crow and the Smart Monkey",art:"crow",ref:"Unit 4: Life Around Us",gen:()=>lv3("crow",CROW1,CROW2,CROW3)},
+   {group:M2,id:"indians",t:"We Are All Indians",art:"flag",ref:"Unit 5: Harmony",gen:()=>lv3("ind",IND1,IND2,IND3)},
+   {group:EP,id:"naming",t:"Naming Words",art:"book",ref:"Grammar",gen:xNaming},
+   {group:EP,id:"isare",t:"Is, Are, Was, Were",art:"cat",ref:"Grammar",gen:xIsAre},
+   {group:EP,id:"order",t:"Make a Sentence",art:"kite",ref:"Sentences",gen:xOrder},
+   {group:EP,id:"gender",t:"Boy and Girl Words",art:"girl",ref:"Grammar",gen:xGender},
+   {group:DB,id:"seasons",t:"Seasons in India",art:"umbrella",ref:"Class 1: Seasons in India",gen:()=>lv3("seas",SEAS1,SEAS2,SEAS3)},
+   {group:DB,id:"comm",t:"Ways We Communicate",art:"phone",ref:"Class 2 project",gen:()=>lv3("comm",COMM1,COMM2,COMM3)},
+   {group:DB,id:"timedir",t:"Time and Direction",art:"clock",ref:"Class 2: Time and Direction",gen:()=>lv3("time",TIME1,TIME2,TIME3)},
+   {group:DB,id:"sky",t:"Sun, Moon and Stars",art:"moon",ref:"Class 2: The Earth and the Moon",gen:()=>lv3("sky",SKY1,SKY2,SKY3)},
+   {group:DP,id:"foodgrp",t:"Eating Food: Food Groups",art:"roti",ref:"Eating Food",gen:()=>lv3("food",FOOD1,FOOD2,FOOD3)},
+   {group:DP,id:"houses",t:"Types of Houses",art:"hut",ref:"Types of Houses",gen:()=>lv3("house",HOUSE1,HOUSE2,HOUSE3)},
+   {group:DP,id:"fabric",t:"More About Clothes",art:"sweater",ref:"More About Clothes",gen:()=>lv3("fab",FAB1,FAB2,FAB3)},
+   {group:DP,id:"waterw",t:"Water We Drink",art:"tap",ref:"Water We Drink",gen:()=>lv3("wat",WAT1,WAT2,WAT3)},
+   {group:DP,id:"bones",t:"Bones and Muscles",art:"boy",ref:"Human Body",gen:()=>lv3("bone",BONE1,BONE2,BONE3)},
+   {group:DP,id:"celebrate",t:"Celebration Time",art:"diya",ref:"Celebration Time",gen:()=>lv3("cel",CEL1,CEL2,CEL3)}]});
+})();
+
 /* =============================== ENGINE =============================== */
 const $=s=>document.querySelector(s);
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
@@ -1869,7 +2185,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.7 · 22 Dec 2026";
+const VERSION="v4.8 · 22 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -1948,7 +2264,15 @@ const LVCOL=["#20bf6b","#f7b731","#eb3b5a"];
 
 /* ---------- screens ---------- */
 let SUB=null,UNIT=null;
-function art(name,size,bg){size=size||150;const b=bg?`<circle cx="60" cy="60" r="58" fill="${bg}" class="ns"/>`:"";return `<svg class="art" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${b}${D[name]||""}</svg>`;}
+const MOTION=(()=>{const m={};const set=(k,l)=>l.split(" ").forEach(n=>m[n]=k);
+  set("kite","kite");set("flap","bird crow owl eagle parrot");set("flutter","butterfly bee fly");set("plane","aeroplane");set("launch","rocket");
+  set("bounce","ball frog chick eggs monkey teddy giftbox");set("drive","car bus train fireengine toycar bicycle");set("rock","boat ship duck");set("swim","fish crab");
+  set("sway","wheat tree plant flower lotus leaf sprout spinach cane feather seed");set("spin","sun earth mercury venus mars jupiter saturn uranus neptune");set("twinkle","star moon rainbow");
+  set("ring","bell phone clock");set("beat","heart lungs brain stomach");set("glow","bulb diya");set("drop","rain umbrella tap cloud letter envelope");
+  set("walk","cow dog cat goat sheep lion tiger elephant camel pig hen squirrel calf ant snake peacock boy girl astronaut caterpillar");
+  set("jelly","soap roti apple cake lemon icecream lollipop pie rice milk honey cup peas cauli carrot banana pot");set("wave","flag tie");return m;})();
+function art(name,size,bg){size=size||150;const b=bg?`<circle cx="60" cy="60" r="58" fill="${bg}" class="ns"/>`:"";return `<svg class="art m-${MOTION[name]||"pop"}" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${b}<g class="mv">${D[name]||""}</g></svg>`;}
+function replayMotion(root){if(!root)return;root.querySelectorAll(".mv").forEach(g=>{g.classList.remove("mv");void g.getBoundingClientRect();g.classList.add("mv");});}
 const bestKey=(s,u,l)=>s.id+"/"+u.id+"/"+l;
 function levelDots(s,u){return [1,2,3].map(l=>{const b=store.best[bestKey(s,u,l)];return `<span class="ld" style="--c:${LVCOL[l-1]}">${b!=null?(Math.round(b*0.6)/2)+"★":"·"}</span>`;}).join("");}
 function home(){
@@ -2023,9 +2347,11 @@ function next(){
   if(cur.type==="plant"){K.querySelectorAll(".plantpick .part").forEach(g=>g.addEventListener("click",e=>{if(done)return;const ok=g.getAttribute("data-part")===cur.part;g.classList.add(ok?"hl":"wr");if(!ok)setTimeout(()=>g.classList.remove("wr"),500);answer(null,ok,e);}));}
   else{let grid=cur.grid||"c3";const n=cur.opts.length,longest=Math.max(...cur.opts.map(o=>strip(o.html).length));
     if(grid==="c3"&&n===4)grid="c2";if(grid==="c3"&&n===2)grid="c2";if(longest>22&&grid!=="c1")grid=n<=3?"c1":"c2";
-    const box=el("div","opts "+grid);
+    const mode=gameMode(cur,qn);
+    if(mode){K.appendChild(gameBox(mode,cur.opts));}
+    else{const box=el("div","opts "+grid+(cur.later?" later":""));
     cur.opts.forEach(o=>{const b=el("button","btn opt "+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;b.addEventListener("click",e=>answer(b,b._ok,e));box.appendChild(b);});
-    K.appendChild(box);}
+    K.appendChild(box);}}
   K.appendChild(el("div","fb"));
   if(qn>1){themeIdx++;applyTheme();}
   setTimeout(()=>say(cur.speak),250);
@@ -2037,7 +2363,7 @@ function answer(b,ok,e){
   if(done)return;const fb=$("#center .fb"),lang=SUB.lang;
   if(ok){
     done=true;
-    if(b){b.classList.remove("hint");b.classList.add("good");[...b.parentNode.children].forEach(x=>{if(x!==b)x.classList.add("dim");});}
+    replayMotion(b);replayMotion(document.querySelector("#center .stage"));if(b){b.classList.remove("hint");b.classList.add("good");[...b.parentNode.children].forEach(x=>{if(x!==b)x.classList.add("dim");});}
     if(tries===0){score++;store.stars++;save();}
     happy();sparks(e&&e.clientX?e.clientX:innerWidth/2,e&&e.clientY?e.clientY:innerHeight/2);
     const blank=document.querySelector("#center .word .blank, #center .seqrow .blank, #center .sentence .blank");
@@ -2107,6 +2433,44 @@ function finish(){
 function showShelf(){const M=el("div","modal");const all=store.prizes||[];
   M.innerHTML=`<div class="sheet"><h2>My prizes</h2><div class="shelfall">${all.length?all.map(n=>art(n,56)).join(""):"Win stars to collect prizes!"}</div><div class="row"><button class="btn next" id="shC">OK</button></div></div>`;
   document.body.appendChild(M);M.querySelector("#shC").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});}
+
+/* ---------- mini games: pop the bubbles, pop the balloons, drag into the basket ---------- */
+const GHINT={en:{bubble:"Pop the right bubble!",balloon:"Pop the right balloon!",basket:"Drag the right one into the basket!"},
+ ta:{bubble:"சரியான குமிழியைத் தொடு!",balloon:"சரியான பலூனைத் தொடு!",basket:"சரியானதைக் கூடைக்குள் இழு!"}};
+function gameMode(c,n){
+  if(c.nogame||c.type||c.later||c.passage||!c.opts||c.opts.length<2||c.opts.length>4||n%3!==2)return null;
+  const pics=c.opts.every(o=>/<svg/.test(o.html)),short=c.opts.every(o=>strip(o.html).length<=14);
+  if(pics)return rnd(2)?"bubble":"basket";
+  return short?"balloon":null;
+}
+const BALC=["#ff6b6b","#4dabf7","#ffd43b","#51cf66","#cc5de8"];
+function gameBox(mode,list){
+  const wrap=el("div","gamewrap");wrap.appendChild(el("div","ghint",(GHINT[SUB.lang]||GHINT.en)[mode]));
+  const f=el("div","opts gamefield "+mode),n=list.length,order=shuffle([...Array(n).keys()]);
+  list.forEach((o,i)=>{const b=el("button","btn opt "+(mode==="basket"?"item ":mode==="bubble"?"bub ":"bal ")+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;
+    const slot=order[i];b.style.left=((slot+.5)/n*100)+"%";
+    if(mode==="bubble"){b.style.top=(14+rnd(34))+"%";b.style.animationDuration=(2.6+rnd(16)/10)+"s";b.style.animationDelay=(-rnd(25)/10)+"s";b.classList.add(rnd(2)?"da":"db");}
+    if(mode==="balloon"){b.style.setProperty("--bc",BALC[slot%BALC.length]);b.style.animationDuration=(7+rnd(20)/10)+"s";b.style.animationDelay=(-(slot*1.7+rnd(10)/10))+"s";}
+    if(mode==="basket")dragItem(b,f);else b.addEventListener("click",e=>answer(b,b._ok,e));
+    f.appendChild(b);});
+  if(mode==="basket")f.appendChild(el("div","basket",basketSvg()));
+  wrap.appendChild(f);return wrap;
+}
+function basketSvg(){return `<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M20 40 Q80 -10 140 40" fill="none" stroke="#a0461b" stroke-width="7" stroke-linecap="round"/><path d="M10 40 H150 L134 104 H26Z" fill="#e8a25c" stroke="#a0461b" stroke-width="4" stroke-linejoin="round"/><path d="M18 58 H142 M22 76 H138 M26 92 H134" stroke="#c07a35" stroke-width="4"/><path d="M50 40 L56 104 M80 40 V104 M110 40 L104 104" stroke="#c07a35" stroke-width="4"/></svg>`;}
+function dragItem(b,f){let st=null;
+  const into=(ok,e)=>{const bk=f.querySelector(".basket");if(!bk||!bk.getBoundingClientRect){answer(b,ok,e);return;}
+    const r=bk.getBoundingClientRect(),q=b.getBoundingClientRect(),bx=(b._dx||0),by=(b._dy||0);
+    const dx=r.left+r.width/2-(q.left+q.width/2)+bx,dy=r.top+r.height*0.35-(q.top+q.height/2)+by;
+    b.style.transition="transform .45s ease-in";b.style.transform=`translate(${dx}px,${dy}px) scale(.55)`;
+    setTimeout(()=>{b.style.transition="";if(ok){answer(b,true,e);}else{b.style.transform="";b._dx=b._dy=0;answer(b,false,e);}},460);};
+  b.addEventListener("pointerdown",e=>{if(done)return;st={x:e.clientX,y:e.clientY,moved:false};try{b.setPointerCapture(e.pointerId);}catch(x){}b.classList.add("drag");});
+  b.addEventListener("pointermove",e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)+Math.abs(dy)>8)st.moved=true;if(st.moved){b._dx=dx;b._dy=dy;b.style.transform=`translate(${dx}px,${dy}px) scale(1.12)`;}});
+  const up=e=>{if(!st)return;const m=st.moved;st=null;b.classList.remove("drag");if(!m)return;b._skip=true;
+    const bk=f.querySelector(".basket").getBoundingClientRect(),inB=e.clientX>bk.left-20&&e.clientX<bk.right+20&&e.clientY>bk.top-30&&e.clientY<bk.bottom+10;
+    if(inB)into(b._ok,e);else{b.style.transition="transform .25s";b.style.transform="";b._dx=b._dy=0;setTimeout(()=>b.style.transition="",260);}};
+  b.addEventListener("pointerup",up);b.addEventListener("pointercancel",()=>{st=null;b.classList.remove("drag");b.style.transform="";});
+  b.addEventListener("click",e=>{if(b._skip){b._skip=false;return;}if(done)return;into(b._ok,e);});
+}
 
 /* ---------- settings ---------- */
 function openSettings(){
