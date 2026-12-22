@@ -2876,7 +2876,7 @@ function openKili(){
   const M=el("div","modal");const T=v5t();
   const kili=TEAM.find(t=>t.id==="kili")||TEAM[0];
   M.innerHTML=`<div class="sheet kilitalk"><h2>${T.talk}</h2><div class="kstage"><div class="kbub" id="kBub"></div><div class="kfig live idle" id="kFig">${kili.svg(THEMES[0])}</div></div>
-   <button class="btn kmic" id="kMic" aria-label="Talk">${micSvg.replace(/24/g,"44").replace(/#e8590c/g,"#fff")}</button>
+   <button class="btn kmic" id="kMic" aria-label="Talk">${micSvg.replace('width="24" height="24"','width="46" height="46"').replace(/#e8590c/g,"#fff")}</button>
    <div class="note">${SUB&&SUB.lang==="ta"?"மைக்கைத் தொட்டுப் பேசு. கிளி உன் குரலை வேடிக்கையாகத் திரும்பச் சொல்லும். குரல் எங்கும் சேமிக்கப்படாது, அனுப்பப்படாது.":"Tap the mic and talk. Kili repeats your voice in a funny voice. Your voice is not saved or sent anywhere."}</div>
    <div class="row"><button class="btn next" id="kClose">Bye!</button></div></div>`;
   document.body.appendChild(M);

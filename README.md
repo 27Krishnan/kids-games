@@ -10,3 +10,5 @@ Characters: Veera, Mira the archer, Nila the space kid, Leo the lion cub, Tiku t
 
 Since v4.8 every picture moves its own way for a moment, every third question is a mini game (pop the bubble, pop the balloon, drag into the basket), and there is a Class 1-2 section.
 Since v4.9 the team has eight heroes, each side has a drum, and tapping the sun gives a surprise.
+
+- v5.0: write letters with a finger, say the answer, talk to Kili, sticker album, parents page.
