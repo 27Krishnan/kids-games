@@ -2704,10 +2704,10 @@ function boot(){
    4. Sticker album: a new hero sticker every 8 stars, days in a row
    5. Parents page: days played, lessons done, words to practise
 =================================================== */
-const V5T={en:{write:"Trace the letter with your finger",clear:"Clear",skip:"Skip",inside:"Stay inside the letter!",
+const V5T={en:{write:"Trace the letter with your finger",clear:"Clear",skip:"Skip",inside:"Stay inside the letter!",more:"Finish the red dots too!",
   stickers:"Stickers",talk:"Talk to Kili",parents:"Parents",newStk:"New sticker!",heard:"I heard",sayIt:"Say it",listen:"Listening...",noHear:"I didn't hear you. Try again!",
   micAllow:"Please allow the microphone for this page."},
- ta:{write:"விரலால் எழுத்தை எழுது",clear:"அழி",skip:"அடுத்தது",inside:"எழுத்தின் உள்ளே எழுது!",
+ ta:{write:"விரலால் எழுத்தை எழுது",clear:"அழி",skip:"அடுத்தது",inside:"எழுத்தின் உள்ளே எழுது!",more:"சிவப்புப் புள்ளிகளையும் எழுது!",
   stickers:"ஸ்டிக்கர்",talk:"கிளியிடம் பேசு",parents:"பெற்றோர்",newStk:"புதிய ஸ்டிக்கர்!",heard:"நான் கேட்டது",sayIt:"சொல்",listen:"கேட்கிறேன்...",noHear:"கேட்கவில்லை. மீண்டும் சொல்!",
   micAllow:"இந்தப் பக்கத்துக்கு மைக்கை அனுமதிக்கவும்."}};
 const v5t=l=>V5T[l||((SUB&&SUB.lang)||"en")]||V5T.en;
@@ -2776,6 +2776,35 @@ function traceNext(){
   skp.addEventListener("click",()=>{if(done)return;done=true;logMiss(ch);speakToken++;whoosh();traceNext();});
   setTimeout(()=>say(trSay(ch,lang)),250);
 }
+/* tracing check: find the centre line of each stroke of the letter, then every part of that line must be reached by the child's ink */
+const TR_BAND=.8,TR_REACH=.6,TR_GAP=.45;
+function trPrep(glyph,cw,chh){
+  const N=cw*chh,D=new Float32Array(N),BIG=1e6,S=Math.SQRT2;
+  for(let i=0;i<N;i++)D[i]=glyph[i]?BIG:0;
+  for(let y=0;y<chh;y++)for(let x=0;x<cw;x++){const i=y*cw+x;if(!D[i])continue;let v=D[i];
+    v=Math.min(v,x>0?D[i-1]+1:1,y>0?D[i-cw]+1:1,x>0&&y>0?D[i-cw-1]+S:S,x<cw-1&&y>0?D[i-cw+1]+S:S);D[i]=v;}
+  for(let y=chh-1;y>=0;y--)for(let x=cw-1;x>=0;x--){const i=y*cw+x;if(!D[i])continue;let v=D[i];
+    v=Math.min(v,x<cw-1?D[i+1]+1:1,y<chh-1?D[i+cw]+1:1,x<cw-1&&y<chh-1?D[i+cw+1]+S:S,x>0&&y<chh-1?D[i+cw-1]+S:S);D[i]=v;}
+  /* local stroke half-width at every cell: the highest ridge within reach */
+  const RG=new Float32Array(N);let mx=0;
+  for(let y=0;y<chh;y++)for(let x=0;x<cw;x++){const i=y*cw+x,d=D[i];if(!d)continue;const r=Math.ceil(d+1.5);let m=d;
+    for(let dy=-r;dy<=r;dy++){const Y=y+dy;if(Y<0||Y>=chh)continue;for(let dx=-r;dx<=r;dx++){const X=x+dx;if(X<0||X>=cw)continue;const v=D[Y*cw+X];if(v>m)m=v;}}
+    RG[i]=m;if(m>mx)mx=m;}
+  const core=[],at=new Int32Array(N).fill(-1);
+  for(let y=0;y<chh;y++)for(let x=0;x<cw;x++){const i=y*cw+x;if(D[i]&&D[i]>=Math.max(1,RG[i]*TR_BAND)){at[i]=core.length;core.push({i,x,y,r:RG[i]});}}
+  return{skel:core,at,D,RG,mx};}
+function trJudge(P,path,cw,chh,slack){ /* path = cells the finger's centre passed over */
+  const sk=P.skel,sl=slack==null?1.5:slack,cov=new Uint8Array(sk.length);let n=0;
+  sk.forEach((p,k)=>{const R=p.r*TR_REACH+sl,Ri=Math.ceil(R),R2=R*R;
+    for(let dy=-Ri;dy<=Ri&&!cov[k];dy++){const Y=p.y+dy;if(Y<0||Y>=chh)continue;for(let dx=-Ri;dx<=Ri;dx++){const X=p.x+dx;if(X<0||X>=cw||dx*dx+dy*dy>R2)continue;if(path[Y*cw+X]){cov[k]=1;break;}}}
+    if(cov[k])n++;});
+  /* biggest connected stretch of the letter the finger never reached, as a length along the stroke */
+  const seen=new Uint8Array(sk.length);let gap=0;const miss=[];
+  for(let k=0;k<sk.length;k++){if(cov[k]||seen[k])continue;let q=[k],sz=0,rs=0;seen[k]=1;
+    while(q.length){const j=q.pop();sz++;rs+=sk[j].r;miss.push(sk[j]);const p=sk[j];
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=p.x+dx,Y=p.y+dy;if(X<0||Y<0||X>=cw||Y>=chh)continue;const m=P.at[Y*cw+X];if(m>=0&&!cov[m]&&!seen[m]){seen[m]=1;q.push(m);}}}
+    const rr=rs/sz,len=sz/Math.max(1,(1-TR_BAND)*2*rr)/Math.max(1,rr);if(len>gap)gap=len;}
+  return{cov:sk.length?n/sk.length:0,gap:+gap.toFixed(2),maxGap:TR_GAP,miss};}
 function traceBoard(board,meter,ch,lang){
   const W=Math.max(220,Math.min(board.clientWidth||300,460)),H=Math.round(W*0.82);
   const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -2803,25 +2832,29 @@ function traceBoard(board,meter,ch,lang){
   const oc=document.createElement("canvas");oc.width=cw;oc.height=chh;const ox=oc.getContext("2d");
   ox.scale(1/cell,1/cell);drawGlyph(ox,"#000",1);
   let G;try{G=ox.getImageData(0,0,cw,chh).data;}catch(e){G=null;}
-  const glyph=new Uint8Array(cw*chh),near=new Uint8Array(cw*chh),ink=new Uint8Array(cw*chh);let gN=0;
+  const glyph=new Uint8Array(cw*chh),near=new Uint8Array(cw*chh),ink=new Uint8Array(cw*chh),pth=new Uint8Array(cw*chh);let gN=0;
   if(G)for(let i=0;i<cw*chh;i++)if(G[i*4+3]>110){glyph[i]=1;gN++;}
   const rr=Math.ceil(brush*0.75/cell);
   for(let yy=0;yy<chh;yy++)for(let xx=0;xx<cw;xx++)if(glyph[yy*cw+xx])for(let dy=-rr;dy<=rr;dy++)for(let dx=-rr;dx<=rr;dx++){const X=xx+dx,Y=yy+dy;if(X>=0&&Y>=0&&X<cw&&Y<chh&&dx*dx+dy*dy<=rr*rr)near[Y*cw+X]=1;}
   const stamp=(px,py)=>{const r=Math.ceil(brush/2/cell),cx=Math.floor(px/cell),cy=Math.floor(py/cell);for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=cx+dx,Y=cy+dy;if(X>=0&&Y>=0&&X<cw&&Y<chh&&dx*dx+dy*dy<=r*r)ink[Y*cw+X]=1;}};
-  const stats=()=>{let hit=0,inkN=0,out=0;for(let i=0;i<ink.length;i++){if(ink[i]){inkN++;if(!near[i])out++;if(glyph[i])hit++;}}return{cov:gN?hit/gN:0,out:inkN?out/inkN:0,inkN};};
-  let fails=0;const thr=()=>Math.max(.4,(LVL===1?.58:.62)-fails*.08);
+  const P=trPrep(glyph,cw,chh);
+  const stats=()=>{let inkN=0,out=0;for(let i=0;i<ink.length;i++){if(ink[i]){inkN++;if(!near[i])out++;}}const j=trJudge(P,pth,cw,chh);j.out=inkN?out/inkN:0;j.inkN=inkN;return j;};
+  let fails=0;const thr=()=>LVL===1?.92:.93;
+  let hinted=false,saidMore=false;
+  const hint=miss=>{guide();gx.save();gx.fillStyle="#fa5252";miss.forEach((p,k)=>{if(k%3)return;gx.beginPath();gx.arc(p.x*cell+cell/2,p.y*cell+cell/2,Math.max(3,brush*0.22),0,7);gx.fill();});gx.restore();hinted=true;};
   let last=null,hue=rnd(360),lastStat=0;
   const pos=e=>{const r=k.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
   const seg=(a,b)=>{kx.strokeStyle=`hsl(${hue},85%,55%)`;kx.lineWidth=brush;kx.lineCap="round";kx.lineJoin="round";kx.beginPath();kx.moveTo(a.x,a.y);kx.lineTo(b.x,b.y);kx.stroke();
-    const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/cell));for(let i=0;i<=n;i++)stamp(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n);hue=(hue+3)%360;};
+    const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/cell));for(let i=0;i<=n;i++){const X=a.x+(b.x-a.x)*i/n,Y=a.y+(b.y-a.y)*i/n;stamp(X,Y);const c=Math.floor(Y/cell)*cw+Math.floor(X/cell);if(c>=0&&c<pth.length)pth[c]=1;}hue=(hue+3)%360;};
   const showMeter=s=>{const i=meter.querySelector("i");if(i)i.style.width=Math.round(Math.min(1,s.cov/thr())*100)+"%";};
-  k.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();try{k.setPointerCapture(e.pointerId);}catch(x){}last=pos(e);seg(last,last);});
+  k.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();if(hinted){hinted=false;guide();}try{k.setPointerCapture(e.pointerId);}catch(x){}last=pos(e);seg(last,last);});
   k.addEventListener("pointermove",e=>{if(!last||done)return;e.preventDefault();const p=pos(e);seg(last,p);last=p;const now=Date.now();if(now-lastStat>120){lastStat=now;showMeter(stats());}});
   const up=()=>{if(!last||done)return;last=null;const s=stats();showMeter(s);
-    if(s.cov>=thr()&&s.out<=.32)return traceWin(gx,drawGlyph,ch,lang);
+    if(s.cov>=thr()&&s.gap<=s.maxGap&&s.out<=.35)return traceWin(gx,drawGlyph,ch,lang);
+    if(s.cov>=.55&&s.out<=.45&&s.miss.length){hint(s.miss);bubble("#bubR",v5t(lang).more);if(!saidMore){saidMore=true;say([[v5t(lang).more,lang]]);}}
     if(s.out>.45&&s.inkN>gN*.5){fails++;tries++;oops();bubble("#bubR",v5t(lang).inside);charMove("R","think",1200);say([[v5t(lang).inside,lang]]);setTimeout(()=>{if(!done)TR.clear();},700);}};
   k.addEventListener("pointerup",up);k.addEventListener("pointercancel",up);
-  TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);showMeter({cov:0});},W,H};
+  TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);pth.fill(0);showMeter({cov:0});if(hinted){hinted=false;guide();}},W,H};
 }
 function traceWin(gx,drawGlyph,ch,lang){
   done=true;const first=tries===0;if(first){score++;store.stars++;}logAnswer(first);save();
