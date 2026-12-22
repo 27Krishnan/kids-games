@@ -2780,7 +2780,7 @@ function traceBoard(board,meter,ch,lang){
   const W=Math.max(220,Math.min(board.clientWidth||300,460)),H=Math.round(W*0.82);
   const dpr=Math.min(2,window.devicePixelRatio||1);
   const mk=()=>{const c=document.createElement("canvas");c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px";return c;};
-  const g=mk(),k=mk();g.className="trg";k.className="trk";board.style.height=H+"px";board.style.width=W+"px";board.appendChild(g);board.appendChild(k);
+  const g=mk(),k=mk();g.className="trg";k.className="trk";k.setAttribute("role","img");k.setAttribute("aria-label","Writing board: trace "+ch);board.style.height=H+"px";board.style.width=W+"px";board.appendChild(g);board.appendChild(k);
   const gx=g.getContext&&g.getContext("2d"),kx=k.getContext&&k.getContext("2d");
   if(!gx||!kx){board.appendChild(el("div","trno",ch));TR=null;return;}
   gx.scale(dpr,dpr);kx.scale(dpr,dpr);
