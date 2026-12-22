@@ -480,6 +480,53 @@ svg.art{overflow:visible}
 .live.peck .h-head{animation:peckH .32s ease-in-out 4}@keyframes peckH{50%{transform:rotate(16deg) translateY(6px)}}
 .live.sing .h-head{animation:tilt .4s ease-in-out infinite alternate}.live.sing .fx-note{animation:note 1.3s ease-out .2s}.live.sing .fx-note.n2{animation-delay:.5s}
 @media (max-width:899px),(max-aspect-ratio:1/1){.side .drum{width:40px;bottom:4px}}
+/* ===== v5.0 ===== */
+.funrow{display:flex;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+.fun{flex:1 1 0;min-width:96px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:18px;padding:8px 10px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #e3dcf7}
+.fun:active{transform:translateY(2px);box-shadow:0 1px 0 #e3dcf7}
+.trcard{text-align:center}
+.trhead{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 8px;flex-wrap:wrap}
+.trhead b{font-size:18px}.trmodel{font-size:40px;font-weight:900;color:#e8590c;line-height:1}
+.trmodel.tamil,.trhead .tamil{font-family:"Noto Sans Tamil","Nirmala UI","Latha",sans-serif}
+.trboard{position:relative;margin:0 auto;background:#fff;border:3px dashed #ffc078;border-radius:20px;max-width:100%;touch-action:none;overflow:hidden}
+.trboard canvas{position:absolute;left:0;top:0;touch-action:none}
+.trboard .trk{cursor:crosshair}
+.trboard.won{border-style:solid;border-color:#51cf66;animation:trWin .6s ease}
+@keyframes trWin{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.trno{font-size:160px;font-weight:900;color:#ffd8a8;text-align:center;line-height:1.2}
+.trmeter{height:12px;max-width:460px;margin:10px auto 0;background:#f1edff;border-radius:999px;overflow:hidden}
+.trmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd43b,#51cf66);border-radius:999px;transition:width .15s}
+.trbtns{justify-content:center!important}
+.speed.mic b{color:#e8590c}
+.speed.mic.on{background:#fff4e6;animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,89,12,.45)}50%{box-shadow:0 0 0 10px rgba(232,89,12,0)}}
+.kilitalk{text-align:center}
+.kstage{position:relative;height:250px;background:linear-gradient(#d0ebff,#e7f5ff 70%,#b2f2bb 70%);border-radius:20px;margin-bottom:12px;overflow:hidden}
+.kfig{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);height:200px;cursor:pointer}
+.kfig svg,.kfig .posed,.kfig .posed svg{height:100%;width:auto;overflow:visible}
+.kbub{position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(0);background:#fff;border-radius:16px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 #e3dcf7;transition:transform .2s;white-space:nowrap;z-index:2}
+.kbub.show{transform:translateX(-50%) scale(1)}
+.kmic{width:84px;height:84px;border-radius:50%;background:#e8590c;display:grid;place-items:center;margin:0 auto 6px;box-shadow:0 5px 0 #b8450a}
+.kmic.on{animation:micPulse 1s ease-in-out infinite;background:#fa5252}
+.album{max-width:640px}
+.albtop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}.albtop .pill{font-size:15px;padding:4px 12px}
+.stkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.stk{background:var(--bg);border-radius:16px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.08);border:3px solid #fff}
+.stk .sfig{height:96px;display:flex;align-items:flex-end;justify-content:center}
+.stk .sfig svg,.stk .sfig .posed,.stk .sfig .posed svg{height:100%;width:auto;overflow:visible}
+.stk .sfig.lock{filter:brightness(0);opacity:.18}
+.stk b{font-size:14px}.stk small{font-size:11px;color:var(--muted);font-weight:700}
+.stk.big{width:190px;margin:0 auto}.stk.big .sfig{height:180px}.stk.big b{font-size:18px}
+.stknew{margin:10px 0;animation:stkIn .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stkIn{0%{transform:rotateY(90deg) scale(.4)}100%{transform:none}}
+.parents{max-width:600px}
+.pcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pcols div{background:#f6f3ff;border-radius:14px;padding:8px;text-align:center}.pcols b{display:block;font-size:22px}.pcols small{font-size:11px;color:var(--muted);font-weight:700}
+.pbars{width:100%;height:auto;display:block}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}.ptab th,.ptab td{text-align:left;padding:6px 4px;border-bottom:1px solid #eee8fb}.ptab th{color:var(--muted);font-size:12px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
+@media (max-width:520px){.pcols{grid-template-columns:repeat(2,1fr)}.fun{font-size:12px;min-width:84px;padding:6px}.fun svg{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.stknew,.trboard.won,.speed.mic.on,.kmic.on{animation:none}}
 
 </style>
 </head>
@@ -2270,7 +2317,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.9 · 22 Dec 2026";
+const VERSION="v5.0 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -2410,6 +2457,7 @@ function home(){
   SUBJECTS.forEach(s=>{const t=el("button","btn subj"+(s===SUB?" on":""),`<span class="sp">${art(s.art,34)}</span><span class="sn">${s.name}</span>`);t.style.setProperty("--c",s.color);
     t.addEventListener("click",()=>{store.tab=s.id;save();whoosh();home();});tabs.appendChild(t);});
   C.appendChild(tabs);
+  C.appendChild(funRow());
   C.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
   const g=el("div","units");
   let lastG=null;
@@ -2419,6 +2467,7 @@ function home(){
     card.addEventListener("click",()=>levelPick(SUB,u));g.appendChild(card);});
   C.appendChild(g);
   charMove("L","idle");charMove("R",pick(chOf("R").cheer));bubble("#bubR",ui().bubble);
+  setTimeout(checkNewSticker,900);
 }
 function levelPick(s,u){
   SUB=s;UNIT=u;whoosh();
@@ -2445,6 +2494,7 @@ function makeRound(){
   return out;
 }
 function start(s,u,l,retest){SUB=s;UNIT=u;if(l)u._lvl=l;LVL=u._lvl||1;qn=0;score=0;
+  if(u.trace)return traceStart();
   if(!retest||!ROUND.length||ROUND._unit!==u||ROUND._lvl!==LVL){ROUND=makeRound();ROUND._unit=u;ROUND._lvl=LVL;}
   else ROUND.forEach(q=>{if(q.opts)q.opts=shuffle(q.opts);});
   TOTAL=ROUND.length;
@@ -2476,10 +2526,11 @@ function next(){
     const mode=gameMode(cur,qn);
     if(mode){K.appendChild(gameBox(mode,cur.opts));}
     else{const box=el("div","opts "+grid+(cur.later?" later":""));
-    cur.opts.forEach(o=>{const b=el("button","btn opt "+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;b.addEventListener("click",e=>answer(b,b._ok,e));box.appendChild(b);});
+    cur.opts.forEach(o=>{const b=el("button","btn opt "+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;b._name=o.name||"";b.addEventListener("click",e=>answer(b,b._ok,e));box.appendChild(b);});
     K.appendChild(box);}}
   K.appendChild(el("div","fb"));
   if(qn>1){themeIdx++;applyTheme();}
+  addMic(sb);
   setTimeout(()=>say(cur.speak),250);
 }
 function answerSpeech(){const Ln=cur.learn||[];return (Ln[2]&&Ln[2].length)?Ln[2]:[[strip(Ln[1]||""),SUB.lang]];}
@@ -2490,7 +2541,7 @@ function answer(b,ok,e){
   if(ok){
     done=true;
     replayMotion(b);replayMotion(document.querySelector("#center .stage"));if(b){b.classList.remove("hint");b.classList.add("good");[...b.parentNode.children].forEach(x=>{if(x!==b)x.classList.add("dim");});}
-    if(tries===0){score++;store.stars++;save();}
+    logAnswer(tries===0);if(tries===0){score++;store.stars++;save();}
     happy();sparks(e&&e.clientX?e.clientX:innerWidth/2,e&&e.clientY?e.clientY:innerHeight/2);
     const blank=document.querySelector("#center .word .blank, #center .seqrow .blank, #center .sentence .blank");
     if(blank&&b&&b._txt&&b._txt.length<6){blank.classList.remove("blank");blank.textContent=b._txt;}
@@ -2504,7 +2555,7 @@ function answer(b,ok,e){
     say([[p,lang]].concat(answerSpeech()),false,afterSpeak);
     setTimeout(()=>{try{n.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(x){}},150);
   }else{
-    tries++;oops();charMove("R","think",1400);bubble("#bubR",ui().tryAgain);
+    tries++;if(tries===1)logMiss(rightLabel(cur));oops();charMove("R","think",1400);bubble("#bubR",ui().tryAgain);
     if(b){b.classList.add("bad");setTimeout(()=>{b.classList.remove("bad");b.classList.add("dim");},380);}
     fb.innerHTML=`<div class="try">${ui().tryAgain}</div>`;
     say([[ui().tryAgain,lang]]);
@@ -2573,7 +2624,7 @@ const BALC=["#ff6b6b","#4dabf7","#ffd43b","#51cf66","#cc5de8"];
 function gameBox(mode,list){
   const wrap=el("div","gamewrap");wrap.appendChild(el("div","ghint",(GHINT[SUB.lang]||GHINT.en)[mode]));
   const f=el("div","opts gamefield "+mode),n=list.length,order=shuffle([...Array(n).keys()]);
-  list.forEach((o,i)=>{const b=el("button","btn opt "+(mode==="basket"?"item ":mode==="bubbles"?"bub ":"bal ")+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;
+  list.forEach((o,i)=>{const b=el("button","btn opt "+(mode==="basket"?"item ":mode==="bubbles"?"bub ":"bal ")+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;b._name=o.name||"";
     const slot=order[i];b.style.left=((slot+.5)/n*100)+"%";
     if(mode==="bubbles"){b.style.top=(14+rnd(34))+"%";b.style.animationDuration=(2.6+rnd(16)/10)+"s";b.style.animationDelay=(-rnd(25)/10)+"s";b.classList.add(rnd(2)?"da":"db");}
     if(mode==="balloon"){b.style.setProperty("--bc",BALC[slot%BALC.length]);b.style.animationDuration=(7+rnd(20)/10)+"s";b.style.animationDelay=(-(slot*1.7+rnd(10)/10))+"s";}
@@ -2613,6 +2664,9 @@ function openSettings(){
    ${tv.length?"":`<div class="note">No Tamil voice is listed on this device yet. Tamil will still be tried. For a clear Tamil voice on Android: Settings → Text-to-speech → Google Speech Services → Install voice data → Tamil (India). Then reopen this page.</div>`}
    <label>Speed: <span id="rv">${store.rate}</span></label><input type="range" id="sRate" min="0.6" max="1.1" step="0.05" value="${store.rate}">
    <label><input type="checkbox" id="sSnd" ${store.sound?"checked":""}> Sound effects</label>
+   <label><input type="checkbox" id="sMic" ${store.mic!==false?"checked":""}> Microphone button to say answers</label>
+   <div class="note">Saying answers uses the browser's own speech service: in Chrome the spoken word is sent to Google to turn it into text. Talking with Kili stays on this device.</div>
+   <div class="row"><button class="btn ghost" id="sPar">Parents page</button><button class="btn ghost" id="sAlb">Sticker album</button></div>
    <div class="note">The voice comes from your phone or computer and plays at full volume. Turn up the media volume for louder sound. Google voices are usually the clearest. The Slow button repeats the question slowly.</div>
    <div class="row"><button class="btn next" id="sClose">Done</button></div></div>`;
   document.body.appendChild(M);
@@ -2620,6 +2674,8 @@ function openSettings(){
   M.querySelector("#sTa").onchange=e=>{store.voiceTa=e.target.value;save();};
   M.querySelector("#sRate").oninput=e=>{store.rate=+e.target.value;M.querySelector("#rv").textContent=store.rate;save();};
   M.querySelector("#sSnd").onchange=e=>{store.sound=e.target.checked;save();};
+  M.querySelector("#sMic").onchange=e=>{store.mic=e.target.checked;save();};
+  M.querySelector("#sPar").onclick=()=>{M.remove();openParents();};M.querySelector("#sAlb").onclick=()=>{M.remove();openAlbum();};
   M.querySelector("#tEn").onclick=()=>say([["Hello! I am Veera. Let us learn and play.","en"]]);
   M.querySelector("#tTa").onclick=()=>say([["வணக்கம்! நான் வீரா. விளையாடி படிப்போம்.","ta"]]);
   M.querySelector("#sClose").onclick=()=>M.remove();
@@ -2640,6 +2696,291 @@ function boot(){
   [["L","#heroChar","#bubL"],["R","#buddyChar","#bubR"]].forEach(([k,c,b])=>$(c).addEventListener("click",()=>{const ch=chOf(k);boingSound();squash($(c));charMove(k,pick(ch.fight.concat(ch.jump)));bubble(b,pick(ch.says));}));setupTapPlay();
   home();startMoves();
 }
+
+/* ===================== v5.0 =====================
+   1. Write letters with a finger (tracing), English and Tamil
+   2. Say the answer with the microphone (browser speech service)
+   3. Talk with Kili: the parrot repeats your voice in a funny voice (stays on the device)
+   4. Sticker album: a new hero sticker every 8 stars, days in a row
+   5. Parents page: days played, lessons done, words to practise
+=================================================== */
+const V5T={en:{write:"Trace the letter with your finger",clear:"Clear",skip:"Skip",inside:"Stay inside the letter!",
+  stickers:"Stickers",talk:"Talk to Kili",parents:"Parents",newStk:"New sticker!",heard:"I heard",sayIt:"Say it",listen:"Listening...",noHear:"I didn't hear you. Try again!",
+  micAllow:"Please allow the microphone for this page."},
+ ta:{write:"விரலால் எழுத்தை எழுது",clear:"அழி",skip:"அடுத்தது",inside:"எழுத்தின் உள்ளே எழுது!",
+  stickers:"ஸ்டிக்கர்",talk:"கிளியிடம் பேசு",parents:"பெற்றோர்",newStk:"புதிய ஸ்டிக்கர்!",heard:"நான் கேட்டது",sayIt:"சொல்",listen:"கேட்கிறேன்...",noHear:"கேட்கவில்லை. மீண்டும் சொல்!",
+  micAllow:"இந்தப் பக்கத்துக்கு மைக்கை அனுமதிக்கவும்."}};
+const v5t=l=>V5T[l||((SUB&&SUB.lang)||"en")]||V5T.en;
+
+/* ---------- daily log, missed words ---------- */
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dayKey(new Date());
+function dayRec(){store.days=store.days||{};const k=today();return store.days[k]=store.days[k]||{q:0,c:0};}
+function logAnswer(first){const r=dayRec();r.q++;if(first)r.c++;const ks=Object.keys(store.days).sort();while(ks.length>90)delete store.days[ks.shift()];save();}
+function logMiss(word){word=String(word||"").replace(/\s+/g," ").trim().slice(0,40);if(!word)return;store.miss=store.miss||{};
+  const m=store.miss[word]||{w:word,n:0};m.n++;m.last=today();m.u=UNIT?UNIT.t:"";m.s=SUB?SUB.name:"";store.miss[word]=m;
+  const ks=Object.keys(store.miss);if(ks.length>200){ks.sort((a,b)=>store.miss[a].last<store.miss[b].last?-1:1);delete store.miss[ks[0]];}save();}
+function rightLabel(q){if(!q)return "";if(q.type==="plant")return q.part||"";const o=(q.opts||[]).find(o=>o.ok);if(!o)return "";
+  return (o.txt||strip(o.html||"")||o.name||"").trim();}
+function streak(){const d=store.days||{};const t=new Date();if(!(d[dayKey(t)]&&d[dayKey(t)].q))t.setDate(t.getDate()-1);let n=0;
+  while(d[dayKey(t)]&&d[dayKey(t)].q>0){n++;t.setDate(t.getDate()-1);}return n;}
+
+/* ---------- 1. tracing ---------- */
+const TR_PIC={A:"apple",B:"ball",C:"cat",D:"dog",E:"elephant",F:"fish",G:"goat",H:"hen",I:"igloo",K:"kite",L:"lion",M:"monkey",N:"nest",O:"owl",
+  P:"peacock",R:"rainbow",S:"sun",T:"tiger",U:"umbrella",W:"wheat","ஆ":"goat","இ":"leaf","ஈ":"fly","உ":"ural","ஏ":"ladder","ஒ":"camel","ஓ":"boat"};
+const TR_WORD={A:"Apple",B:"Ball",C:"Cat",D:"Dog",E:"Elephant",F:"Fish",G:"Goat",H:"Hen",I:"Igloo",K:"Kite",L:"Lion",M:"Monkey",N:"Nest",O:"Owl",
+  P:"Peacock",R:"Rainbow",S:"Sun",T:"Tiger",U:"Umbrella",W:"Wheat","ஆ":"ஆடு","இ":"இலை","ஈ":"ஈ","உ":"உரல்","ஏ":"ஏணி","ஒ":"ஒட்டகம்","ஓ":"ஓடம்"};
+(function addWrite(){
+  const cap="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),sm="abcdefghijklmnopqrstuvwxyz".split("");
+  const uyir=["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ","ஃ"];
+  const mei=["க்","ங்","ச்","ஞ்","ட்","ண்","த்","ந்","ப்","ம்","ய்","ர்","ல்","வ்","ழ்","ள்","ற்","ன்"];
+  const ka=["க","கா","கி","கீ","கு","கூ","கெ","கே","கை","கொ","கோ","கௌ"];
+  const U=[];const chunk=(a,n)=>{const r=[];for(let i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r;};
+  chunk(cap,7).forEach((c,i)=>U.push({id:"wc"+i,group:"English capital letters",t:`Capital ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:TR_PIC[c[0]]||"pen",trace:"en",letters:c}));
+  chunk(sm,7).forEach((c,i)=>U.push({id:"ws"+i,group:"English small letters",t:`Small ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:TR_PIC[c[0].toUpperCase()]||"pen",trace:"en",letters:c}));
+  chunk(uyir,7).forEach((c,i)=>U.push({id:"wu"+i,group:"தமிழ் உயிர் எழுத்துகள்",t:`உயிர் ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:i?"ladder":"leaf",trace:"ta",letters:c}));
+  chunk(mei,6).forEach((c,i)=>U.push({id:"wm"+i,group:"தமிழ் மெய் எழுத்துகள்",t:`மெய் ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:"pen",trace:"ta",letters:c}));
+  chunk(ka,6).forEach((c,i)=>U.push({id:"wk"+i,group:"உயிர்மெய்: க வரிசை",t:`${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:"book",trace:"ta",letters:c}));
+  const at=Math.min(2,SUBJECTS.length);
+  SUBJECTS.splice(at,0,{id:"wr",name:"Write · எழுது",lang:"en",color:"#e8590c",art:"pen",book:"Trace English and Tamil letters with your finger",units:U});
+})();
+
+let TR=null;
+function traceStart(){
+  const L=UNIT.letters.slice();ROUND=LVL===1?L:shuffle(L);ROUND._unit=UNIT;ROUND._lvl=LVL;TOTAL=ROUND.length;qn=0;score=0;
+  themeIdx++;applyTheme();charMove("L",pick(chOf("L").jump));traceNext();}
+function trSay(ch,lang){const w=TR_WORD[ch];return lang==="ta"?[[ch+" எழுது",lang]].concat(w&&w!==ch?[[ch+", "+w,lang]]:[]):[["Write "+ch,"en"]].concat(w?[[ch+" for "+w,"en"]]:[]);}
+function traceNext(){
+  clearTimeout(autoTimer);afterSpeak=null;
+  if(qn>=TOTAL)return finish();
+  qn++;tries=0;done=false;const ch=ROUND[qn-1],lang=UNIT.trace,T=v5t(lang);
+  const C=$("#center");C.innerHTML="";C.scrollTop=0;
+  const top=el("div","topbar");const bk=el("button","btn back",arrowL+"Home");bk.addEventListener("click",home);top.appendChild(bk);
+  top.appendChild(el("div","gname",`${UNIT.t}<span class="lvtag" style="--c:${LVCOL[LVL-1]}">${ui().levels[LVL-1]}</span>`));C.appendChild(top);
+  const pr=el("div","progress");for(let i=1;i<=TOTAL;i++)pr.appendChild(el("i",i<qn?"done":i===qn?"now":""));C.appendChild(pr);
+  const K=el("div","card trcard");C.appendChild(K);
+  const sb=el("div","speakrow");const sp=el("button","btn speak",speakerSvg);sp.setAttribute("aria-label","Speak");sp.addEventListener("click",()=>say(trSay(ch,lang)));sb.appendChild(sp);K.appendChild(sb);
+  K.appendChild(el("div","q",T.write));
+  const pic=TR_PIC[ch.toUpperCase()]||TR_PIC[ch];
+  const head=el("div","trhead",`<span class="trmodel${lang==="ta"?" tamil":""}">${ch}</span>${pic&&D[pic]?art(pic,64):""}${TR_WORD[ch.toUpperCase()]&&lang==="en"?`<b>${ch} for ${TR_WORD[ch.toUpperCase()]}</b>`:TR_WORD[ch]?`<b class="tamil">${TR_WORD[ch]}</b>`:""}`);
+  K.appendChild(head);
+  const board=el("div","trboard");K.appendChild(board);
+  const meter=el("div","trmeter","<i></i>");K.appendChild(meter);
+  const row=el("div","row trbtns");
+  const clr=el("button","btn ghost",T.clear);const skp=el("button","btn ghost",T.skip+arrowL.replace("M15 5l-7 7 7 7","M9 5l7 7-7 7"));
+  row.appendChild(clr);row.appendChild(skp);K.appendChild(row);
+  K.appendChild(el("div","fb"));
+  if(qn>1){themeIdx++;applyTheme();}
+  requestAnimationFrame(()=>traceBoard(board,meter,ch,lang));
+  clr.addEventListener("click",()=>{if(!done&&TR)TR.clear();});
+  skp.addEventListener("click",()=>{if(done)return;done=true;logMiss(ch);speakToken++;whoosh();traceNext();});
+  setTimeout(()=>say(trSay(ch,lang)),250);
+}
+function traceBoard(board,meter,ch,lang){
+  const W=Math.max(220,Math.min(board.clientWidth||300,460)),H=Math.round(W*0.82);
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const mk=()=>{const c=document.createElement("canvas");c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px";return c;};
+  const g=mk(),k=mk();g.className="trg";k.className="trk";board.style.height=H+"px";board.style.width=W+"px";board.appendChild(g);board.appendChild(k);
+  const gx=g.getContext&&g.getContext("2d"),kx=k.getContext&&k.getContext("2d");
+  if(!gx||!kx){board.appendChild(el("div","trno",ch));TR=null;return;}
+  gx.scale(dpr,dpr);kx.scale(dpr,dpr);
+  const fam=lang==="ta"?'"Noto Sans Tamil","Nirmala UI","Latha",sans-serif':'"Arial Rounded MT Bold","Nunito","Segoe UI",Roboto,Arial,sans-serif';
+  let fs=Math.round(H*(lang==="ta"?0.62:0.8));const font=()=>`800 ${fs}px ${fam}`;
+  gx.font=font();let m=gx.measureText(ch);
+  const fit=()=>{const w=(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||m.width),h=(m.actualBoundingBoxAscent||fs*.72)+(m.actualBoundingBoxDescent||0);return Math.max(w/(W*.84),h/(H*.84));};
+  let f=fit();if(f>1){fs=Math.floor(fs/f);gx.font=font();m=gx.measureText(ch);}
+  const asc=m.actualBoundingBoxAscent||fs*.72,desc=m.actualBoundingBoxDescent||0,abl=m.actualBoundingBoxLeft||m.width/2,abr=m.actualBoundingBoxRight||m.width/2;
+  const x=W/2-(abr-abl)/2,y=H/2+(asc-desc)/2;
+  const brush=Math.max(16,Math.round(fs*0.12));
+  const drawGlyph=(ctx,fill,alpha)=>{ctx.save();ctx.font=font();ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.fillText(ch,x,y);ctx.restore();};
+  const guide=()=>{gx.clearRect(0,0,W,H);
+    gx.save();gx.strokeStyle="#e9e3fb";gx.lineWidth=2;gx.setLineDash([8,8]);[H*.2,H*.8].forEach(yy=>{gx.beginPath();gx.moveTo(10,yy);gx.lineTo(W-10,yy);gx.stroke();});gx.restore();
+    if(LVL===1)drawGlyph(gx,"#ffd8a8",1);else if(LVL===2)drawGlyph(gx,"#ffd8a8",.35);else drawGlyph(gx,"#ced4da",.16);
+    if(LVL<3){gx.save();gx.font=font();gx.textAlign="center";gx.lineWidth=3;gx.setLineDash(LVL===1?[]:[7,7]);gx.strokeStyle=LVL===1?"#f59f00":"#868e96";gx.strokeText(ch,x,y);gx.restore();}};
+  guide();
+  /* masks on a coarse grid */
+  const cell=4,cw=Math.ceil(W/cell),chh=Math.ceil(H/cell);
+  const oc=document.createElement("canvas");oc.width=cw;oc.height=chh;const ox=oc.getContext("2d");
+  ox.scale(1/cell,1/cell);drawGlyph(ox,"#000",1);
+  let G;try{G=ox.getImageData(0,0,cw,chh).data;}catch(e){G=null;}
+  const glyph=new Uint8Array(cw*chh),near=new Uint8Array(cw*chh),ink=new Uint8Array(cw*chh);let gN=0;
+  if(G)for(let i=0;i<cw*chh;i++)if(G[i*4+3]>110){glyph[i]=1;gN++;}
+  const rr=Math.ceil(brush*0.75/cell);
+  for(let yy=0;yy<chh;yy++)for(let xx=0;xx<cw;xx++)if(glyph[yy*cw+xx])for(let dy=-rr;dy<=rr;dy++)for(let dx=-rr;dx<=rr;dx++){const X=xx+dx,Y=yy+dy;if(X>=0&&Y>=0&&X<cw&&Y<chh&&dx*dx+dy*dy<=rr*rr)near[Y*cw+X]=1;}
+  const stamp=(px,py)=>{const r=Math.ceil(brush/2/cell),cx=Math.floor(px/cell),cy=Math.floor(py/cell);for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=cx+dx,Y=cy+dy;if(X>=0&&Y>=0&&X<cw&&Y<chh&&dx*dx+dy*dy<=r*r)ink[Y*cw+X]=1;}};
+  const stats=()=>{let hit=0,inkN=0,out=0;for(let i=0;i<ink.length;i++){if(ink[i]){inkN++;if(!near[i])out++;if(glyph[i])hit++;}}return{cov:gN?hit/gN:0,out:inkN?out/inkN:0,inkN};};
+  let fails=0;const thr=()=>Math.max(.4,(LVL===1?.58:.62)-fails*.08);
+  let last=null,hue=rnd(360),lastStat=0;
+  const pos=e=>{const r=k.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};};
+  const seg=(a,b)=>{kx.strokeStyle=`hsl(${hue},85%,55%)`;kx.lineWidth=brush;kx.lineCap="round";kx.lineJoin="round";kx.beginPath();kx.moveTo(a.x,a.y);kx.lineTo(b.x,b.y);kx.stroke();
+    const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/cell));for(let i=0;i<=n;i++)stamp(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n);hue=(hue+3)%360;};
+  const showMeter=s=>{const i=meter.querySelector("i");if(i)i.style.width=Math.round(Math.min(1,s.cov/thr())*100)+"%";};
+  k.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();try{k.setPointerCapture(e.pointerId);}catch(x){}last=pos(e);seg(last,last);});
+  k.addEventListener("pointermove",e=>{if(!last||done)return;e.preventDefault();const p=pos(e);seg(last,p);last=p;const now=Date.now();if(now-lastStat>120){lastStat=now;showMeter(stats());}});
+  const up=()=>{if(!last||done)return;last=null;const s=stats();showMeter(s);
+    if(s.cov>=thr()&&s.out<=.32)return traceWin(gx,drawGlyph,ch,lang);
+    if(s.out>.45&&s.inkN>gN*.5){fails++;tries++;oops();bubble("#bubR",v5t(lang).inside);charMove("R","think",1200);say([[v5t(lang).inside,lang]]);setTimeout(()=>{if(!done)TR.clear();},700);}};
+  k.addEventListener("pointerup",up);k.addEventListener("pointercancel",up);
+  TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);showMeter({cov:0});},W,H};
+}
+function traceWin(gx,drawGlyph,ch,lang){
+  done=true;const first=tries===0;if(first){score++;store.stars++;}logAnswer(first);save();
+  const W=TR.W,H=TR.H;const gr=gx.createLinearGradient(0,0,W,H);["#ff6b6b","#ffd43b","#51cf66","#4dabf7","#cc5de8"].forEach((c,i)=>gr.addColorStop(i/4,c));
+  gx.clearRect(0,0,W,H);drawGlyph(gx,gr,1);
+  const b=$("#center .trboard");if(b){b.classList.add("won");const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2);}
+  happy();const p=pick(ui().praise),pl=lang==="ta"?pick(UI.ta.praise):p;
+  charMove("L",pick(chOf("L").fight.concat(chOf("L").cheer)));charMove("R",pick(chOf("R").cheer));bubble("#bubL",pl);
+  const fb=$("#center .fb");fb.innerHTML=`<div class="praise">${pl}</div>`;
+  const myQ=qn;const go=()=>{clearTimeout(autoTimer);if(qn!==myQ||!document.body.contains(n))return;whoosh();traceNext();};
+  const n=el("button","btn next",(qn>=TOTAL?"Finish":"Next")+arrowR);n.addEventListener("click",()=>{speakToken++;go();});fb.appendChild(n);
+  afterSpeak=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(go,1000);};
+  say([[pl,lang],[ch,lang]],false,afterSpeak);
+  setTimeout(()=>{try{n.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(x){}},150);
+}
+
+/* ---------- 2. say the answer ---------- */
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micSvg=`<svg width="24" height="24" viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="#e8590c"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const normT=s=>String(s||"").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function simWord(heard,w){const a=normT(heard),b=normT(w);if(!a||!b)return 0;if(a===b||(" "+a+" ").includes(" "+b+" "))return 1;
+  const aw=a.split(" "),k=b.split(" ").length;let best=0;for(let i=0;i+k<=aw.length;i++){const s=aw.slice(i,i+k).join(" ");best=Math.max(best,1-lev(s,b)/Math.max(s.length,b.length));}
+  return Math.max(best,1-lev(a,b)/Math.max(a.length,b.length));}
+function spokenOf(b){const t=(b._txt||b.textContent||"").replace(/\s+/g," ").trim();if(t)return t;return SUB.lang==="en"?(b._name||""):"";}
+function micOk(w){const n=normT(w);if(!n||n.split(" ").length>3||n.length>24)return false;return SUB.lang==="ta"?[...n].length>=2:n.length>=3;}
+function addMic(sb){
+  if(!SRec||store.mic===false||!cur||cur.type==="plant")return;const box=$("#center .opts");if(!box)return;
+  const btns=[...box.children].filter(b=>b._ok!=null);const right=btns.find(b=>b._ok);if(!right||!micOk(spokenOf(right)))return;
+  const T=v5t();const mb=el("button","btn speed mic",`${micSvg}<b>${T.sayIt}</b>`);mb.setAttribute("aria-label","Say the answer");sb.appendChild(mb);
+  let rec=null;
+  mb.addEventListener("click",()=>{if(done)return;if(rec){try{rec.stop();}catch(e){}return;}
+    speakToken++;try{speechSynthesis.cancel();}catch(e){}
+    try{rec=new SRec();}catch(e){return;}
+    rec.lang=SUB.lang==="ta"?"ta-IN":"en-IN";rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
+    mb.classList.add("on");mb.querySelector("b").textContent=T.listen;bubble("#bubR",T.listen);charMove("R","think",2500);
+    const reset=()=>{rec=null;mb.classList.remove("on");mb.querySelector("b").textContent=T.sayIt;};
+    rec.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);let best={s:0,b:null};
+      btns.forEach(b=>{const w=spokenOf(b);if(!w)return;alts.forEach(a=>{const s=simWord(a,w);if(s>best.s)best={s,b};});});
+      const r=mb.getBoundingClientRect(),ev={clientX:r.left+r.width/2,clientY:r.top};
+      if(best.b&&best.s>=.75){answer(best.b,best.b._ok,ev);}
+      else{const msg=`${T.heard}: "${alts[0]||""}"`;bubble("#bubR",msg);const fb=$("#center .fb");if(fb&&!done)fb.innerHTML=`<div class="try">${msg}</div>`;say([[ui().tryAgain,SUB.lang]]);}};
+    rec.onerror=e=>{const m=e.error==="not-allowed"||e.error==="service-not-allowed"?T.micAllow:T.noHear;bubble("#bubR",m);const fb=$("#center .fb");if(fb&&!done)fb.innerHTML=`<div class="try">${m}</div>`;};
+    rec.onend=reset;
+    try{rec.start();}catch(e){reset();}});
+}
+
+/* ---------- 3. talk with Kili ---------- */
+const kiliHead=`<svg width="28" height="28" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#40c057"/><circle cx="25" cy="16" r="6" fill="#fff"/><circle cx="26" cy="16" r="3" fill="#212529"/><path d="M30 20 Q40 22 33 30 Q30 26 28 24z" fill="#ffa94d"/><path d="M8 10 Q14 2 20 6" stroke="#fa5252" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+function openKili(){
+  const M=el("div","modal");const T=v5t();
+  const kili=TEAM.find(t=>t.id==="kili")||TEAM[0];
+  M.innerHTML=`<div class="sheet kilitalk"><h2>${T.talk}</h2><div class="kstage"><div class="kbub" id="kBub"></div><div class="kfig live idle" id="kFig">${kili.svg(THEMES[0])}</div></div>
+   <button class="btn kmic" id="kMic" aria-label="Talk">${micSvg.replace(/24/g,"44").replace(/#e8590c/g,"#fff")}</button>
+   <div class="note">${SUB&&SUB.lang==="ta"?"மைக்கைத் தொட்டுப் பேசு. கிளி உன் குரலை வேடிக்கையாகத் திரும்பச் சொல்லும். குரல் எங்கும் சேமிக்கப்படாது, அனுப்பப்படாது.":"Tap the mic and talk. Kili repeats your voice in a funny voice. Your voice is not saved or sent anywhere."}</div>
+   <div class="row"><button class="btn next" id="kClose">Bye!</button></div></div>`;
+  document.body.appendChild(M);
+  const fig=M.querySelector("#kFig"),bub=M.querySelector("#kBub"),mic=M.querySelector("#kMic");
+  const kb=t=>{bub.textContent=t;bub.classList.add("show");};
+  const pose=(m,ms)=>{fig.className="kfig live "+m;clearTimeout(fig._t);if(ms)fig._t=setTimeout(()=>fig.className="kfig live idle",ms);};
+  kb(SUB&&SUB.lang==="ta"?"ஹலோ! என்னிடம் பேசு!":"Hello! Talk to me!");
+  let st=null,open=true,quiet=0;
+  const stopRec=()=>{if(!st)return;try{st.node.disconnect();st.src.disconnect();}catch(e){}try{st.stream.getTracks().forEach(t=>t.stop());}catch(e){}};
+  const play=(chunks,rate)=>{let len=chunks.reduce((a,c)=>a+c.length,0);if(!len)return;
+    const buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);let o=0;chunks.forEach(c=>{d.set(c,o);o+=c.length;});
+    const s=actx.createBufferSource(),gn=actx.createGain();gn.gain.value=1.6;s.buffer=buf;s.playbackRate.value=rate;s.connect(gn);gn.connect(actx.destination);
+    pose("sing");kb("♪ ♫");s.onended=()=>{pose("idle");if(open)setTimeout(listen,350);};s.start();};
+  async function listen(){
+    if(!open||st)return;
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){kb(T.micAllow);return;}
+    try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")await actx.resume();
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+      if(!open){stream.getTracks().forEach(t=>t.stop());return;}
+      const src=actx.createMediaStreamSource(stream),node=actx.createScriptProcessor(2048,1,1);
+      const chunks=[],pre=[];let started=false,silent=0,total=0,voiced=0;const ms=2048/actx.sampleRate*1000;
+      st={stream,src,node};mic.classList.add("on");kb(T.listen);pose("idle");
+      node.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<d.length;i++)s+=d[i]*d[i];const rms=Math.sqrt(s/d.length);total+=ms;
+        if(rms>0.025){if(!started){started=true;chunks.push(...pre);}silent=0;voiced+=ms;}else if(started)silent+=ms;
+        const copy=new Float32Array(d);if(started)chunks.push(copy);else{pre.push(copy);if(pre.length>3)pre.shift();}
+        if((started&&silent>850)||total>8000||(started&&chunks.length*ms>6500)){stopRec();st=null;mic.classList.remove("on");
+          if(started&&voiced>200){quiet=0;while(chunks.length>2&&silent>300){chunks.pop();silent-=ms;}play(chunks,1.5);}
+          else{quiet++;if(quiet<3&&open)setTimeout(listen,200);else kb(SUB&&SUB.lang==="ta"?"மைக்கைத் தொட்டுப் பேசு!":"Tap the mic to talk!");}}};
+      src.connect(node);node.connect(actx.destination);
+    }catch(e){st=null;mic.classList.remove("on");kb(T.micAllow);}
+  }
+  mic.onclick=()=>{if(st){stopRec();st=null;mic.classList.remove("on");return;}quiet=0;boingSound();listen();};
+  fig.onclick=()=>{boingSound();if(fig.animate)fig.animate([{transform:"scale(1,1)"},{transform:"scale(1.15,.82)"},{transform:"scale(.92,1.1)"},{transform:"scale(1,1)"}],{duration:450});pose(pick(["peck","flapfly","swoop"]),1200);kb(pick(["Hee hee!","Squawk!","கீ கீ!","Tickles!"]));};
+  const close=()=>{open=false;stopRec();st=null;M.remove();};
+  M.querySelector("#kClose").onclick=close;M.addEventListener("click",e=>{if(e.target===M)close();});
+}
+
+/* ---------- 4. sticker album ---------- */
+const STK_EVERY=8;
+function stickerList(){const L=[];[0,1,2].forEach(p=>TEAM.forEach(ch=>{const mv=[ch.cheer[0],ch.fight[0],ch.jump[0]][p];L.push({ch,mv,p});}));return L;}
+const stkUnlocked=()=>Math.min(stickerList().length,1+Math.floor((store.stars||0)/STK_EVERY));
+const STKBG=["#fff3bf","#d3f9d8","#d0ebff"];
+const mvName=m=>m.charAt(0).toUpperCase()+m.slice(1).replace(/([a-z])(dance|kick|jump|toss|fly)/,"$1 $2");
+function stickerCard(s,i,locked,big){
+  const fig=`<div class="sfig live idle${locked?" lock":""}">${s.ch.svg(THEMES[s.p%THEMES.length])}</div>`;
+  return `<button class="btn stk${big?" big":""}" data-i="${i}" style="--bg:${STKBG[s.p]}">${fig}<b>${locked?"?":s.ch.name}</b><small>${locked?(i*STK_EVERY)+" ★":mvName(s.mv)}</small></button>`;}
+function playSticker(btn,s){const f=btn.querySelector(".sfig");if(!f)return;boingSound();f.className="sfig live "+s.mv;clearTimeout(f._t);f._t=setTimeout(()=>f.className="sfig live idle",DUR[s.mv]||1600);}
+function openAlbum(){
+  const L=stickerList(),n=stkUnlocked(),M=el("div","modal");const ta=SUB&&SUB.lang==="ta";
+  const nextAt=n<L.length?n*STK_EVERY:null,sk=streak();
+  M.innerHTML=`<div class="sheet album"><h2>${ta?"என் ஸ்டிக்கர் ஆல்பம்":"My sticker album"}</h2>
+   <div class="albtop"><span class="pill">${starSvg(20)} ${store.stars}</span><span class="pill">${n} / ${L.length}</span><span class="pill">${ta?"தொடர் நாட்கள்":"Days in a row"}: ${sk}</span></div>
+   <div class="note">${nextAt!=null?(ta?`அடுத்த ஸ்டிக்கர் ${nextAt} நட்சத்திரத்தில்.`:`Next sticker at ${nextAt} stars.`):(ta?"எல்லா ஸ்டிக்கரும் கிடைத்துவிட்டது!":"You have every sticker!")} ${ta?"ஸ்டிக்கரைத் தொட்டால் ஹீரோ ஆடுவார்.":"Tap a sticker to make the hero move."}</div>
+   <div class="stkgrid">${L.map((s,i)=>stickerCard(s,i,i>=n)).join("")}</div>
+   <div class="row"><button class="btn next" id="alC">OK</button></div></div>`;
+  document.body.appendChild(M);
+  M.querySelectorAll(".stk").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;if(i<n)playSticker(b,L[i]);else oops();}));
+  const close=()=>M.remove();M.querySelector("#alC").onclick=close;M.addEventListener("click",e=>{if(e.target===M)close();});
+}
+function checkNewSticker(){
+  const n=stkUnlocked();if(store.stkSeen==null)store.stkSeen=0;if(n<=store.stkSeen||document.querySelector(".modal"))return;
+  const L=stickerList(),i=n-1,s=L[i],extra=n-store.stkSeen-1;store.stkSeen=n;save();
+  const ta=SUB&&SUB.lang==="ta",M=el("div","modal prize");
+  M.innerHTML=`<div class="prizecard"><h2>${v5t().newStk}</h2><div class="stknew">${stickerCard(s,i,false,true)}</div>
+   <div class="won">${s.ch.name} · ${mvName(s.mv)}${extra>0?`<br><small>+${extra} ${ta?"மேலும் ஆல்பத்தில்":"more in your album"}</small>`:""}</div>
+   <div class="row"><button class="btn next" id="nsA">${ta?"ஆல்பம்":"Album"}</button><button class="btn next" id="nsOk">Yay!</button></div></div>`;
+  document.body.appendChild(M);chimeSound();
+  const card=M.querySelector(".stk");setTimeout(()=>playSticker(card,s),700);card.onclick=()=>playSticker(card,s);
+  say([[ta?"புதிய ஸ்டிக்கர்! "+s.ch.name:"A new sticker! "+s.ch.name,ta?"ta":"en"]]);
+  M.querySelector("#nsOk").onclick=()=>M.remove();M.querySelector("#nsA").onclick=()=>{M.remove();openAlbum();};
+}
+
+/* ---------- 5. parents page ---------- */
+function openParents(){
+  const M=el("div","modal");const d=store.days||{};const days=[];const t=new Date();
+  for(let i=6;i>=0;i--){const x=new Date(t);x.setDate(t.getDate()-i);const k=dayKey(x);days.push({k,lab:x.toLocaleDateString("en-IN",{weekday:"short"}),q:(d[k]||{}).q||0,c:(d[k]||{}).c||0});}
+  const mx=Math.max(5,...days.map(x=>x.q));
+  const bars=`<svg viewBox="0 0 350 150" class="pbars" role="img" aria-label="Questions answered in the last 7 days">${days.map((x,i)=>{const X=12+i*48,h=Math.round(x.q/mx*100),hc=Math.round(x.c/mx*100);
+    return `<rect x="${X}" y="${115-h}" width="34" height="${h}" rx="5" fill="#d0bfff"/><rect x="${X}" y="${115-hc}" width="34" height="${hc}" rx="5" fill="#7950f2"/>
+    <text x="${X+17}" y="${110-h}" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2e4d">${x.q||""}</text><text x="${X+17}" y="134" text-anchor="middle" font-size="12" fill="#7a7290">${x.lab}</text>`;}).join("")}</svg>`;
+  const subj=SUBJECTS.map(s=>{let done=0,sum=0,n=0;s.units.forEach(u=>{let b=null;[1,2,3].forEach(l=>{const v=store.best[bestKey(s,u,l)];if(v!=null)b=Math.max(b==null?0:b,v);});if(b!=null){done++;sum+=b;n++;}});
+    return `<tr><td>${s.name}</td><td>${done} / ${s.units.length}</td><td>${n?(sum/n).toFixed(1)+" / 10":"–"}</td></tr>`;}).join("");
+  const miss=Object.values(store.miss||{}).sort((a,b)=>b.n-a.n||(a.last<b.last?1:-1)).slice(0,15);
+  const all=Object.values(d),tq=all.reduce((a,x)=>a+(x.q||0),0),tc=all.reduce((a,x)=>a+(x.c||0),0);
+  M.innerHTML=`<div class="sheet parents"><h2>Parents page</h2>
+   <div class="pcols"><div><b>${store.stars}</b><small>stars</small></div><div><b>${streak()}</b><small>days in a row</small></div><div><b>${days[6].q}</b><small>answers today</small></div><div><b>${tq?Math.round(tc*100/tq)+"%":"–"}</b><small>right first time</small></div></div>
+   <label>Last 7 days</label>${bars}<div class="note"><span class="sw" style="background:#7950f2"></span> right first time · <span class="sw" style="background:#d0bfff"></span> all answers</div>
+   <label>Lessons played</label><table class="ptab"><tr><th>Section</th><th>Lessons</th><th>Best score</th></tr>${subj}</table>
+   <label>Words to practise</label>${miss.length?`<table class="ptab"><tr><th>Word</th><th>Lesson</th><th>Missed</th></tr>${miss.map(m=>`<tr><td>${m.w}</td><td>${m.u||""}</td><td>${m.n}×</td></tr>`).join("")}</table>
+   <div class="row"><button class="btn ghost" id="pClr">Clear this list</button></div>`:`<div class="note">Nothing yet. Words missed on the first try show here.</div>`}
+   <div class="note">Everything here stays on this phone or computer. Counting started with version 5.0.</div>
+   <div class="row"><button class="btn next" id="pC">Done</button></div></div>`;
+  document.body.appendChild(M);const c=M.querySelector("#pClr");if(c)c.onclick=()=>{store.miss={};save();M.remove();openParents();};
+  M.querySelector("#pC").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});
+}
+
+/* ---------- home row ---------- */
+const albumIcon=`<svg width="28" height="28" viewBox="0 0 40 40"><rect x="6" y="4" width="28" height="32" rx="5" fill="#ff922b"/><rect x="11" y="10" width="8" height="8" rx="2" fill="#fff3bf"/><rect x="21" y="10" width="8" height="8" rx="2" fill="#d3f9d8"/><rect x="11" y="20" width="8" height="8" rx="2" fill="#d0ebff"/><path d="M25 20l1.4 3 3.2.4-2.4 2.2.7 3.2-2.9-1.7-2.9 1.7.7-3.2-2.4-2.2 3.2-.4z" fill="#ffd43b"/></svg>`;
+const parentIcon=`<svg width="28" height="28" viewBox="0 0 40 40"><circle cx="15" cy="12" r="6" fill="#7950f2"/><path d="M4 34c0-8 5-13 11-13s11 5 11 13z" fill="#7950f2"/><circle cx="29" cy="18" r="4.5" fill="#20c997"/><path d="M21 34c0-6 3.5-10 8-10s8 4 8 10z" fill="#20c997"/></svg>`;
+function funRow(){const T=v5t(),r=el("div","funrow");
+  [[albumIcon,`${T.stickers} ${stkUnlocked()}/${stickerList().length}`,openAlbum],[kiliHead,T.talk,openKili],[parentIcon,T.parents,openParents]].forEach(([ic,t,f])=>{
+    const b=el("button","btn fun",`${ic}<span>${t}</span>`);b.addEventListener("click",()=>{whoosh();f();});r.appendChild(b);});
+  return r;}
+
 boot();
 
 })();
