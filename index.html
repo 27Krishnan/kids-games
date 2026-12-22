@@ -1055,27 +1055,27 @@ function buddySvg(){
 /* scenery behind the characters */
 function sceneSvg(kind){
   const W=`viewBox="0 0 200 300" preserveAspectRatio="xMidYMax slice"`;
-  if(kind==="city")return `<svg ${W}><rect width="200" height="300" fill="#cfe8ff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="160" cy="50" r="22" fill="#ffe066"/>
+  if(kind==="city")return `<svg ${W}><rect width="200" height="300" fill="#cfe8ff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="118" cy="62" r="22" fill="#ffe066"/>
     <g fill="#9bb7e0"><rect x="0" y="150" width="40" height="150"/><rect x="44" y="120" width="34" height="180"/><rect x="82" y="170" width="30" height="130"/><rect x="116" y="110" width="40" height="190"/><rect x="160" y="160" width="40" height="140"/></g>
     <g fill="#e7f5ff" opacity=".8"><rect x="52" y="132" width="8" height="10"/><rect x="64" y="132" width="8" height="10"/><rect x="124" y="124" width="8" height="10"/><rect x="138" y="124" width="8" height="10"/><rect x="124" y="146" width="8" height="10"/><rect x="138" y="146" width="8" height="10"/></g>
     <rect y="262" width="200" height="38" fill="#868e96"/><path d="M0 281 H200" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/></svg>`;
-  if(kind==="forest")return `<svg ${W}><rect width="200" height="300" fill="#d3f9d8"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="40" cy="50" r="20" fill="#fff3a0"/>
+  if(kind==="forest")return `<svg ${W}><rect width="200" height="300" fill="#d3f9d8"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="84" cy="62" r="20" fill="#ffe066"/>
     <g fill="#69db7c"><circle cx="20" cy="190" r="40"/><circle cx="90" cy="170" r="50"/><circle cx="170" cy="190" r="44"/></g>
     <g fill="#2f9e44"><path d="M30 260 L60 150 L90 260Z"/><path d="M120 260 L150 140 L180 260Z"/></g><rect y="255" width="200" height="45" fill="#8ce99a"/></svg>`;
   if(kind==="space")return `<svg ${W}><rect width="200" height="300" fill="#2b2a5c"/>
     <g fill="#fff">${Array.from({length:30},(_,i)=>`<circle cx="${(i*53+17)%200}" cy="${(i*97+11)%240}" r="${1+(i%3)}"/>`).join("")}</g>
-    <circle class="sunb" role="button" aria-label="Sun surprise" cx="150" cy="70" r="26" fill="#ffa94d"/><ellipse cx="150" cy="70" rx="42" ry="8" fill="none" stroke="#ffe066" stroke-width="4"/><circle cx="40" cy="120" r="12" fill="#74c0fc"/>
+    <circle class="sunb" role="button" aria-label="Sun surprise" cx="116" cy="70" r="24" fill="#ffa94d"/><ellipse cx="116" cy="70" rx="42" ry="8" fill="none" stroke="#ffe066" stroke-width="4"/><circle cx="40" cy="120" r="12" fill="#74c0fc"/>
     <ellipse cx="100" cy="300" rx="160" ry="44" fill="#adb5bd"/><circle cx="60" cy="275" r="8" fill="#868e96"/><circle cx="140" cy="285" r="10" fill="#868e96"/></svg>`;
-  if(kind==="beach")return `<svg ${W}><rect width="200" height="300" fill="#a5d8ff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="150" cy="60" r="24" fill="#ffd43b"/>
+  if(kind==="beach")return `<svg ${W}><rect width="200" height="300" fill="#a5d8ff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="118" cy="62" r="22" fill="#ffd43b"/>
     <rect y="190" width="200" height="70" fill="#4dabf7"/><path d="M0 200 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#e7f5ff" stroke-width="3" fill="none"/><rect y="250" width="200" height="50" fill="#ffe8a3"/></svg>`;
-  if(kind==="jungle")return `<svg ${W}><rect width="200" height="300" fill="#c3fae8"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="165" cy="45" r="22" fill="#ffd43b"/>
+  if(kind==="jungle")return `<svg ${W}><rect width="200" height="300" fill="#c3fae8"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="118" cy="62" r="22" fill="#ffd43b"/>
     <path d="M20 0 Q30 80 14 150 M60 0 Q52 60 66 110 M150 0 Q160 70 146 130" fill="none" stroke="#2f9e44" stroke-width="5"/>
     <g fill="#51cf66"><ellipse cx="14" cy="150" rx="10" ry="6"/><ellipse cx="66" cy="110" rx="10" ry="6"/><ellipse cx="146" cy="130" rx="10" ry="6"/></g>
     <g fill="#2b8a3e"><path d="M0 300 Q10 200 40 230 Q50 190 80 240 Q100 200 120 250 Q150 200 170 240 Q190 210 200 230 V300Z"/></g><rect y="270" width="200" height="30" fill="#8ce99a"/></svg>`;
-  if(kind==="sky")return `<svg ${W}><rect width="200" height="300" fill="#d0ebff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="40" cy="55" r="24" fill="#ffa94d"/>
+  if(kind==="sky")return `<svg ${W}><rect width="200" height="300" fill="#d0ebff"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="84" cy="62" r="22" fill="#ffa94d"/>
     <g fill="#fff"><ellipse cx="140" cy="70" rx="34" ry="14"/><ellipse cx="120" cy="64" rx="18" ry="14"/><ellipse cx="60" cy="150" rx="30" ry="12"/></g>
     <path d="M0 260 Q100 230 200 260 V300 H0Z" fill="#b2f2bb"/><rect x="150" y="190" width="10" height="80" fill="#a0461b"/><circle cx="155" cy="185" r="30" fill="#40c057"/></svg>`;
-  return `<svg ${W}><rect width="200" height="300" fill="#fff4e6"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="160" cy="60" r="20" fill="#ffa94d"/>
+  return `<svg ${W}><rect width="200" height="300" fill="#fff4e6"/><circle class="sunb" role="button" aria-label="Sun surprise" cx="118" cy="62" r="22" fill="#ffa94d"/>
     <path d="M0 230 Q60 160 120 220 Q160 180 200 210 V300 H0Z" fill="#b2f2bb"/><path d="M0 260 Q80 220 200 250 V300 H0Z" fill="#8ce99a"/></svg>`;
 }
 
