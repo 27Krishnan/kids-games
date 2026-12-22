@@ -394,7 +394,7 @@ svg.art{overflow:visible}
 .gamewrap{margin-top:8px}
 .ghint{text-align:center;font-weight:800;font-size:15px;color:#6c5ce7;margin:2px 0 6px}
 .opts.gamefield{display:block;position:relative;height:clamp(240px,40vh,330px);border-radius:22px;overflow:hidden;margin-top:4px}
-.gamefield.bubble{background:linear-gradient(#a5d8ff,#e7f5ff)}
+.gamefield.bubbles{background:linear-gradient(#a5d8ff,#e7f5ff)}
 .gamefield.balloon{background:linear-gradient(#d0ebff,#fff4e6)}
 .gamefield.basket{background:linear-gradient(#fff9db,#ebfbee)}
 .gamefield .opt{position:absolute;transform-origin:center}
@@ -2437,21 +2437,21 @@ function showShelf(){const M=el("div","modal");const all=store.prizes||[];
   document.body.appendChild(M);M.querySelector("#shC").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});}
 
 /* ---------- mini games: pop the bubbles, pop the balloons, drag into the basket ---------- */
-const GHINT={en:{bubble:"Pop the right bubble!",balloon:"Pop the right balloon!",basket:"Drag the right one into the basket!"},
- ta:{bubble:"சரியான குமிழியைத் தொடு!",balloon:"சரியான பலூனைத் தொடு!",basket:"சரியானதைக் கூடைக்குள் இழு!"}};
+const GHINT={en:{bubbles:"Pop the right bubble!",balloon:"Pop the right balloon!",basket:"Drag the right one into the basket!"},
+ ta:{bubbles:"சரியான குமிழியைத் தொடு!",balloon:"சரியான பலூனைத் தொடு!",basket:"சரியானதைக் கூடைக்குள் இழு!"}};
 function gameMode(c,n){
   if(c.nogame||c.type||c.later||c.passage||!c.opts||c.opts.length<2||c.opts.length>4||n%3!==2)return null;
   const pics=c.opts.every(o=>/<svg/.test(o.html)),short=c.opts.every(o=>strip(o.html).length<=14);
-  if(pics)return rnd(2)?"bubble":"basket";
+  if(pics)return rnd(2)?"bubbles":"basket";
   return short?"balloon":null;
 }
 const BALC=["#ff6b6b","#4dabf7","#ffd43b","#51cf66","#cc5de8"];
 function gameBox(mode,list){
   const wrap=el("div","gamewrap");wrap.appendChild(el("div","ghint",(GHINT[SUB.lang]||GHINT.en)[mode]));
   const f=el("div","opts gamefield "+mode),n=list.length,order=shuffle([...Array(n).keys()]);
-  list.forEach((o,i)=>{const b=el("button","btn opt "+(mode==="basket"?"item ":mode==="bubble"?"bub ":"bal ")+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;
+  list.forEach((o,i)=>{const b=el("button","btn opt "+(mode==="basket"?"item ":mode==="bubbles"?"bub ":"bal ")+(o.cls||""),o.html);b._ok=o.ok;b._txt=o.txt;
     const slot=order[i];b.style.left=((slot+.5)/n*100)+"%";
-    if(mode==="bubble"){b.style.top=(14+rnd(34))+"%";b.style.animationDuration=(2.6+rnd(16)/10)+"s";b.style.animationDelay=(-rnd(25)/10)+"s";b.classList.add(rnd(2)?"da":"db");}
+    if(mode==="bubbles"){b.style.top=(14+rnd(34))+"%";b.style.animationDuration=(2.6+rnd(16)/10)+"s";b.style.animationDelay=(-rnd(25)/10)+"s";b.classList.add(rnd(2)?"da":"db");}
     if(mode==="balloon"){b.style.setProperty("--bc",BALC[slot%BALC.length]);b.style.animationDuration=(7+rnd(20)/10)+"s";b.style.animationDelay=(-(slot*1.7+rnd(10)/10))+"s";}
     if(mode==="basket")dragItem(b,f);else b.addEventListener("click",e=>answer(b,b._ok,e));
     f.appendChild(b);});
