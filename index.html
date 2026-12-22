@@ -273,6 +273,15 @@ main{flex:1 1 auto;min-height:0;display:grid;gap:10px;padding:0 10px 10px;
 .speed small{font-size:9px;font-weight:800;color:#7a6fd0}.speed b{font-size:10.5px;color:#4b3fc4}
 @media (prefers-reduced-motion:reduce){.rays,.treat,.giftwrap *,.confetti i{animation:none!important;opacity:1!important;transform:none!important}}
 
+/* v4.4 fixes after a real-browser look */
+@keyframes toyUp{to{transform:translateY(-100px) scale(1);opacity:1}}
+.giftwrap{height:250px}
+.speakrow{flex-direction:row;top:10px;right:10px}
+.q{padding:0 112px 0 12px!important;text-align:center}
+@media (max-width:640px){.q{padding:0 104px 0 4px!important;text-align:left;font-size:18px}}
+.lv .lvstars svg path{fill:#fff!important;stroke:rgba(0,0,0,.18)!important}
+.lv .lvstars svg.off path{fill:rgba(255,255,255,.35)!important}
+
 </style>
 </head>
 <body>
@@ -800,7 +809,7 @@ function elephantSvg(){
   </g></svg>`;
 }
 function powSvg(word){const pts=[...Array(16)].map((_,i)=>{const a=i*Math.PI/8,r=i%2?34:52;return (60+r*Math.cos(a)).toFixed(1)+","+(60+r*Math.sin(a)).toFixed(1);}).join(" ");
-  return `<svg viewBox="0 0 120 120" width="110" height="110"><polygon points="${pts}" fill="#ffd43b" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/><text x="60" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#e03131" stroke="#fff" stroke-width="1.5" font-family="Arial Black,Arial,sans-serif">${word}</text></svg>`;}
+  return `<svg viewBox="0 0 120 120" width="96" height="96"><polygon points="${pts}" fill="#ffd43b" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/><text x="60" y="67" text-anchor="middle" font-size="21" font-weight="900" fill="#e03131" stroke="#fff" stroke-width="1.5" font-family="Arial Black,Arial,sans-serif">${word}</text></svg>`;}
 function buddySvg(){
   return `<svg class="buddy art" viewBox="0 0 140 180" aria-hidden="true">
   <g class="b-whole">
@@ -1191,7 +1200,7 @@ const INT={heart:["Heart","pumps blood"],lungs:["Lungs","help us breathe"],brain
 const intLab=n=>INT[n][0];
 function gInternal(){
   const k=next1("int",Object.keys(INT));
-  if(LVL===1)return {q:`Which one is the ${INT[k][0].toLowerCase()}?`,speak:EN(`Which one is the ${INT[k][0].toLowerCase()}?`),opts:picChoice(k,Object.keys(INT),intLab),grid:"c3",learn:learnEN(k,`<b>${INT[k][0]}</b>`)};
+  if(LVL===1)return {q:`Tap the ${INT[k][0].toLowerCase()}.`,speak:EN(`Tap the ${INT[k][0].toLowerCase()}.`),opts:picChoice(k,Object.keys(INT),intLab),grid:"c3",learn:learnEN(k,`<b>${INT[k][0]}</b>`)};
   if(LVL===2)return {q:`Which part ${INT[k][1]}?`,speak:EN(`Which part ${INT[k][1]}?`),opts:picChoice(k,Object.keys(INT),intLab),grid:"c3",learn:learnEN(k,`The <b>${INT[k][0].toLowerCase()}</b> ${INT[k][1]}.`)};
   return {art:k,q:"What does this part do?",speak:EN("What does this part do?"),opts:wordOpts(cap(INT[k][1]),Object.values(INT).map(v=>cap(v[1]))),grid:"c2",learn:learnEN(k,`The ${INT[k][0].toLowerCase()} <b>${INT[k][1]}</b>.`)};
 }
@@ -1666,7 +1675,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.4 · 22 Dec 2026";
+const VERSION="v4.5 · 22 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -1723,7 +1732,7 @@ function applyTheme(){const t=THEMES[themeIdx%THEMES.length];
   $("#sideR .scene").innerHTML=sceneSvg(THEMES[(themeIdx+2)%THEMES.length].scene);}
 const FIGHT={punch:1,kick:1,combo:1,flykick:1,uppercut:1,dash:1},POWW=["POW!","BAM!","WHAM!","ZOOM!","BOOM!","HI-YA!"];
 function pow(){const s=$("#sideL");if(!s)return;let p=s.querySelector(".pow");if(!p){p=el("div","pow");s.appendChild(p);}
-  p.innerHTML=powSvg(pick(POWW));p.style.left=(15+rnd(45))+"%";p.style.top=(18+rnd(30))+"%";p.classList.remove("go");void p.offsetWidth;p.classList.add("go");}
+  p.innerHTML=powSvg(pick(POWW));p.style.left=(6+rnd(50))+"%";p.style.top=(6+rnd(16))+"%";p.classList.remove("go");void p.offsetWidth;p.classList.add("go");}
 function heroMove(m,ms){const c=$("#heroChar");c.className="char live "+m;if(FIGHT[m])setTimeout(pow,250);if(ms){busyUntil=Date.now()+ms;setTimeout(()=>{if(Date.now()>=busyUntil-20)c.className="char live idle";},ms);}}
 function buddyMove(m,ms){const c=$("#buddyChar"),e=c._ele?" ele":"";c.className="char blive "+m+e;if(ms)setTimeout(()=>{c.className="char blive idle"+(c._ele?" ele":"");},ms);}
 function bubble(id,txt){const b=$(id);b.textContent=txt;b.classList.add("show");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("show"),1600);}
@@ -1775,7 +1784,7 @@ function levelPick(s,u){
   const K=el("div","card lvpick",`${art(u.art,120,"#f3efff")}<h2>${ui().pick}</h2>`);
   const row=el("div","lvrow");
   [1,2,3].forEach(l=>{const b=store.best[bestKey(s,u,l)];
-    const btn=el("button","btn lv",`<b>${ui().levels[l-1]}</b><span class="lvstars">${[0,1,2].map(k=>starSvg(18,k<l)).join("")}</span><small>${b!=null?b+" / 10":""}</small>`);
+    const btn=el("button","btn lv",`<b>${ui().levels[l-1]}</b><span class="lvstars">${[0,1,2].map(k=>starSvg(18,k<l).replace("<svg",k<l?"<svg":'<svg class="off"')).join("")}</span><small>${b!=null?b+" / 10":""}</small>`);
     btn.style.setProperty("--c",LVCOL[l-1]);btn.addEventListener("click",()=>start(s,u,l));row.appendChild(btn);});
   K.appendChild(row);C.appendChild(K);
   say([[`${u.t}. ${ui().pick}`,s.lang]]);
@@ -1899,7 +1908,7 @@ function finish(){
   C.appendChild(K);
   [0,1,2].forEach(i=>{if(starsWon-i>0)setTimeout(()=>tone([660+i*120,880+i*120],.12),250+i*450);});
   heroMove("cheer",2600);buddyMove("dance",2600);bubble("#bubL",m);sparks(innerWidth/2,innerHeight/3);say([[m,SUB.lang]]);
-  setTimeout(()=>{if(document.body.contains(K))showPrize(starsWon,SUB.lang);},1800);
+  setTimeout(()=>{if(document.body.contains(K))showPrize(starsWon,SUB.lang);},2700);
 }
 function showShelf(){const M=el("div","modal");const all=store.prizes||[];
   M.innerHTML=`<div class="sheet"><h2>My prizes</h2><div class="shelfall">${all.length?all.map(n=>art(n,56)).join(""):"Win stars to collect prizes!"}</div><div class="row"><button class="btn next" id="shC">OK</button></div></div>`;
