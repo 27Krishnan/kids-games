@@ -209,6 +209,7 @@ main{flex:1 1 auto;min-height:0;display:grid;gap:10px;padding:0 10px 10px;
 .verpill{color:#4b3fc4!important;background:#ece8ff!important;font-size:12px!important;padding:2px 8px!important}
 .subjects{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .subj .sn{min-width:0;font-size:14.5px}
+.ugroup{grid-column:1/-1;font-weight:800;font-size:15px;color:#2d6fb5;background:#e7f5ff;border-radius:14px;padding:8px 12px;margin-top:6px}
 
 </style>
 </head>
@@ -624,6 +625,43 @@ D.boy=`<circle cx="60" cy="48" r="24" fill="#c68642"/><path d="M36 42 Q38 20 60 
 D.toothbrush=`<g transform="rotate(-35 60 60)"><rect x="54" y="40" width="12" height="76" rx="6" fill="#4dabf7"/><rect x="52" y="8" width="16" height="34" rx="4" fill="#fff"/><path d="M52 14 h16 M52 20 h16 M52 26 h16 M52 32 h16" fill="none" style="stroke:#a5d8ff;stroke-width:2"/></g>`;
 D.calendar=`<rect x="14" y="20" width="92" height="88" rx="10" fill="#fff"/><rect x="14" y="20" width="92" height="24" rx="10" fill="#e84a5f"/><path d="M36 12 V28 M84 12 V28" fill="none" style="stroke-width:5"/>
 <g fill="#d0bfff" class="ns">${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${24+c*16}" y="${52+r*13}" width="10" height="8" rx="2" class="ns"/>`).join("")).join("")}</g>`;
+
+/* ---------- drawings for the Extra (CBSE schools) lessons, v4.2 ---------- */
+D.aeroplane=`<path d="M14 66 C14 58 22 54 32 54 H92 C104 54 112 60 112 64 C112 68 104 72 92 72 H32 C22 72 14 70 14 66Z" fill="#e7f5ff"/>
+<path d="M54 56 L40 26 H52 L76 56Z" fill="#4dabf7"/><path d="M54 70 L40 98 H52 L76 70Z" fill="#4dabf7"/><path d="M18 60 L10 42 H20 L32 56Z" fill="#ff6b6b"/>
+<g fill="#74c0fc"><circle cx="86" cy="62" r="3.5"/><circle cx="76" cy="62" r="3.5"/><circle cx="66" cy="62" r="3.5"/><circle cx="56" cy="62" r="3.5"/></g><path d="M100 58 h8 v6 h-8z" fill="#1c7ed6"/>`;
+D.car=`<path d="M12 82 V68 C12 62 16 60 22 58 L34 40 C36 37 40 36 44 36 H76 C80 36 84 38 86 41 L96 58 C104 60 108 64 108 70 V82Z" fill="#ff6b6b"/>
+<path d="M40 42 H58 V58 H32Z M64 42 H80 L90 58 H64Z" fill="#bfe6ff"/><circle cx="34" cy="84" r="11" fill="#495057"/><circle cx="34" cy="84" r="4" fill="#ced4da"/><circle cx="88" cy="84" r="11" fill="#495057"/><circle cx="88" cy="84" r="4" fill="#ced4da"/><rect x="100" y="64" width="8" height="6" rx="2" fill="#ffd43b"/>`;
+D.trafficlight=`<path d="M60 92 V116" fill="none" style="stroke:#495057;stroke-width:6"/><rect x="38" y="6" width="44" height="88" rx="12" fill="#343a40"/>
+<circle cx="60" cy="24" r="10" fill="#ff4d4d"/><circle cx="60" cy="50" r="10" fill="#ffd43b"/><circle cx="60" cy="76" r="10" fill="#40c057"/>`;
+D.trafficred=D.trafficlight.replace('#ffd43b','#5c5f66').replace('#40c057','#5c5f66');
+D.trafficgreen=D.trafficlight.replace('#ff4d4d','#5c5f66').replace('#ffd43b','#5c5f66');
+D.trafficyellow=D.trafficlight.replace('#ff4d4d','#5c5f66').replace('#40c057','#5c5f66');
+(function(){
+  const base=(m,b,extra)=>`<circle cx="60" cy="60" r="48" fill="#ffd43b"/><circle cx="44" cy="52" r="5" fill="#343a40"/><circle cx="76" cy="52" r="5" fill="#343a40"/>${b||""}<path d="${m}" fill="none" style="stroke-width:5;stroke-linecap:round"/>${extra||""}`;
+  D.happy=base("M40 72 Q60 92 80 72");
+  D.sad=base("M42 84 Q60 68 78 84","",`<path d="M44 62 q-4 10 0 14 q4 -4 0 -14z" fill="#74c0fc"/>`);
+  D.angry=base("M44 82 Q60 72 76 82",`<path d="M34 40 L52 46 M86 40 L68 46" fill="none" style="stroke-width:5;stroke-linecap:round"/>`).replace('#ffd43b','#ff8787');
+  D.scared=base("M50 80 a10 9 0 1 0 20 0 a10 9 0 1 0 -20 0",`<path d="M36 40 Q44 34 52 40 M68 40 Q76 34 84 40" fill="none" style="stroke-width:4"/>`).replace('#ffd43b','#c5f6fa');
+})();
+D.peacock=`<g>${[...Array(9)].map((_,i)=>{const a=(-160+i*17.5)*Math.PI/180,x=(62+46*Math.cos(a)).toFixed(1),y=(70+46*Math.sin(a)).toFixed(1);return `<path d="M62 70 L${x} ${y}" fill="none" style="stroke:#2f9e44;stroke-width:4"/><circle cx="${x}" cy="${y}" r="8" fill="#20c997"/><circle cx="${x}" cy="${y}" r="3.5" fill="#1c3faa" class="ns"/>`;}).join("")}</g>
+<path d="M54 106 C46 92 50 74 60 66 C58 56 60 42 66 38 C72 36 74 44 70 50 C68 58 72 68 74 78 C76 92 70 104 62 108Z" fill="#1c7ed6"/><path d="M70 40 L80 42 L71 46Z" fill="#ffa94d"/><circle cx="67" cy="42" r="2" fill="#fff" class="ns"/><path d="M64 36 l-2 -8 M67 35 l1 -8 M70 36 l4 -7" fill="none" style="stroke-width:2"/>
+<path d="M58 106 v8 M66 106 v8" fill="none" style="stroke-width:3"/>`;
+D.lotus=`<path d="M10 100 Q60 112 110 100" fill="none" style="stroke:#4dabf7;stroke-width:4"/><ellipse cx="34" cy="98" rx="22" ry="7" fill="#51cf66"/><ellipse cx="88" cy="98" rx="20" ry="6" fill="#51cf66"/>
+<path d="M60 96 C36 92 24 74 28 58 C42 62 54 76 60 96Z" fill="#faa2c1"/><path d="M60 96 C84 92 96 74 92 58 C78 62 66 76 60 96Z" fill="#faa2c1"/>
+<path d="M60 96 C44 82 42 58 52 40 C60 52 64 72 60 96Z" fill="#f783ac"/><path d="M60 96 C76 82 78 58 68 40 C60 52 56 72 60 96Z" fill="#f783ac"/><path d="M60 96 C52 76 54 46 60 26 C66 46 68 76 60 96Z" fill="#f06595"/>`;
+D.tiger=`<circle cx="36" cy="30" r="12" fill="#ff922b"/><circle cx="84" cy="30" r="12" fill="#ff922b"/><circle cx="36" cy="30" r="5" fill="#fff4e6" class="ns"/><circle cx="84" cy="30" r="5" fill="#fff4e6" class="ns"/>
+<ellipse cx="60" cy="62" rx="42" ry="38" fill="#ff922b"/><path d="M50 26 l4 12 M60 24 v14 M70 26 l-4 12 M20 56 h12 M20 68 h12 M88 56 h12 M88 68 h12" fill="none" style="stroke:#343a40;stroke-width:4;stroke-linecap:round"/>
+<ellipse cx="60" cy="80" rx="22" ry="16" fill="#fff4e6"/><circle cx="46" cy="56" r="5" fill="#343a40"/><circle cx="74" cy="56" r="5" fill="#343a40"/><path d="M54 70 h12 l-6 7z" fill="#e8590c"/><path d="M60 77 v5 M60 82 q-6 5 -10 1 M60 82 q6 5 10 1" fill="none" style="stroke-width:2.5"/>`;
+D.diya=`<path d="M60 22 C52 34 52 44 60 50 C68 44 68 34 60 22Z" fill="#ffd43b"/><path d="M60 32 C57 38 57 43 60 46 C63 43 63 38 60 32Z" fill="#ff922b" class="ns"/>
+<path d="M14 64 H106 C104 84 86 98 60 98 C34 98 16 84 14 64Z" fill="#e8590c"/><path d="M14 64 H106" fill="none"/><path d="M26 76 h68" fill="none" style="stroke:#ffd8a8;stroke-width:4;stroke-dasharray:6 6"/><path d="M60 50 V64" fill="none" style="stroke-width:3"/>`;
+D.crow=`<path d="M20 70 C24 52 44 44 66 48 L96 40 L80 56 C86 66 82 80 70 86 L40 90 C30 90 18 82 20 70Z" fill="#495057"/><circle cx="34" cy="56" r="14" fill="#343a40"/><path d="M22 54 L8 58 L22 62Z" fill="#868e96"/>
+<circle cx="32" cy="53" r="3" fill="#fff" class="ns"/><path d="M50 88 l-4 16 M62 88 l2 16" fill="none" style="stroke-width:3"/><path d="M52 62 C64 58 76 64 80 72" fill="none" style="stroke:#868e96;stroke-width:3"/>`;
+D.pot=`<path d="M40 30 H80 L76 42 C96 50 100 70 94 86 C88 102 74 110 60 110 C46 110 32 102 26 86 C20 70 24 50 44 42Z" fill="#d9480f"/><path d="M40 30 H80" fill="none" style="stroke-width:5"/><path d="M30 70 Q60 80 90 70" fill="none" style="stroke:#ffc078;stroke-width:4"/>`;
+D.calf=`<ellipse cx="62" cy="72" rx="34" ry="20" fill="#fff"/><circle cx="50" cy="68" r="7" fill="#a0522d" class="ns"/><circle cx="74" cy="78" r="6" fill="#a0522d" class="ns"/><path d="M38 88 v16 M50 90 v16 M76 90 v16 M88 86 v16" fill="none" style="stroke-width:5;stroke-linecap:round"/>
+<ellipse cx="28" cy="56" rx="16" ry="14" fill="#fff"/><ellipse cx="20" cy="62" rx="8" ry="6" fill="#ffc9c9"/><circle cx="28" cy="50" r="2.5" fill="#343a40"/><path d="M14 46 l-8 -4 M40 44 l8 -6" fill="none" style="stroke-width:4;stroke-linecap:round"/>`;
+D.chick=`<circle cx="60" cy="72" r="30" fill="#ffe066"/><circle cx="60" cy="40" r="20" fill="#ffe066"/><circle cx="54" cy="36" r="3" fill="#343a40"/><circle cx="68" cy="36" r="3" fill="#343a40"/><path d="M56 44 L60 52 L64 44Z" fill="#ff922b"/>
+<path d="M50 100 l-4 10 M70 100 l4 10" fill="none" style="stroke:#ff922b;stroke-width:4"/><path d="M34 70 Q24 76 34 84" fill="#ffd43b"/>`;
 
 /* ---------- Veera: an original kid hero, and Tiku: a small robot buddy ---------- */
 const THEMES=[
@@ -1309,6 +1347,128 @@ function xDays(){
   return {art:"calendar",q:`Which day comes ${after?"after":"before"} ${d}?`,speak:EN(`Which day comes ${after?"after":"before"} ${d}?`),opts:wordOpts(ans,DAYS.filter(x=>x!==d)),grid:N()===4?"c2":"c3",learn:learnEN("calendar",`<b>${ans}</b>`)};
 }
 
+
+/* ------------- EXTRA v4.2: activities built from public syllabi of CBSE schools (own words) ------------- */
+const qmcq=(key,list,grid)=>{const [q,a,w,pic]=next1(key,list);return {art:pic&&D[pic]?pic:null,q,speak:EN(q.replace(/_+|\.\.\./g," blank ")),opts:mcq(a,w),grid:grid||(N()===4?"c2":"c3"),learn:learnEN(pic&&D[pic]?pic:null,`<b>${cap(a)}</b>`)};};
+const byLv=(key,a,b,c)=>qmcq(key+LVL,byL(a,b,c));
+/* NCERT Class 1 English: Mridang */
+const GREET1=[["We wake up and the sun is out. We say ...","good morning",["good night","good evening"],"sun"],["It is time to sleep. We say ...","good night",["good morning","good afternoon"],"moon"],["We meet our teacher at school in the morning. We say ...","good morning",["good night","goodbye"],"school"],["We are going home. We wave and say ...","goodbye",["good morning","hello"],"house"],["The moon is in the sky. We go to bed and say ...","good night",["good morning","hello"],"bed"],["We meet a friend at the park. We say ...","hello",["good night","sorry"],"park"]];
+const GREET2=[["Your friend comes to play in the evening. You say ...","good evening",["good night","good morning"],"ball"],["Grandma visits at lunch time. You say ...","good afternoon",["good night","good morning"],"rice"],["You meet a new friend. You say ...","hello",["goodbye","good night"],"boy"],["Your friend's birthday is today. You say ...","happy birthday",["good night","sorry"],"cake"],["Mother puts you to bed. She says ...","good night",["good morning","hello"],"bed"]];
+const GREET3=[["You meet your uncle at 10 in the morning. You say ...","good morning",["good evening","good night","good afternoon"],"sun"],["It is 4 in the afternoon. Your teacher comes in. You say ...","good afternoon",["good morning","good night","goodbye"],"clock"],["It is 7 in the evening. A guest comes home. You say ...","good evening",["good morning","good night","goodbye"],"house"],["Your friend is leaving for a trip. You say ...","have a nice trip",["good night","sorry","happy birthday"],"bus"],["Someone says 'Thank you' to you. You say ...","you are welcome",["goodbye","good night","sorry"],"girl"]];
+const xGreet=()=>byLv("greet",GREET1,GREET2,GREET3);
+const SOUNDA=[["cow","moo"],["dog","woof"],["cat","meow"],["duck","quack"],["hen","cluck"],["sheep","baa"],["lion","roar"],["bee","buzz"],["owl","hoot"]].filter(x=>D[x[0]]);
+const FARM=["cow","dog","cat","duck","hen","sheep","goat"],NOTFARM=["lion","tiger","elephant","snake"].filter(x=>D[x]);
+function xFarm(){
+  if(LVL===1){const [a,s]=next1("snd1",SOUNDA);return {art:a,caption:a,q:`What sound does the ${a} make?`,speak:EN(`What sound does the ${a} make?`),opts:wordOpts(s,SOUNDA.map(x=>x[1])),grid:"c3",learn:learnEN(a,`The ${a} says <b>${s}</b>!`)};}
+  if(LVL===2){const [a,s]=next1("snd2",SOUNDA);return {prompt:`<div class="bigletter place">"${cap(s)}!"</div>`,q:`Who says "${s}"?`,speak:EN(`Who says ${s}?`),opts:picChoice(a,SOUNDA.map(x=>x[0])),grid:"c3",learn:learnEN(a,`The ${a} says <b>${s}</b>!`)};}
+  const odd=pick(NOTFARM),keep=sample(FARM.filter(x=>D[x]),3);
+  return {q:"Which animal does NOT live on a farm?",speak:EN("Which animal does not live on a farm?"),opts:picOpt(keep.concat([odd]),odd,x=>x),grid:"c2",learn:learnEN(odd,`A ${odd} does not live on a farm.`)};
+}
+const FRUIT=["apple","lemon"].filter(x=>D[x]),VEG=["carrot","spinach","cauli","peas"].filter(x=>D[x]);
+const MEALS=[["Which meal do we eat in the morning?","breakfast",["dinner","lunch","supper"],"sun"],["Which meal do we eat at night?","dinner",["breakfast","lunch","snack time"],"moon"],["Which meal do we eat in the afternoon?","lunch",["breakfast","dinner","bedtime"],"rice"],["What should we do before we eat?","wash our hands",["watch TV","run outside","sleep"],"hand"],["Which drink makes our bones strong?","milk",["cola","coffee","tea"],"milk"]];
+const JUNK=[["Eat fresh fruit",true,"apple"],["Drink milk",true,"milk"],["Eat chips every day",false,null],["Drink cola every day",false,null],["Eat green vegetables",true,"spinach"],["Eat sweets instead of lunch",false,"cake"],["Eat rice, dal and vegetables",true,"rice"]];
+function xFood(){
+  if(LVL===1){const fr=Math.random()<.5,right=pick(fr?FRUIT:VEG),wr=sample(fr?VEG:FRUIT.concat(["milk","rice"]).filter(x=>D[x]),2);
+    return {q:fr?"Which one is a fruit?":"Which one is a vegetable?",speak:EN(fr?"Which one is a fruit?":"Which one is a vegetable?"),opts:picOpt([right].concat(wr),right),grid:"c3",learn:learnEN(right,`It is a <b>${fr?"fruit":"vegetable"}</b>.`)};}
+  if(LVL===2)return goodBad("junk",JUNK,"Healthy","Not healthy");
+  return qmcq("meal",MEALS,"c2");
+}
+const COLOR=[["sun","yellow"],["leaf","green"],["apple","red"],["milk","white"],["crow","black"],["carrot","orange"]].filter(x=>D[x[0]]);
+const RAIN3=[["How many colours are in a rainbow?","7",["3","5","10"],"rainbow"],["When do we see a rainbow?","when the sun shines after rain",["at midnight","when it snows","in a dark room"],"rainbow"],["Which colour comes FIRST in a rainbow, from the top?","red",["green","blue","violet"],"rainbow"],["Which season comes after summer in Tamil Nadu?","rainy season",["winter","spring","summer again"],"rain"],["In which season do trees get new leaves and flowers?","spring",["winter","rainy season","none"],"flower"]];
+const SEASON2=[["We use an umbrella in the ...","rainy season",["summer","spring"],"umbrella"],["We wear a sweater in ...","winter",["summer","rainy season"],"sweater"],["We eat ice cream and feel hot in ...","summer",["winter","rainy season"],"sun"],["Flowers bloom everywhere in ...","spring",["winter","rainy season"],"flower"]];
+function xRainbow(){
+  if(LVL===1){const [o,c]=next1("col",COLOR);return {art:o,q:`What colour is the ${o}?`,speak:EN(`What colour is the ${o}?`),opts:wordOpts(c,COLOR.map(x=>x[1]).concat(["blue","pink"])),grid:"c3",learn:learnEN(o,`The ${o} is <b>${c}</b>.`)};}
+  if(LVL===2)return qmcq("sea2",SEASON2);
+  return qmcq("rain3",RAIN3,"c2");
+}
+/* Delhi Public School Lucknow, UKG */
+const NAT=[["peacock","Our national bird is the ...","peacock"],["tiger","Our national animal is the ...","tiger"],["lotus","Our national flower is the ...","lotus"]];
+const NAT3=[["What colour is at the top of our flag?","saffron",["green","blue","red"],"flag"],["What colour is at the bottom of our flag?","green",["saffron","blue","yellow"],"flag"],["What is in the middle of our flag?","a blue wheel",["a star","a moon","a tree"],"flag"],["What is the capital of India?","New Delhi",["Chennai","Mumbai","Perambalur"],null],["On which day is Independence Day?","15 August",["26 January","2 October","14 November"],"flag"],["What is the name of our country?","India",["Africa","Japan","America"],null]];
+function xCountry(){
+  if(LVL===3||Math.random()<.4)return qmcq("nat3"+LVL,LVL===3?NAT3:NAT3.slice(0,5).map(x=>[x[0],x[1],x[2].slice(0,2),x[3]]),LVL===3?"c2":"c3");
+  const [p,q]=next1("nat",NAT);
+  if(LVL===1)return {q:q.replace("...","").trim()+" Tap it.",speak:EN(q.replace("...","")),opts:picChoice(p,NAT.map(x=>x[0]),cap,3),grid:"c3",learn:learnEN(p,q.replace("...",`<b>${p}</b>`))};
+  return {art:p,q:"Which is this national symbol?",speak:EN("Which national symbol is this?"),opts:wordOpts(`National ${{peacock:"bird",tiger:"animal",lotus:"flower"}[p]}`,["National bird","National animal","National flower"],3),grid:"c3",learn:learnEN(p,q.replace("...",`<b>${p}</b>`))};
+}
+const FACES=["happy","sad","angry","scared"];
+const FEEL2=[["You got a new toy. How do you feel?","happy"],["Your ice cream fell down. How do you feel?","sad"],["Someone broke your toy on purpose. How do you feel?","angry"],["You hear loud thunder at night. How do you feel?","scared"],["It is your birthday party. How do you feel?","happy"],["Your best friend moved away. How do you feel?","sad"]];
+const FEEL3=[["Your friend is crying. What should you do?","ask what is wrong and help",["laugh at them","walk away","shout at them"],"sad"],["You feel very angry. What can you do?","take deep breaths and count to ten",["hit someone","throw things","break a toy"],"angry"],["You feel scared at night. What can you do?","tell mother or father",["hide and cry alone","run outside","shout at everyone"],"scared"],["Your friend wins a race. You should ...","clap and say well done",["feel angry","push them","go home"],"happy"]];
+function xFeelings(){
+  if(LVL===1){const f=next1("face",FACES);return {q:`Which face is ${f}?`,speak:EN(`Which face is ${f}?`),opts:picChoice(f,FACES,cap,3),grid:"c3",learn:learnEN(f,`This face is <b>${f}</b>.`)};}
+  if(LVL===2){const [q,f]=next1("feel2",FEEL2);return {q,speak:EN(q),opts:picChoice(f,FACES,cap,3),grid:"c3",learn:learnEN(f,`I feel <b>${f}</b>.`)};}
+  return qmcq("feel3",FEEL3,"c1");
+}
+const TRAN=[["bus","land"],["car","land"],["train","land"],["aeroplane","air"],["rocket","air"],["boat","water"],["ship","water"]].filter(x=>D[x[0]]);
+const TWAY={land:"on land",air:"in the air",water:"on water"};
+function xTransport(){
+  if(LVL===1){const w=pick(["land","air","water"]),right=pick(TRAN.filter(x=>x[1]===w))[0],wr=sample(TRAN.filter(x=>x[1]!==w).map(x=>x[0]),2);
+    return {q:`Which one goes ${TWAY[w]}?`,speak:EN(`Which one goes ${TWAY[w]}?`),opts:picOpt([right].concat(wr),right),grid:"c3",learn:learnEN(right,`It goes <b>${TWAY[w]}</b>.`)};}
+  if(LVL===2){const [t,w]=next1("tr2",TRAN);return {art:t,caption:t,q:`Where does a ${t} go?`,speak:EN(`Where does a ${t} go?`),opts:fixed(["On land","In the air","On water"],cap(TWAY[w])),grid:"c3",learn:learnEN(t,`A ${t} goes <b>${TWAY[w]}</b>.`)};}
+  const w=pick(["land","air","water"]),keep=sample(TRAN.filter(x=>x[1]===w).map(x=>x[0]),Math.min(3,TRAN.filter(x=>x[1]===w).length)),odd=pick(TRAN.filter(x=>x[1]!==w))[0];
+  return {q:"Which one is different?",speak:EN("Which one is different?"),opts:picOpt(keep.concat([odd]),odd,x=>x),grid:keep.length+1===4?"c2":"c3",learn:learnEN(odd,`The others go ${TWAY[w]}. The ${odd} does not.`)};
+}
+const DSTORY=[
+ [1,"The Thirsty Crow","Which bird is in this story?","a crow",["a peacock","a duck"],"crow"],
+ [1,"The Ant and the Grasshopper","Who worked hard all summer?","the ant",["the grasshopper","the crow"],"ant"],
+ [1,"Goldilocks and the Three Bears","How many bears are in the story?","three",["one","five"],"house"],
+ [1,"The Thirsty Crow","What did the crow want?","water",["milk","juice"],"pot"],
+ [2,"The Thirsty Crow","What did the crow drop into the pot?","stones",["leaves","sticks"],"pot"],
+ [2,"The Ant and the Grasshopper","What did the grasshopper do all summer?","sang and played",["worked hard","built a house"],"ant"],
+ [2,"Goldilocks and the Three Bears","Whose porridge was just right?","Baby Bear's",["Father Bear's","Mother Bear's"],"house"],
+ [2,"The Golden Egg","What did the goose lay every day?","a golden egg",["a stone","an apple"],"eggs"],
+ [3,"The Thirsty Crow","Why did the crow drop stones in the pot?","to bring the water up",["to break the pot","to play a game","to make a nest"],"crow"],
+ [3,"The Ant and the Grasshopper","What does this story teach us?","Work today so you are ready later.",["Always sing.","Never share.","Sleep all day."],"ant"],
+ [3,"The Golden Egg","What happened when the man became greedy?","He lost the goose and the eggs.",["He got more eggs.","The goose flew to him.","He became a king."],"eggs"],
+ [3,"Goldilocks and the Three Bears","What should Goldilocks have done?","asked before going into the house",["eaten more porridge","broken more chairs","slept longer"],"house"]];
+function xDStory(){const s=next1("dst",DSTORY.filter(x=>x[0]===LVL));return {art:s[5],caption:s[1],q:s[2],speak:EN(`${s[1]}. ${s[2]}`),opts:mcq(s[3],s[4]),grid:N()===4?"c2":"c3",learn:learnEN(s[5],`<b>${cap(s[3])}</b>`)};}
+const FEST1=[["On which festival do we light diyas?","Diwali",["Pongal","Holi"],"diya"],["On which festival do we cook sweet pongal with new rice?","Pongal",["Diwali","Christmas"],"rice"],["On which day do we hoist our flag at school on 15 August?","Independence Day",["Diwali","Christmas"],"flag"],["On which festival do we decorate a Christmas tree?","Christmas",["Pongal","Diwali"],"tree"]];
+const FEST2=[["Republic Day is on ...","26 January",["15 August","25 December"],"flag"],["Christmas is on ...","25 December",["26 January","15 August"],"tree"],["Holi is the festival of ...","colours",["lights","kites"],"rainbow"],["Diwali is the festival of ...","lights",["colours","flowers"],"diya"],["Children's Day is on ...","14 November",["15 August","1 January"],"boy"]];
+const FEST3=[["On Raksha Bandhan, a sister ties a ___ on her brother's hand.","rakhi",["kite","bell","flag"],"hand"],["On Eid, people meet and share ...","sweets and greetings",["homework","rain","school bags"],"cake"],["During Pongal we thank the Sun and the ...","cows that help farmers",["cars","computers","toys"],"cow"],["On Independence Day we sing our ...","national anthem",["bedtime song","birthday song","rain rhyme"],"flag"],["Gandhi Jayanti is on ...","2 October",["15 August","14 November","26 January"],null]];
+const xFest=()=>byLv("fest",FEST1,FEST2,FEST3);
+/* Delhi Public School Ranchi, Prep */
+const TL=[["trafficred","red","Stop"],["trafficyellow","yellow","Get ready"],["trafficgreen","green","Go"]];
+const ROAD3=[["Where should we cross the road?","at the zebra crossing",["anywhere","in the middle","behind a bus"],"trafficlight"],["Where should we walk on a busy road?","on the footpath",["in the middle of the road","on the bus lane","on the railway line"],"trafficlight"],["Before crossing, we look ...","right, left and right again",["only up","at our shoes","nowhere"],"trafficlight"],["In a car we must wear a ...","seat belt",["crown","raincoat","cap"],"car"]];
+function xTraffic(){
+  const [p,c,m]=next1("tl",TL);
+  if(LVL<3&&Math.random()<.35)return qmcq("road"+LVL,ROAD3.map(x=>[x[0],x[1],x[2].slice(0,2),x[3]]));
+  if(LVL===1)return {art:p,q:`The ${c} light is on. What do we do?`,speak:EN(`The ${c} light is on. What do we do?`),opts:fixed(["Stop","Get ready","Go"],m),grid:"c3",learn:learnEN(p,`${cap(c)} light means <b>${m}</b>.`)};
+  if(LVL===2)return {q:`Which light tells us to "${m}"?`,speak:EN(`Which light tells us to ${m}?`),opts:picOpt(TL.map(x=>x[0]),p,x=>cap(TL.find(t=>t[0]===x)[1])),grid:"c3",learn:learnEN(p,`<b>${cap(c)}</b> means ${m}.`)};
+  return qmcq("road3",ROAD3,"c1");
+}
+const MAN1=[["Someone gives you a gift. You say ...","thank you",["sorry","go away"],"cake"],["You want some water. You ask ...","may I have water, please?",["give me water now!","water!"],"tap"],["You step on a friend's foot by mistake. You say ...","sorry",["thank you","hello"],"boy"],["You need to pass between two people. You say ...","excuse me",["good night","hello"],"girl"]];
+const MAN2=[["Which is a magic word?","please",["no","mine","now"],null],["When we cough, we should ...","cover our mouth",["cough on others","shout","laugh"],"hand"],["After playing with toys, we should ...","put them back",["leave them on the floor","throw them","hide them"],"ball"],["Before entering a room, we should ...","knock and ask",["push the door hard","shout","run in"],"house"],["When elders talk, we should ...","listen and wait",["talk loudly","walk away","make noise"],"house"]];
+const xManners=()=>LVL===1?qmcq("man1",MAN1):LVL===2?qmcq("man2",MAN2):qmcq("man3",MAN1.concat(MAN2).map(x=>[x[0],x[1],x[2].concat(["say nothing"]),x[3]]),"c2");
+const INSECT=["bee","butterfly","ant","caterpillar"].filter(x=>D[x]),BIRD=["bird","crow","owl","peacock","duck","hen"].filter(x=>D[x]);
+const BI3=[["How many legs does an insect have?","6",["2","4","8"],"ant"],["How many legs does a bird have?","2",["4","6","8"],"bird"],["Birds have ___ on their body.","feathers",["fur","scales","shells"],"bird"],["Which insect makes honey?","bee",["ant","butterfly","fly"],"bee"],["Which bird cannot fly well?","hen",["crow","peacock","owl"],"hen"]];
+function xBirdInsect(){
+  if(LVL===3)return qmcq("bi3",BI3,"c2");
+  const isB=Math.random()<.5,k=isB?next1("bb",BIRD):next1("ii",INSECT);
+  if(LVL===1)return {art:k,caption:k,q:"Is it a bird or an insect?",speak:EN(`${k}. Is it a bird, or an insect?`),opts:fixed(["Bird","Insect"],isB?"Bird":"Insect"),grid:"c2",learn:learnEN(k,`The ${k} is ${isB?"a <b>bird</b>":"an <b>insect</b>"}.`)};
+  const right=k,wr=sample(isB?INSECT:BIRD,2);
+  return {q:isB?"Which one is a bird?":"Which one is an insect?",speak:EN(isB?"Which one is a bird?":"Which one is an insect?"),opts:picOpt([right].concat(wr),right,x=>x),grid:"c3",learn:learnEN(right,`The ${right} is ${isB?"a <b>bird</b>":"an <b>insect</b>"}.`)};
+}
+/* DAV Public Schools, UKG */
+const BABY=[["cow","calf"],["hen","chick"],["dog","puppy"],["cat","kitten"],["sheep","lamb"],["goat","kid"],["duck","duckling"],["frog","tadpole"],["lion","cub"]].filter(x=>D[x[0]]);
+function xBabies(){
+  const [m,b]=next1("baby",BABY);
+  if(LVL===3)return {prompt:`<div class="bigletter place">${b}</div>`,q:`A ${b} is the baby of a ...`,speak:EN(`A ${b} is the baby of a?`),opts:picChoice(m,BABY.map(x=>x[0]),x=>x,4),grid:"c2",learn:learnEN(m,`A ${b} is a baby <b>${m}</b>.`)};
+  return {art:m,caption:m,q:`What is the baby of a ${m} called?`,speak:EN(`What is the baby of a ${m} called?`),opts:wordOpts(b,BABY.map(x=>x[1]),LVL===1?3:3),grid:"c3",learn:learnEN(D[b]?b:m,`The baby of a ${m} is a <b>${b}</b>.`)};
+}
+const DOM=["cow","dog","cat","goat","sheep","hen","duck"].filter(x=>D[x]),WILD=["lion","tiger","snake","owl"].filter(x=>D[x]);
+function xWild(){
+  if(LVL===3){const w=Math.random()<.5,right=pick(w?WILD:DOM),wr=sample(w?DOM:WILD,3);return {q:w?"Which one is a WILD animal?":"Which one is a PET or FARM animal?",speak:EN(w?"Which one is a wild animal?":"Which one is a pet or farm animal?"),opts:picOpt([right].concat(wr),right,x=>x),grid:"c2",learn:learnEN(right,`The ${right} is ${w?"a <b>wild</b> animal":"a <b>domestic</b> animal"}.`)};}
+  const w=Math.random()<.5,k=w?next1("wa",WILD):next1("da",DOM);
+  if(LVL===1)return {art:k,caption:k,q:"Does it live in the forest or with people?",speak:EN(`${k}. Does it live in the forest, or with people?`),opts:fixed(["In the forest","With people"],w?"In the forest":"With people"),grid:"c2",learn:learnEN(k,`The ${k} ${w?"lives in the <b>forest</b>. It is a wild animal.":"lives <b>with people</b>. It is a domestic animal."}`)};
+  return {art:k,caption:k,q:"Wild animal or domestic animal?",speak:EN(`${k}. Wild animal, or domestic animal?`),opts:fixed(["Wild","Domestic"],w?"Wild":"Domestic"),grid:"c2",learn:learnEN(k,`The ${k} is a <b>${w?"wild":"domestic"}</b> animal.`)};
+}
+const HH=[["I ___ two hands.","have"],["She ___ a red ball.","has"],["They ___ new books.","have"],["The cat ___ a long tail.","has"],["We ___ a big garden.","have"],["He ___ a kite.","has"],["You ___ a nice bag.","have"],["The tree ___ green leaves.","has"],["My father ___ a car.","has"],["Birds ___ two wings.","have"]];
+function xHasHave(){
+  const [s,a]=next1("hh",HH);
+  if(LVL===3){const w=pick(HH.filter(x=>x[1]!==a)),sent=s.replace("___",a),bad=s.replace("___",a==="has"?"have":"has");
+    return {q:"Which sentence is right?",speak:EN("Which sentence is right?"),opts:fixed(shuffle([sent,bad,w[0].replace("___",w[1]==="has"?"have":"has")]),sent),grid:"c1",learn:learnEN(null,`<b>${sent}</b>`)};}
+  return {prompt:`<div class="sentence">${s.replace("___",'<span class="blank">?</span>')}</div>`,q:"has or have?",speak:EN(s.replace("___","blank")),opts:fixed(["has","have"],a,"letter",x=>x),grid:"c2",learn:learnEN(null,`<b>${s.replace("___",a)}</b>`)};
+}
+
 /* ----------------------------- MENU ----------------------------- */
 const SUBJECTS=[
  {id:"en",name:"English",lang:"en",color:"#ff8a5b",art:"apple",book:"Literacy Skill Book · Level IV",units:[
@@ -1373,10 +1533,25 @@ const SUBJECTS=[
   {id:"vaippadu",t:"எழுத்து வாய்ப்பாடு",art:"ship",ref:"பக்கம் 29",gen:tVaippadu},
   {id:"words",t:"சொல் பயிற்சி",art:"elephant",ref:"பக்கம் 36–37",gen:tWords},
   {id:"leaders",t:"தேசத் தலைவர்கள், தமிழ் அறிஞர்கள்",art:"book",ref:"பக்கம் 44–45",gen:tLeaders}]},
- {id:"x",name:"Extra: CBSE Activities",lang:"en",color:"#4dabf7",art:"calendar",book:"Extra practice from CBSE / NCERT early-years goals. Not from the school books.",units:[
-  {id:"seq",t:"Picture Story Order",art:"sprout",ref:"Sequencing",gen:xSequence},
-  {id:"snd",t:"Sound Detective",art:"bee",ref:"Listening for sounds",gen:xSounds},
-  {id:"days",t:"Days, Months & Seasons",art:"calendar",ref:"Time and seasons",gen:xDays}]}
+ {id:"x",name:"Extra: CBSE Activities",lang:"en",color:"#4dabf7",art:"calendar",book:"Extra practice from the public syllabi of other CBSE schools and NCERT. Not from your school books.",units:[
+  {group:"NCERT · Class 1 English book (Mridang)",id:"greet",t:"Greetings",art:"sun",ref:"Unit 1: My Family and Me",gen:xGreet},
+  {group:"NCERT · Class 1 English book (Mridang)",id:"farm",t:"A Farm: Animal Sounds",art:"cow",ref:"Unit 2: Life Around Us",gen:xFarm},
+  {group:"NCERT · Class 1 English book (Mridang)",id:"food",t:"The Food We Eat",art:"apple",ref:"Unit 3: Food",gen:xFood},
+  {group:"NCERT · Class 1 English book (Mridang)",id:"rainbow",t:"Seasons and the Rainbow",art:"rainbow",ref:"Unit 4: Seasons",gen:xRainbow},
+  {group:"NCERT · Balvatika (early years)",id:"seq",t:"Picture Story Order",art:"sprout",ref:"Sequencing",gen:xSequence},
+  {group:"NCERT · Balvatika (early years)",id:"snd",t:"Sound Detective",art:"bee",ref:"Listening for sounds",gen:xSounds},
+  {group:"NCERT · Balvatika (early years)",id:"days",t:"Days, Months & Seasons",art:"calendar",ref:"Time and seasons",gen:xDays},
+  {group:"Delhi Public School Lucknow · UKG",id:"country",t:"Our Country",art:"flag",ref:"EVS theme",gen:xCountry},
+  {group:"Delhi Public School Lucknow · UKG",id:"feel",t:"Feelings",art:"happy",ref:"EVS theme: Emotions",gen:xFeelings},
+  {group:"Delhi Public School Lucknow · UKG",id:"fest",t:"Colourful India: Festivals",art:"diya",ref:"EVS theme",gen:xFest},
+  {group:"Delhi Public School Lucknow · UKG",id:"transport",t:"Wheels, Wings and Water",art:"aeroplane",ref:"EVS theme",gen:xTransport},
+  {group:"Delhi Public School Lucknow · UKG",id:"dstory",t:"Story Time",art:"crow",ref:"Stories",gen:xDStory},
+  {group:"Delhi Public School Ranchi · Prep",id:"traffic",t:"Traffic Lights & Road Safety",art:"trafficlight",ref:"General awareness",gen:xTraffic},
+  {group:"Delhi Public School Ranchi · Prep",id:"manners",t:"Good Manners & Magic Words",art:"girl",ref:"General awareness",gen:xManners},
+  {group:"Delhi Public School Ranchi · Prep",id:"birds",t:"Birds and Insects",art:"peacock",ref:"General awareness",gen:xBirdInsect},
+  {group:"DAV Public Schools · UKG",id:"babies",t:"Animals and Their Babies",art:"chick",ref:"EVS",gen:xBabies},
+  {group:"DAV Public Schools · UKG",id:"wild",t:"Wild and Domestic Animals",art:"tiger",ref:"EVS",gen:xWild},
+  {group:"DAV Public Schools · UKG",id:"hashave",t:"Using has and have",art:"book",ref:"English",gen:xHasHave}]}
 ];
 
 /* =============================== ENGINE =============================== */
@@ -1388,7 +1563,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.1 · 22 Dec 2026";
+const VERSION="v4.2 · 22 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.85,sound:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -1464,7 +1639,9 @@ function home(){
   C.appendChild(tabs);
   C.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
   const g=el("div","units");
+  let lastG=null;
   SUB.units.forEach((u,i)=>{
+    if(u.group&&u.group!==lastG){lastG=u.group;g.appendChild(el("div","ugroup",u.group));}
     const card=el("button","btn unit"+(SUB.lang==="ta"?" tunit":""),`<div class="pic">${art(u.art,70)}</div><h3>${i+1}. ${u.t}</h3><span class="ref">${u.ref}</span><div class="best">${levelDots(SUB,u)}</div>`);
     card.addEventListener("click",()=>levelPick(SUB,u));g.appendChild(card);});
   C.appendChild(g);
