@@ -1,5 +1,5 @@
 // Veera's Learning World - network first, so a new version shows as soon as it is online; works offline from cache.
-const CACHE="veera-v4-8-22-Dec-2026";
+const CACHE="veera-v4-9-22-Dec-2026";
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>fetch(f,{cache:"no-cache"}).then(r=>c.put(f,r)).catch(()=>{})))));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
