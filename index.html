@@ -1675,7 +1675,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v4.5 · 22 Dec 2026";
+const VERSION="v4.6 · 22 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -1756,7 +1756,7 @@ const LVCOL=["#20bf6b","#f7b731","#eb3b5a"];
 let SUB=null,UNIT=null;
 function art(name,size,bg){size=size||150;const b=bg?`<circle cx="60" cy="60" r="58" fill="${bg}" class="ns"/>`:"";return `<svg class="art" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${b}${D[name]||""}</svg>`;}
 const bestKey=(s,u,l)=>s.id+"/"+u.id+"/"+l;
-function levelDots(s,u){return [1,2,3].map(l=>{const b=store.best[bestKey(s,u,l)];return `<span class="ld" style="--c:${LVCOL[l-1]}">${b!=null?Math.round(b/2):"·"}${b!=null?"★":""}</span>`;}).join("");}
+function levelDots(s,u){return [1,2,3].map(l=>{const b=store.best[bestKey(s,u,l)];return `<span class="ld" style="--c:${LVCOL[l-1]}">${b!=null?(Math.round(b*0.6)/2)+"★":"·"}</span>`;}).join("");}
 function home(){
   clearTimeout(autoTimer);speakToken++;
   try{speechSynthesis.cancel();}catch(e){}
