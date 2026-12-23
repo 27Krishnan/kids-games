@@ -2959,7 +2959,7 @@ function jigsawUI(K,q){
   const svg=art(q.item,S).replace("<svg",`<svg style="width:${S}px;height:${S}px"`);
   for(let i=0;i<r*c;i++){const R=Math.floor(i/c),C=i%c;
     const slot=el("div","jslot");slot.style.cssText=`left:${C*pw}px;top:${R*ph}px;width:${pw}px;height:${ph}px`;slot.dataset.i=i;board.appendChild(slot);
-    const p=el("div","jpiece",`<div class="jin" style="left:${-C*pw}px;top:${-R*ph}px">${svg}</div>`);p.style.width=pw+"px";p.style.height=ph+"px";p.dataset.i=i;pieces.push(p);}
+    const p=el("div","jpiece",`<div class="jin" style="left:${-C*pw}px;top:${-R*ph}px">${svg}</div>`);p.style.width=pw+"px";p.style.height=ph+"px";p.dataset.i=i;p.setAttribute("role","button");p.setAttribute("aria-label","Puzzle piece "+(i+1));slot.setAttribute("aria-label","Space "+(i+1));pieces.push(p);}
   shuffle(pieces).forEach(p=>tray.appendChild(p));
   let sel=null,left=r*c;
   const place=(p,slot,ev)=>{if(p.dataset.i!==slot.dataset.i||slot.firstChild){oops();p.classList.add("shake");setTimeout(()=>p.classList.remove("shake"),400);return false;}
