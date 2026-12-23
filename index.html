@@ -571,6 +571,32 @@ svg.art{overflow:visible}
 .pme{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pme input,.sheet input[type=text]{font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;border:2px solid #e3dcf7;user-select:text;-webkit-user-select:text;min-width:0}
 @media (max-width:520px){.pme{grid-template-columns:1fr}.phtile{min-width:52px;height:60px;font-size:32px}}
+/* ===== v5.2.1 phone layout ===== */
+.subjects.acc{display:flex;flex-direction:column;gap:8px}
+.subjects.acc .subj{padding:6px 10px;min-height:54px;font-size:16px}
+.subjects.acc .subj .sp{width:38px;height:38px}
+.subjects.acc .subj .chev{margin-left:auto;font-size:18px;color:var(--muted)}
+.subjects.acc .subj.on .chev{color:#fff}
+.accbody{background:rgba(255,255,255,.55);border-radius:18px;padding:8px 6px 10px;margin:-2px 0 4px}
+.accbody .bookline{margin:0 4px 8px}
+.accbody .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.accbody .unit{padding:10px 6px}
+.accbody .unit .pic svg{width:56px;height:56px}
+.accbody .unit h3{font-size:14px}
+@media (max-width:700px){
+  body.inlesson main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);grid-template-areas:"c"}
+  body.inlesson #sideL{display:none}
+  body.inlesson #sideR{position:fixed;left:10px;bottom:10px;width:74px;height:74px;border-radius:50%;z-index:30;box-shadow:0 4px 12px rgba(60,40,120,.25);overflow:visible;pointer-events:auto}
+  body.inlesson #sideR .scene{border-radius:50%;overflow:hidden}
+  body.inlesson #sideR .drum,body.inlesson #sideR .name{display:none}
+  body.inlesson #sideR .bubble{left:0;transform:translateX(0) scale(0);transform-origin:bottom left;top:auto;bottom:80px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+  body.inlesson #sideR .bubble.show{transform:translateX(0) scale(1)}
+  body.inlesson #center{padding-bottom:86px}
+  body.inlesson .pow,body.inlesson .fx{display:none}
+}
+.gamefield.balloon.still .opt.bal{animation:none!important;bottom:auto;top:calc(12% + var(--sy,0px))}
+.gamefield.balloon.still .opt.bal:nth-child(even){--sy:46px}
+@media (prefers-reduced-motion:reduce){.gamefield.balloon .opt.bal{bottom:auto;top:12%}.gamefield.balloon .opt.bal:nth-child(even){top:calc(12% + 46px)}}
 
 </style>
 </head>
@@ -2361,7 +2387,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.2 · 23 Dec 2026";
+const VERSION="v5.2.1 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -2496,13 +2522,19 @@ function home(){
   clearTimeout(autoTimer);speakToken++;
   try{speechSynthesis.cancel();}catch(e){}
   SUB=SUBJECTS.find(s=>s.id===store.tab)||SUBJECTS[0];
+  document.body.classList.remove("inlesson");
   const C=$("#center");C.innerHTML="";C.scrollTop=0;
-  const tabs=el("div","subjects");
-  SUBJECTS.forEach(s=>{const t=el("button","btn subj"+(s===SUB?" on":""),`<span class="sp">${art(s.art,34)}</span><span class="sn">${s.name}</span>`);t.style.setProperty("--c",s.color);
-    t.addEventListener("click",()=>{store.tab=s.id;save();whoosh();home();});tabs.appendChild(t);});
+  const phone=isPhone();HOME_PHONE=phone;
+  const tabs=el("div","subjects"+(phone?" acc":""));let openBtn=null;
+  SUBJECTS.forEach(s=>{const t=el("button","btn subj"+(s===SUB?" on":""),`<span class="sp">${art(s.art,34)}</span><span class="sn">${s.name}</span>${phone?`<span class="chev">${s===SUB?"▾":"▸"}</span>`:""}`);t.style.setProperty("--c",s.color);
+    t.setAttribute("aria-expanded",s===SUB?"true":"false");
+    t.addEventListener("click",()=>{store.tab=s.id;save();whoosh();home();if(isPhone())setTimeout(()=>{const b=$("#center .subj.on");if(b)b.scrollIntoView({block:"start",behavior:"smooth"});},30);});tabs.appendChild(t);
+    if(phone&&s===SUB){openBtn=t;tabs.appendChild(el("div","accbody"));}});
+  if(phone){C.appendChild(funRow());C.appendChild(gardenRow());}
   C.appendChild(tabs);
-  C.appendChild(funRow());C.appendChild(gardenRow());
-  C.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
+  if(!phone){C.appendChild(funRow());C.appendChild(gardenRow());}
+  const host=phone?tabs.querySelector(".accbody"):C;
+  host.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
   const g=el("div","units");
   let lastG=null;
   SUB.units.forEach((u,i)=>{
@@ -2510,12 +2542,15 @@ function home(){
     const card=el("button","btn unit"+(SUB.lang==="ta"?" tunit":""),`<div class="pic">${art(u.art,70)}</div><h3>${i+1}. ${u.t}</h3><span class="ref">${u.ref}</span><div class="best">${levelDots(SUB,u)}</div>`);
     const lk=unitLocked(SUB,u);if(lk){card.classList.add("locked");card.appendChild(el("span","lockbadge","🔒"));}
     card.addEventListener("click",()=>unitLocked(SUB,u)?lockedMsg(u):levelPick(SUB,u));g.appendChild(card);});
-  C.appendChild(g);
+  host.appendChild(g);
   charMove("L","idle");charMove("R",pick(chOf("R").cheer));bubble("#bubR",ui().bubble);
   setTimeout(checkNewSticker,900);
 }
+let HOME_PHONE=null;
+function isPhone(){try{return matchMedia("(max-width:700px)").matches;}catch(e){return false;}}
+addEventListener("resize",()=>{if(HOME_PHONE!==null&&!document.body.classList.contains("inlesson")&&$("#center .subjects")&&isPhone()!==HOME_PHONE)home();});
 function levelPick(s,u){
-  SUB=s;UNIT=u;whoosh();
+  SUB=s;UNIT=u;whoosh();document.body.classList.add("inlesson");
   const C=$("#center");C.innerHTML="";C.scrollTop=0;
   const top=el("div","topbar");const bk=el("button","btn back",arrowL+"Home");bk.addEventListener("click",home);top.appendChild(bk);
   top.appendChild(el("div","gname",u.t));C.appendChild(top);
@@ -2538,7 +2573,7 @@ function makeRound(){
   let g2=0;while(out.length<MINQ&&g2<300){g2++;let q=null;try{q=UNIT.gen();}catch(e){}if(q&&tamilOk(q))out.push(q);}
   return out;
 }
-function start(s,u,l,retest){SUB=s;UNIT=u;if(l)u._lvl=l;LVL=u._lvl||1;qn=0;score=0;
+function start(s,u,l,retest){document.body.classList.add("inlesson");SUB=s;UNIT=u;if(l)u._lvl=l;LVL=u._lvl||1;qn=0;score=0;
   if(u.before&&u.before()===false)return;
   if(u.trace)return traceStart();
   if(!retest||!ROUND.length||ROUND._unit!==u||ROUND._lvl!==LVL){ROUND=makeRound();ROUND._unit=u;ROUND._lvl=LVL;}
@@ -2680,7 +2715,10 @@ function gameBox(mode,list){
     if(mode==="basket")dragItem(b,f);else b.addEventListener("click",e=>answer(b,b._ok,e));
     f.appendChild(b);});
   if(mode==="basket")f.appendChild(el("div","basket",basketSvg()));
-  wrap.appendChild(f);return wrap;
+  wrap.appendChild(f);
+  if(mode==="balloon")setTimeout(()=>{if(!f.isConnected||!f.getBoundingClientRect)return;const R=f.getBoundingClientRect();if(!R.height)return;
+    const seen=[...f.querySelectorAll(".bal")].some(b=>{const r=b.getBoundingClientRect();return r.bottom>R.top+10&&r.top<R.bottom-10;});if(!seen)f.classList.add("still");},900);
+  return wrap;
 }
 function basketSvg(){return `<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M20 40 Q80 -10 140 40" fill="none" stroke="#a0461b" stroke-width="7" stroke-linecap="round"/><path d="M10 40 H150 L134 104 H26Z" fill="#e8a25c" stroke="#a0461b" stroke-width="4" stroke-linejoin="round"/><path d="M18 58 H142 M22 76 H138 M26 92 H134" stroke="#c07a35" stroke-width="4"/><path d="M50 40 L56 104 M80 40 V104 M110 40 L104 104" stroke="#c07a35" stroke-width="4"/></svg>`;}
 function dragItem(b,f){let st=null;
