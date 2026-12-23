@@ -3416,7 +3416,7 @@ function songQ(ta){
     return {key:"sg3-"+title+k,nogame:true,prompt:`<div class="song">${lines.slice(0,k+1).join("<br>")}<br>…</div>`,q,speak:say(lines.slice(0,k+1).join(". ")+". "+q),
       opts:shuffle([right].concat(wr)).map(x=>({html:ta?x:L(x),txt:x,ok:x===right,cls:"word1"})),grid:"c1",learn};}
   const k=rnd(lines.length),words=lines[k].replace(/[,.!?]/g,"").split(/\s+/).filter(x=>x.length>2),ans=pick(words.length?words:lines[k].split(/\s+/));
-  const pool=[...new Set(all.join(" ").replace(/[,.!?]/g,"").split(/\s+/).filter(x=>x.length>2&&!lines[k].includes(x)))];
+  const pool=[...new Set(all.join(" ").replace(/[,.!?]/g,"").split(/\s+/).filter(x=>x.length>2&&!lines.join(" ").includes(x)&&!title.includes(x)))];
   const shown=lines.map((x,j)=>j===k?x.replace(ans,'<span class="blank">____</span>'):x).join("<br>");
   const q=ta?"பாடலைக் கேள். விடுபட்ட சொல் எது?":"Listen to the song. Which word is missing?";
   return {key:"sg"+LVL+"-"+title+k+ans,nogame:true,prompt:`<div class="song"><b>${title}</b><br>${shown}</div>`,q,speak:LVL===1?say(lines.join(". ")):say(q),
