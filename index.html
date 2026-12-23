@@ -1475,8 +1475,8 @@ function eCase(){
     opts:txtOpts(up?c.toLowerCase():c,ABC.map(x=>up?x.toLowerCase():x)),grid:"c3",learn:learnEN(null,`<b>${c} ${c.toLowerCase()}</b>`,c)};
 }
 const BEGIN=[["apple","a"],["ball","b"],["cat","c"],["dog","d"],["elephant","e"],["fish","f"],["goat","g"],["hat","h"],["kite","k"],["lion","l"],["moon","m"],["nest","n"],["owl","o"],["pen","p"],["rain","r"],["sun","s"],["tree","t"],["umbrella","u"],["bus","b"],["frog","f"],["house","h"],["bee","b"],["cow","c"],["duck","d"],["leaf","l"],["igloo","i"],["tent","t"]].filter(x=>D[x[0]]);
-function eLetters(){
-  const m=pick(byL(["begin"],["begin","miss"],["miss","around","vc"]));
+function eLetters(mf){
+  const m=mf||pick(byL(["begin"],["begin","miss"],["miss","around","vc"]));
   if(m==="begin"){const [w,l]=next1("begin",BEGIN);
     return {art:w,q:"Which letter does it begin with?",speak:EN(`${w}. Which letter does it begin with?`),
       opts:opts(l,"abcdefghiklmnoprstuw".split(""),N(),x=>`${x.toUpperCase()} ${x}`,{cls:"letter"}),grid:"c3",learn:learnEN(w,`<b>${l.toUpperCase()}</b> for <b>${w}</b>`,`${l}, for ${w}`)};}
@@ -1621,8 +1621,8 @@ function ePronoun(){
   return {prompt:`<div class="sentence">${s[0].replace("___",'<span class="blank">?</span>')}</div>`,q:"Which word fits?",speak:EN("Which word fits?"),opts:fixed(shuffle([s[1]].concat(s[2])),s[1],"letter",x=>x),grid:"c2",learn:learnEN(null,`<b>${s[0].replace("___",s[1])}</b>`)};
 }
 const THISOBJ=["ball","apple","kite","cup","star","book","umbrella","hat","flower","duck","bee","boat","car","cake","bell","tie","owl","clock"].filter(x=>D[x]);
-function eThis(){
-  const near=Math.random()<.5,many=LVL>1&&Math.random()<.5,obj=next1("thisobj",THISOBJ);
+function eThis(mf){
+  const near=Math.random()<.5,many=mf==="many"?true:mf==="one"?false:LVL>1&&Math.random()<.5,obj=next1("thisobj",THISOBJ);
   const ans=near?(many?"these":"this"):(many?"those":"that");
   const g=`<g transform="translate(6 40) scale(.9)">${D.girl}</g>`;
   const items=(many?[0,1,2]:[0]).map(i=>near?`<g transform="translate(${100+i*30} ${110-i*4}) scale(.42)">${D[obj]}</g>`:`<g transform="translate(${196+i*16} ${124+i*3}) scale(.22)">${D[obj]}</g>`).join("");
@@ -1630,8 +1630,8 @@ function eThis(){
   const one=("aeiou".includes(obj[0])?"an ":"a ")+obj;
   const sentOf=w=>`${cap(w)} ${many?"are":"is"} ${many?obj+"s":one}.`,sent=sentOf(ans);
   if(LVL===3)return {key:obj,scene:sc,q:"Choose the right sentence.",speak:EN("Choose the right sentence."),opts:wordOpts(sent,(many?["these","those"]:["this","that"]).filter(x=>x!==ans).map(sentOf).concat([`${cap(ans)} ${many?"is":"are"} ${many?obj+"s":one}.`]),3),grid:"c1",learn:learnEN(null,`<b>${sent}</b>`)};
-  const choices=LVL===1?["this","that"]:["this","that","these","those"];
-  return {key:obj,scene:sc,q:LVL===1?"Near or far? This or that?":"Near or far? One or many?",speak:EN(LVL===1?`Is the ${obj} near or far? This, or that?`:`Near or far? One or many? Pick the right word for the ${many?obj+"s":obj}.`),opts:fixed(choices,ans),grid:"c2",learn:learnEN(null,`<b>${sent}</b>`)};
+  const choices=LVL===1?(many?["these","those"]:["this","that"]):["this","that","these","those"];
+  return {key:obj,scene:sc,q:LVL===1?(many?"Near or far? These or those?":"Near or far? This or that?"):"Near or far? One or many?",speak:EN(LVL===1?(many?`Are the ${obj}s near or far? These, or those?`:`Is the ${obj} near or far? This, or that?`):`Near or far? One or many? Pick the right word for the ${many?obj+"s":obj}.`),opts:fixed(choices,ans),grid:"c2",learn:learnEN(null,`<b>${sent}</b>`)};
 }
 const DESC=[["sun","hot",["cold","wet","soft"]],["elephant","big",["tiny","light","short"]],["ant","small",["heavy","tall","huge"]],["feather","light",["heavy","hard","sharp"]],["lemon","sour",["sweet","hot","blue"]],["snake","long",["round","fluffy","square"]],["leaf","green",["blue","black","pink"]],["cake","sweet",["sour","bitter","salty"]],["igloo","cold",["hot","dry","warm"]],["rocket","fast",["slow","soft","sleepy"]]].filter(x=>D[x[0]]);
 function eDescribe(){
@@ -1649,8 +1649,8 @@ function eOpp(){
 }
 const YN=[["cat","Is this a cat?",true],["dog","Is this a cat?",false],["fish","Can a fish swim?",true],["fish","Can a fish fly?",false],["bird","Can a bird fly?",true],["sun","Is the sun hot?",true],["moon","Is the moon a fruit?",false],["apple","Is this an apple?",true],["cow","Does a cow give milk?",true],["elephant","Is the elephant small?",false]];
 const QW=[["What","is your name?","My name is Veera."],["Where","do you live?","I live in Perambalur."],["Who","is your teacher?","Mrs. Rani is my teacher."],["When","is your birthday?","It is in October."],["How","old are you?","I am six years old."],["Where","is the cat?","It is under the table."],["What","colour is the sun?","It is yellow."],["Who","brings our letters?","The postman."],["Why","are you crying?","Because I fell down."],["How","are you?","I am fine."]];
-function eQuest(){
-  if(LVL===1){const [a,q,ans]=next1("yn",YN);return {art:a,q,speak:EN(q),opts:fixed(["Yes","No"],ans?"Yes":"No"),grid:"c2",learn:learnEN(a,`<b>${ans?"Yes":"No"}</b>.`)};}
+function eQuest(mf){
+  if(mf==="yn"||(!mf&&LVL===1)){const [a,q,ans]=next1("yn",YN);return {art:a,q,speak:EN(q),opts:fixed(["Yes","No"],ans?"Yes":"No"),grid:"c2",learn:learnEN(a,`<b>${ans?"Yes":"No"}</b>.`)};}
   const [w,rest,a]=next1("qw",QW);
   return {prompt:`<div class="sentence"><span class="blank">?</span> ${rest}<br><small style="color:#7a7290">${a}</small></div>`,q:"Which question word?",speak:EN(`Blank, ${rest} ${a}`),
     opts:txtOpts(w,["What","Where","Who","When","How","Why"],N(),"word1"),grid:N()===4?"c2":"c3",learn:learnEN(null,`<b>${w} ${rest}</b>`)};
@@ -2445,7 +2445,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.5 · 23 Dec 2026";
+const VERSION="v5.6 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -3266,7 +3266,7 @@ const MPLAN={/* month: [maths book unit, general awareness ideas, festival] */
   4:["VI",[["ga","plants"],["ga","edible"]],"",[]],
   5:["I",[["ga","myself"],["ga","body"]],"",[]],
   6:["I",[["ga","family"],["ga","home"]],"",[]],
-  7:["II",[["ga","neighbour"],["ga","helpers"]],"Independence Day",[["c12","indians"]]],
+  7:["II",[["ga","neighbour"],["ga","roles"]],"Independence Day",[["c12","indians"]]],
   8:["II",[["ga","safe"],["ga","habhealth"]],"",[]],
   9:["III",[["ga","animals"],["ga","diet"]],"Gandhi Jayanthi and Navaratri",[["x","fest"]]],
   10:["III",[["ga","living"],["ga","plants"]],"Diwali and Children's Day",[["x","fest"]]],
@@ -3539,6 +3539,511 @@ MEIW.push(["கொ","க்","கு",null],["ம","க்","கள்",null],["
     {id:"order",t:"எழுத்து வரிசை",art:"ladder",ref:"உயிர், மெய், ஆய்தம்",gen:tOrder});
   const at2=T5.units.findIndex(u=>u.id==="words")+1||T5.units.length;
   T5.units.splice(at2,0,{id:"umfind",t:"உயிர்மெய் எழுத்து தேடு (க முதல் ன வரை)",art:"kite",ref:"பக்கம் 36–37",gen:tUmFind});
+})();
+
+/* =====================================================================
+   v5.6 — General Awareness (EVS) rebuilt to follow the book index topic by
+   topic, with small facts in every answer; English and Language &
+   Communication split to follow their index pages.
+   ===================================================================== */
+/* a fact quiz: rows are [level, question, answer, wrong answers, picture, what we learn].
+   An answer or wrong answer written "@cow:Cow" is shown as a picture with a label. */
+function FQ(key,rows){return()=>{
+  const pool=rows.filter(r=>r[0]<=LVL),r=next1(key,pool.length?pool:rows),[,q,a,wr,pic,lt]=r,n=LVL===3?4:3;
+  const isPic=s=>typeof s==="string"&&s[0]==="@",nm=s=>s.slice(1).split(":")[0],lb=s=>s.split(":")[1]||cap(nm(s));
+  const ch=[a].concat(sample(wr.filter(w=>w!==a),Math.min(n-1,wr.length)));
+  const opts=shuffle(ch).map(s=>isPic(s)?{html:art(nm(s),72)+`<span class="lbl">${lb(s)}</span>`,ok:s===a,name:nm(s)}:{html:L(cap(s)),txt:s,ok:s===a,cls:"word1"});
+  const ans=isPic(a)?lb(a):cap(a),lp=pic||(isPic(a)?nm(a):null);
+  return {key:key+"-"+q,art:pic&&D[pic]?pic:null,q,speak:EN(q),opts,grid:isPic(a)?(opts.length===4?"c2":"c3"):(ch.some(x=>x.length>22)?"c1":opts.length===4?"c2":"c3"),
+    learn:[lp&&D[lp]?lp:null,lt||`<b>${ans}</b>`,EN(strip(lt||ans))]};};}
+
+/* ---------- All About Me ---------- */
+const G6_ORGANS=[
+ [1,"Which one is the heart?","@heart:Heart",["@lungs:Lungs","@brain:Brain","@stomach:Stomach"],null,"The <b>heart</b> pumps blood to every part of the body."],
+ [1,"Which one is the brain?","@brain:Brain",["@heart:Heart","@lungs:Lungs","@stomach:Stomach"],null,"The <b>brain</b> is in our head. It helps us think, learn and remember."],
+ [1,"Which one are the lungs?","@lungs:Lungs",["@heart:Heart","@brain:Brain","@stomach:Stomach"],null,"We have two <b>lungs</b>. They help us breathe."],
+ [1,"Which one is the stomach?","@stomach:Stomach",["@heart:Heart","@brain:Brain","@lungs:Lungs"],null,"The <b>stomach</b> holds the food we eat and breaks it down."],
+ [1,"Which part helps us breathe?","@lungs:Lungs",["@heart:Heart","@brain:Brain","@stomach:Stomach"],null,"We breathe in air through the nose. The air goes into our two <b>lungs</b>."],
+ [1,"Which part helps us think?","@brain:Brain",["@heart:Heart","@lungs:Lungs","@stomach:Stomach"],null,"The <b>brain</b> helps us think, learn and remember."],
+ [1,"Which part pumps blood?","@heart:Heart",["@lungs:Lungs","@brain:Brain","@stomach:Stomach"],null,"The <b>heart</b> pumps blood all the time, day and night."],
+ [1,"Where does our food go after we swallow it?","@stomach:Stomach",["@heart:Heart","@brain:Brain","@lungs:Lungs"],null,"Food goes down a pipe into the <b>stomach</b>."],
+ [1,"Which part gives our body its shape?","@bone:Bones",["@heart:Heart","@lungs:Lungs","@stomach:Stomach"],null,"Our <b>bones</b> give the body its shape and help us stand."],
+ [2,"Where is the brain?","in the head",["in the chest","in the tummy","in the leg"],"brain","The brain is <b>in the head</b>, inside a hard bone called the skull."],
+ [2,"Where are the lungs?","in the chest",["in the head","in the leg","in the hand"],"lungs","The two lungs are <b>in the chest</b>."],
+ [2,"Where is the heart?","in the chest",["in the head","in the foot","in the hand"],"heart","The heart is <b>in the chest</b>, a little to the left."],
+ [2,"Where is the stomach?","in the tummy",["in the head","in the hand","in the leg"],"stomach","The stomach is <b>in the tummy</b>."],
+ [2,"How many lungs do we have?","two",["one","three","five"],"lungs","We have <b>two</b> lungs."],
+ [2,"How big is the heart?","about the size of your fist",["as big as your head","as small as a rice grain","as big as a bus"],"heart","Your heart is <b>about the size of your fist</b>."],
+ [2,"What protects the brain?","the skull",["the ribs","the knee","the hair"],"brain","The <b>skull</b> is a hard bone that keeps the brain safe."],
+ [2,"What protects the heart and lungs?","the ribs",["the skull","the teeth","the nails"],"heart","The <b>ribs</b> are bones that keep the heart and lungs safe."],
+ [2,"Which part helps us move our arms and legs?","muscles",["hair","nails","teeth"],null,"<b>Muscles</b> pull on our bones and help us move."],
+ [3,"When we run fast, our heart beats ...","faster",["slower","not at all","backwards"],"heart","When we run, the heart beats <b>faster</b> to send more blood."],
+ [3,"What does the heart sound like?","lub-dub",["moo-moo","tick-tock","quack"],"heart","A doctor hears the heart go <b>lub-dub</b> with a stethoscope."],
+ [3,"What does blood carry around the body?","food and air",["sand and stones","toys","water from the sea"],"heart","Blood carries <b>food and air</b> to every part of the body."],
+ [3,"What does the stomach do?","breaks down the food we eat",["helps us see","helps us hear","pumps blood"],"stomach","The stomach mixes food with juices and <b>breaks it down</b>. Chew food well to help it."],
+ [3,"Which part tells our hands and legs to move?","the brain",["the stomach","the lungs","the teeth"],"brain","<b>The brain</b> sends messages to every part of the body."],
+ [3,"Which helps keep our lungs healthy?","clean air",["smoke","dust","burning rubbish"],"lungs","Our lungs love <b>clean air</b>. Smoke and dust are bad for them."],
+ [3,"Which food helps make our bones strong?","milk",["sweets","chips","cool drinks"],"milk","<b>Milk</b> has calcium. It helps make bones and teeth strong."],
+ [3,"How many bones does a grown-up have?","206",["2","20","2000"],"bone","A grown-up has <b>206</b> bones."],
+ [3,"What helps our brain rest?","sleep",["shouting","sweets","a lot of TV"],"brain","Good <b>sleep</b> helps the brain rest and grow."]];
+
+/* ---------- Community Helpers ---------- */
+const G6_BUILDERS=[
+ [1,"Who builds the walls of a house with bricks?","mason",["doctor","tailor","pilot"],"house","A <b>mason</b> builds walls with bricks and cement."],
+ [1,"Who makes wooden doors, tables and chairs?","carpenter",["mason","barber","postman"],"chair","A <b>carpenter</b> works with wood."],
+ [1,"Who paints the walls of a house?","painter",["farmer","pilot","dentist"],"house","A <b>painter</b> paints walls with a brush and a roller."],
+ [1,"Who fixes water pipes and taps?","plumber",["painter","teacher","tailor"],"tap","A <b>plumber</b> fixes pipes and taps."],
+ [2,"Who fixes the wires, fans and lights?","electrician",["plumber","farmer","cobbler"],"bulb","An <b>electrician</b> fixes wires, fans and lights."],
+ [2,"Who draws the plan of a new house?","architect",["barber","cook","driver"],"house","An <b>architect</b> draws the plan of the house first."],
+ [2,"Which tool does a carpenter use?","saw",["paint brush","trowel","stethoscope"],"hammer","A carpenter uses a <b>saw</b> and a hammer."],
+ [2,"Which tool does a mason use?","trowel",["saw","scissors","stethoscope"],"house","A mason spreads cement with a <b>trowel</b>."],
+ [3,"Which tool does a plumber use?","wrench",["needle","chalk","saw"],"tap","A plumber turns pipes with a <b>wrench</b>."],
+ [3,"Which tool does a painter use?","roller and brush",["hammer and nails","needle and thread","comb and scissors"],"house","A painter uses a <b>roller and a brush</b>."],
+ [3,"What does a mason mix to join the bricks?","cement",["sugar","milk","paint"],"house","A mason joins bricks with <b>cement</b>."]];
+const G6_HEALERS=[
+ [1,"Who treats us when we are sick?","doctor",["farmer","painter","pilot"],"stetho","A <b>doctor</b> checks us and gives medicine."],
+ [1,"Who checks our teeth?","dentist",["tailor","carpenter","driver"],"teeth","A <b>dentist</b> looks after our teeth."],
+ [1,"Who helps the doctor and looks after patients?","nurse",["mason","postman","barber"],"hospital","A <b>nurse</b> helps the doctor and cares for patients."],
+ [1,"Where do doctors and nurses work?","@hospital:Hospital",["@school:School","@shop:Shop","@park:Park"],null,"Doctors and nurses work in a <b>hospital</b> or a clinic."],
+ [2,"What does a doctor use to hear our heart?","stethoscope",["hammer","saw","paint brush"],"stetho","A doctor uses a <b>stethoscope</b> to hear the heart and lungs."],
+ [2,"Who gives us medicines from a medical shop?","pharmacist",["farmer","pilot","cobbler"],null,"A <b>pharmacist</b> gives us the medicines the doctor writes."],
+ [2,"Who drives a sick person quickly to the hospital?","ambulance driver",["bus conductor","pilot","farmer"],"hospital","An <b>ambulance driver</b> takes sick people to hospital fast."],
+ [2,"What does a nurse put on a cut?","bandage",["paint","cement","glue"],"hand","A nurse cleans a cut and puts on a <b>bandage</b>."],
+ [3,"Which number do we call for an ambulance in India?","108",["100","999","123"],"hospital","In India, dial <b>108</b> for an ambulance."],
+ [3,"Why does a dentist say brush twice a day?","to keep teeth clean and strong",["to make teeth bigger","to change their colour","to stop eating"],"toothbrush","Brushing twice a day keeps teeth <b>clean and strong</b>."]];
+const G6_ROLES=[
+ [1,"Who brings our letters?","@postoffice:Postman",["@police:Police officer","@fireengine:Firefighter","@stetho:Doctor"],null,"The <b>postman</b> brings letters and parcels."],
+ [1,"Who keeps us safe and stops thieves?","@police:Police officer",["@postoffice:Postman","@stetho:Doctor","@school:Teacher"],null,"A <b>police officer</b> keeps us safe."],
+ [1,"Who puts out fires?","@fireengine:Firefighter",["@police:Police officer","@postoffice:Postman","@school:Teacher"],null,"A <b>firefighter</b> puts out fires with water."],
+ [1,"Who grows rice and vegetables?","farmer",["pilot","tailor","barber"],"rice","A <b>farmer</b> grows our food."],
+ [1,"Who teaches us at school?","teacher",["cook","driver","cobbler"],"school","A <b>teacher</b> helps us learn."],
+ [2,"Who stitches our clothes?","tailor",["barber","cobbler","mason"],"tshirt","A <b>tailor</b> stitches clothes with a needle and thread."],
+ [2,"Who cuts our hair?","barber",["tailor","cook","pilot"],null,"A <b>barber</b> cuts hair with a comb and scissors."],
+ [2,"Who mends our shoes?","cobbler",["barber","farmer","teacher"],null,"A <b>cobbler</b> mends shoes."],
+ [2,"Who flies an aeroplane?","pilot",["driver","farmer","cook"],"aeroplane","A <b>pilot</b> flies an aeroplane."],
+ [2,"Who cooks food in a hotel?","cook",["pilot","barber","tailor"],"pot","A <b>cook</b> makes tasty food."],
+ [3,"Which number do we call for the police in India?","100",["108","101","999"],"police","In India, dial <b>100</b> for the police, or 112 for any emergency."],
+ [3,"Which number do we call for the fire service in India?","101",["100","108","123"],"fireengine","In India, dial <b>101</b> for the fire service."],
+ [3,"What does a farmer use to plough the field?","plough",["stethoscope","scissors","wrench"],"rice","A farmer uses a <b>plough</b>, often with a tractor."],
+ [3,"Where does a postman work?","post office",["hospital","police station","fire station"],"postoffice","A postman works at the <b>post office</b>."]];
+
+/* ---------- Living and Non-Living ---------- */
+const G6_LIFE=[
+ [1,"Does a plant grow?","yes",["no"],"plant","Yes. Plants are living things. They <b>grow</b>."],
+ [1,"Does a stone grow?","no",["yes"],null,"No. A stone is <b>non-living</b>. It does not grow."],
+ [1,"Does a dog need food?","yes",["no"],"dog","Yes. All living things <b>need food</b>."],
+ [1,"Does a chair need food?","no",["yes"],"chair","No. A chair is non-living. It does not need food."],
+ [2,"Living things breathe. Which one breathes?","@cat:Cat",["@ball:Ball","@chair:Chair","@book:Book"],null,"A <b>cat</b> breathes. Living things breathe."],
+ [2,"Living things have babies. Which one has babies?","@hen:Hen",["@cup:Cup","@clock:Clock","@kite:Kite"],null,"A <b>hen</b> lays eggs and chicks come out. Living things have babies."],
+ [2,"Living things move on their own. Which one moves on its own?","@frog:Frog",["@ball:Ball","@car:Car","@pen:Pen"],null,"A <b>frog</b> moves on its own. A car needs a driver."],
+ [3,"Which is NOT a sign of a living thing?","it is made in a factory",["it grows","it breathes","it needs food"],null,"Living things grow, breathe, eat, move and have babies. A thing <b>made in a factory</b> is non-living."],
+ [3,"A plant does not walk. Is it living?","yes, it grows and needs water",["no, it is non-living","no, it is a toy"],"plant","<b>Yes.</b> A plant grows, needs water and air, and makes seeds."],
+ [3,"A car moves. Is it living?","no, it does not grow or eat",["yes, it moves","yes, it is big"],"car","<b>No.</b> A car moves only with fuel and a driver. It does not grow."]];
+
+/* ---------- Green Kingdom ---------- */
+const G6_GROW=[
+ [1,"What does a plant need to grow?","@tap:Water",["@icecream:Ice cream","@tv:TV","@ball:Ball"],null,"A plant needs <b>water</b>, sunlight, air and soil."],
+ [1,"What does a plant need to grow?","@sun:Sunlight",["@moon:Moonlight","@cake:Cake","@phone:Phone"],null,"A plant needs <b>sunlight</b> to make its food."],
+ [1,"What do we put in the soil to grow a new plant?","@seed:Seed",["@stone:Stone","@ball:Ball","@cup:Cup"].filter(x=>D[x.slice(1).split(":")[0]]).concat(["@pen:Pen"]),null,"We sow a <b>seed</b> in the soil."],
+ [2,"Where do roots grow?","in the soil",["in the sky","in the water tank","on the roof"],"plant","Roots grow <b>in the soil</b>."],
+ [2,"Plants need five things. Which one is NOT one of them?","sweets",["water","sunlight","air"],"plant","Plants need water, sunlight, air, soil and space. Not <b>sweets</b>!"],
+ [2,"What happens if a plant gets no water?","it dries up",["it grows taller","it sings","it turns blue"],"plant","Without water, a plant <b>dries up</b>."],
+ [3,"How do we grow a plant? What comes first?","sow the seed",["pick the fruit","cut the flower","eat the leaf"],"seed","First <b>sow the seed</b>, then water it and keep it in the sun."],
+ [3,"Why do plants need space?","so the roots and leaves can spread",["to play games","to sleep","to run"],"plant","Plants need space <b>so their roots and leaves can spread</b>."],
+ [3,"Which part of the plant makes food using sunlight?","leaf",["root","flower","seed"],"leaf","The green <b>leaf</b> makes food using sunlight."]];
+const G6_PCYCLE=[
+ [1,"What comes first?","@seed:Seed",["@flower:Flower","@plant:Plant","@sprout:Sprout"],null,"A plant starts as a <b>seed</b>."],
+ [1,"A seed grows into a ...","@sprout:Sprout",["@flower:Flower","@apple:Apple","@leaf:Leaf"],null,"A seed first becomes a small <b>sprout</b>."],
+ [2,"What comes after the sprout?","@plant:Young plant",["@seed:Seed","@apple:Fruit","@flower:Flower"],null,"The sprout grows into a <b>young plant</b>."],
+ [2,"What comes after the young plant?","@flower:Flowers",["@seed:Seed","@sprout:Sprout","@leaf:Leaf"],null,"The plant grows and gets <b>flowers</b>."],
+ [2,"Flowers turn into ...","@apple:Fruits",["@seed:Seeds only","@sprout:Sprouts","@leaf:Leaves"],null,"Flowers turn into <b>fruits</b>."],
+ [3,"What is inside a fruit?","seeds",["stones","toys","water only"],"apple","Inside a fruit there are <b>seeds</b>. They grow into new plants."],
+ [3,"Put in order: seed, sprout, young plant, flower, ...","fruit",["seed","root","rain"],"apple","Seed → sprout → young plant → flower → <b>fruit</b>, and the fruit has new seeds."]];
+const G6_PPARTS=[
+ [1,"Which part grows under the soil?","root",["flower","leaf","fruit"],"plant","The <b>root</b> grows under the soil."],
+ [1,"Which part is green and flat?","leaf",["root","stem","seed"],"leaf","The <b>leaf</b> is green and flat."],
+ [1,"Which part is colourful and smells nice?","flower",["root","stem","seed"],"flower","The <b>flower</b> is colourful."],
+ [2,"Which part takes water from the soil?","root",["flower","fruit","leaf"],"plant","The <b>root</b> drinks water from the soil and holds the plant tight."],
+ [2,"Which part holds the plant up?","stem",["leaf","root","flower"],"plant","The <b>stem</b> holds the plant up and carries water to the leaves."],
+ [2,"Which part makes food for the plant?","leaf",["root","stem","flower"],"leaf","The <b>leaf</b> makes food with sunlight, air and water."],
+ [3,"Which part becomes the fruit?","flower",["root","leaf","stem"],"flower","The <b>flower</b> becomes the fruit."],
+ [3,"Which part carries water from the root to the leaves?","stem",["flower","fruit","seed"],"plant","The <b>stem</b> carries water up to the leaves."],
+ [3,"Which part grows into a new plant?","seed",["leaf","stem","flower"],"seed","The <b>seed</b> grows into a new plant."]];
+
+/* ---------- Animal World ---------- */
+const G6_WILDDOM=[
+ [1,"Which animal lives in the forest?","@lion:Lion",["@cow:Cow","@dog:Dog","@hen:Hen"],null,"A <b>lion</b> is a wild animal. It lives in the forest."],
+ [1,"Which animal lives with us at home as a pet?","@dog:Dog",["@lion:Lion","@tiger:Tiger","@snake:Snake"],null,"A <b>dog</b> is a pet. It lives with us."],
+ [1,"Which animal lives on a farm and gives milk?","@cow:Cow",["@tiger:Tiger","@lion:Lion","@monkey:Monkey"],null,"A <b>cow</b> is a farm animal. It gives us milk."],
+ [2,"Which one is a wild animal?","@tiger:Tiger",["@cat:Cat","@goat:Goat","@hen:Hen"],null,"A <b>tiger</b> is a wild animal. It is our national animal."],
+ [2,"Which one is a pet animal?","@cat:Cat",["@tiger:Tiger","@elephant:Elephant","@crab:Crab"],null,"A <b>cat</b> is a pet."],
+ [2,"Which one is a farm animal?","@goat:Goat",["@lion:Lion","@monkey:Monkey","@owl:Owl"],null,"A <b>goat</b> is a farm animal."],
+ [3,"Animals that live with people are called ...","domestic animals",["wild animals","sea animals","toys"],"cow","Animals that live with people are <b>domestic animals</b>."],
+ [3,"Animals that live in forests are called ...","wild animals",["pet animals","farm animals","toys"],"lion","Animals that live in forests are <b>wild animals</b>."]];
+const G6_LANDWATER=[
+ [1,"Which animal lives in water?","@fish:Fish",["@cow:Cow","@lion:Lion","@dog:Dog"],null,"A <b>fish</b> lives in water. It breathes with gills."],
+ [1,"Which animal lives on land?","@elephant:Elephant",["@fish:Fish","@crab:Crab","@ship:Ship"],null,"An <b>elephant</b> lives on land."],
+ [2,"Which animal can live on land and in water?","@frog:Frog",["@fish:Fish","@cow:Cow","@lion:Lion"],null,"A <b>frog</b> lives on land and in water."],
+ [2,"Which animal can live on land and in water?","@duck:Duck",["@camel:Camel","@goat:Goat","@dog:Dog"],null,"A <b>duck</b> walks on land and swims in water."],
+ [2,"Where does a crab live?","near water",["in the desert","in a tree","in a nest"],"crab","A <b>crab</b> lives in water and on the beach."],
+ [3,"Which animal lives in the desert?","@camel:Camel",["@fish:Fish","@crab:Crab","@duck:Duck"],null,"A <b>camel</b> lives in the hot desert."],
+ [3,"How does a fish breathe in water?","with gills",["with a nose","with ears","it does not breathe"],"fish","A fish breathes <b>with gills</b>."],
+ [3,"Animals that live on land and in water are called ...","amphibians",["birds","insects","fish"],"frog","Frogs are <b>amphibians</b>. They live on land and in water."]];
+const G6_AFACTS=[
+ [1,"Which is the biggest animal on land?","@elephant:Elephant",["@cat:Cat","@dog:Dog","@hen:Hen"],null,"The <b>elephant</b> is the biggest animal on land. It has a long trunk."],
+ [1,"Which bird is our national bird?","@peacock:Peacock",["@crow:Crow","@hen:Hen","@owl:Owl"],null,"The <b>peacock</b> is India's national bird."],
+ [1,"Which animal is our national animal?","@tiger:Tiger",["@lion:Lion","@cow:Cow","@cat:Cat"],null,"The <b>tiger</b> is India's national animal."],
+ [2,"Which bird can see well at night?","@owl:Owl",["@hen:Hen","@crow:Crow","@duck:Duck"],null,"An <b>owl</b> sees well at night."],
+ [2,"Which animal is called the ship of the desert?","@camel:Camel",["@ship:Ship","@elephant:Elephant","@horse:Horse"].filter(x=>D[x.slice(1).split(":")[0]]).concat(["@cow:Cow"]),null,"The <b>camel</b> is the ship of the desert. It can go many days without water."],
+ [2,"Which animal is the tallest?","giraffe",["cat","hen","frog"],null,"The <b>giraffe</b> is the tallest animal. It has a very long neck."],
+ [2,"Which animal is the fastest runner on land?","cheetah",["snail","tortoise","cow"],null,"The <b>cheetah</b> is the fastest runner on land."],
+ [3,"Which is the biggest animal in the world?","blue whale",["elephant","giraffe","lion"],null,"The <b>blue whale</b> lives in the sea. It is the biggest animal in the world."],
+ [3,"Where does a baby kangaroo live?","in its mother's pouch",["in a nest","in a hive","in a kennel"],null,"A baby kangaroo lives <b>in its mother's pouch</b>."],
+ [3,"Which animal has a hard shell and moves slowly?","tortoise",["cheetah","horse","rabbit"],null,"A <b>tortoise</b> carries a hard shell and moves slowly."],
+ [3,"How many legs does an insect have?","six",["two","four","eight"],"ant","An insect like an ant or a bee has <b>six</b> legs."]];
+const G6_AMOVE=[
+ [1,"How does a bird move?","fly",["swim","crawl","hop"],"bird","A bird can <b>fly</b>."],
+ [1,"How does a fish move?","swim",["fly","walk","hop"],"fish","A fish can <b>swim</b>."],
+ [1,"How does a snake move?","crawl",["fly","hop","swim"],"snake","A snake <b>crawls</b>. It has no legs."],
+ [1,"How does a frog move?","hop",["fly","crawl","swim"],"frog","A frog <b>hops</b> and swims."],
+ [2,"Which animal walks?","@cow:Cow",["@fish:Fish","@snake:Snake","@bird:Bird"],null,"A <b>cow</b> walks on four legs."],
+ [2,"Which animal can fly?","@bee:Bee",["@cow:Cow","@fish:Fish","@snake:Snake"],null,"A <b>bee</b> can fly."],
+ [2,"Which animal can swim?","@duck:Duck",["@cow:Cow","@lion:Lion","@camel:Camel"],null,"A <b>duck</b> can swim and walk."],
+ [3,"Which animal can walk, swim and fly?","@duck:Duck",["@fish:Fish","@cow:Cow","@snake:Snake"],null,"A <b>duck</b> can walk, swim and fly."],
+ [3,"How does a monkey move from tree to tree?","swings and jumps",["swims","crawls","flies"],"monkey","A monkey <b>swings and jumps</b>."],
+ [3,"How does a caterpillar move?","crawls",["flies","hops","swims"],"caterpillar","A caterpillar <b>crawls</b> slowly."]];
+const G6_ADIET=[
+ [1,"What does a cow eat?","grass",["meat","fish","stones"],"cow","A cow eats <b>grass</b> and plants."],
+ [1,"What does a lion eat?","meat",["grass","fruits","rice"],"lion","A lion eats <b>meat</b>."],
+ [1,"What does a rabbit like to eat?","carrots",["meat","fish","stones"],"carrot","A rabbit eats <b>carrots</b> and leaves."],
+ [2,"Animals that eat only plants are called ...","herbivores",["carnivores","omnivores","birds"],"cow","Cows, goats and elephants are <b>herbivores</b>. They eat only plants."],
+ [2,"Animals that eat only meat are called ...","carnivores",["herbivores","omnivores","insects"],"lion","Lions and tigers are <b>carnivores</b>. They eat meat."],
+ [2,"Animals that eat plants and meat are called ...","omnivores",["herbivores","carnivores","fish"],"hen","Hens, crows and bears are <b>omnivores</b>. They eat plants and meat."],
+ [3,"Which animal is a herbivore?","@elephant:Elephant",["@lion:Lion","@tiger:Tiger","@crocodile:Crocodile"].filter(x=>D[x.slice(1).split(":")[0]]).concat(["@snake:Snake"]),null,"An <b>elephant</b> eats only plants."],
+ [3,"Which animal is a carnivore?","@tiger:Tiger",["@cow:Cow","@goat:Goat","@sheep:Sheep"],null,"A <b>tiger</b> eats meat."],
+ [3,"Which animal is an omnivore?","@crow:Crow",["@cow:Cow","@lion:Lion","@goat:Goat"],null,"A <b>crow</b> eats grains, fruits and small insects."]];
+const G6_AHOME=[
+ [1,"Where does a dog live?","@kennel:Kennel",["@nest:Nest","@hive:Hive","@igloo:Igloo"],null,"A dog lives in a <b>kennel</b>."],
+ [1,"Where does a bird live?","@nest:Nest",["@kennel:Kennel","@hive:Hive","@tent:Tent"],null,"A bird lives in a <b>nest</b>."],
+ [1,"Where does a bee live?","@hive:Hive",["@nest:Nest","@kennel:Kennel","@hut:Hut"],null,"A bee lives in a <b>hive</b>."],
+ [2,"Where does a cow live?","shed",["nest","web","hive"],"cow","A cow lives in a <b>shed</b>."],
+ [2,"Where does a horse live?","stable",["nest","hive","pond"],null,"A horse lives in a <b>stable</b>."],
+ [2,"Where does a lion live?","den",["nest","kennel","hive"],"lion","A lion lives in a <b>den</b>."],
+ [2,"Where does a spider live?","web",["den","stable","kennel"],null,"A spider lives in a <b>web</b>."],
+ [3,"Where does a rabbit live?","burrow",["nest","web","hive"],null,"A rabbit lives in a <b>burrow</b>, a hole under the ground."],
+ [3,"Where does a hen live?","coop",["den","web","burrow"],"hen","A hen lives in a <b>coop</b>."],
+ [3,"Where does a fish live?","pond, river or sea",["nest","kennel","den"],"fish","A fish lives in a <b>pond, river or sea</b>."]];
+const G6_AUSES=[
+ [1,"Which animal gives us milk?","@cow:Cow",["@lion:Lion","@dog:Dog","@cat:Cat"],null,"A <b>cow</b> gives us milk."],
+ [1,"Which animal gives us wool?","@sheep:Sheep",["@cow:Cow","@hen:Hen","@dog:Dog"],null,"A <b>sheep</b> gives us wool to make sweaters."],
+ [1,"Which insect gives us honey?","@bee:Bee",["@ant:Ant","@fly:Fly","@butterfly:Butterfly"],null,"A <b>bee</b> makes honey."],
+ [2,"Which animal gives us eggs?","@hen:Hen",["@cow:Cow","@goat:Goat","@dog:Dog"],null,"A <b>hen</b> lays eggs."],
+ [2,"Which animal guards our house?","@dog:Dog",["@hen:Hen","@cow:Cow","@goat:Goat"],null,"A <b>dog</b> guards our house. It is a loyal friend."],
+ [2,"Which animal carries people and goods in the desert?","@camel:Camel",["@cat:Cat","@hen:Hen","@fish:Fish"],null,"A <b>camel</b> carries people and goods in the desert."],
+ [3,"Which animal helps farmers plough the field?","ox",["cat","hen","fish"],"cow","An <b>ox</b> helps farmers plough the field."],
+ [3,"Which animals help plants by carrying pollen from flower to flower?","bees and butterflies",["lions and tigers","cows and goats","fish and crabs"],"bee","<b>Bees and butterflies</b> carry pollen and help plants make fruits."]];
+const G6_ACARE=[
+ [1,"Is this kind to animals? Give pets fresh water.","yes",["no"],"dog","<b>Yes.</b> Pets need clean water every day."],
+ [1,"Is this kind to animals? Pull a dog's tail.","no",["yes"],"dog","<b>No.</b> It hurts the dog. Be gentle."],
+ [1,"Is this kind to animals? Feed your pet on time.","yes",["no"],"cat","<b>Yes.</b> Pets need food on time."],
+ [2,"Is this kind to animals? Throw stones at birds.","no",["yes"],"bird","<b>No.</b> Never hurt birds or animals."],
+ [2,"Is this kind to animals? Keep the pet's home clean.","yes",["no"],"kennel","<b>Yes.</b> A clean home keeps pets healthy."],
+ [2,"Is this kind to animals? Keep a bowl of water for birds in summer.","yes",["no"],"bird","<b>Yes.</b> Birds get thirsty in summer."],
+ [3,"Who should we take a sick pet to?","vet",["dentist","tailor","barber"],"dog","A <b>vet</b> is an animal doctor."],
+ [3,"How can we help street dogs?","give them food and water",["chase them","throw stones","shout at them"],"dog","We can <b>give them food and water</b> and be kind."]];
+
+/* ---------- Basic Needs ---------- */
+const G6_ESSN=[
+ [1,"Which one do we need to live?","@tap:Water",["@tv:TV","@phone:Phone","@lollipop:Lollipop"],null,"We need <b>water</b>, air, food, clothes and a home."],
+ [1,"Which one do we need to live?","@rice:Food",["@ball:Ball","@kite:Kite","@tv:TV"],null,"We need <b>food</b> to grow strong."],
+ [1,"Which one do we need to live?","@house:Home",["@teddy:Teddy","@toycar:Toy car","@tv:TV"],null,"We need a <b>home</b> to stay safe."],
+ [2,"Which one is NOT something we need to live?","TV",["air","water","food"],"tv","We need air, water, food, clothes and a home. A <b>TV</b> is not a need."],
+ [2,"What do we breathe?","air",["water","milk","juice"],"cloud","We <b>breathe air</b> all the time."],
+ [3,"How many basic needs do we have?","five: air, water, food, clothes, home",["two: toys and TV","one: sweets","three: games, phone, TV"],null,"Our basic needs are <b>air, water, food, clothes and a home</b>."]];
+const G6_FOOD2=[
+ [1,"Which food is healthy?","@apple:Apple",["@lollipop:Lollipop","@icecream:Ice cream","@cake:Cake"],null,"An <b>apple</b> is healthy. Eat fruits every day."],
+ [1,"Which food is healthy?","@carrot:Carrot",["@lollipop:Lollipop","@icecream:Ice cream","@pie:Pie"],null,"A <b>carrot</b> is good for our eyes."],
+ [2,"Which food should we eat less?","chips and sweets",["fruits","vegetables","dal and rice"],"lollipop","Eat <b>chips and sweets</b> only sometimes."],
+ [2,"What should we do before eating?","wash our hands",["play in mud","watch TV","sleep"],"hand","Always <b>wash your hands</b> before eating."],
+ [3,"Which is a good drink for our body?","water",["cool drinks","coffee","soda"],"tap","<b>Water</b> is the best drink."],
+ [3,"Why should we not waste food?","many people do not have enough",["food grows on trees for free","it is fun","it makes us strong"],"rice","Do not waste food. <b>Many people do not have enough</b>."]];
+const G6_FGROUP=[
+ [1,"Rice is a ...","grain",["fruit","dairy food","vegetable"],"rice","<b>Rice</b> is a grain. Grains give us energy."],
+ [1,"An apple is a ...","fruit",["grain","dairy food","drink"],"apple","An apple is a <b>fruit</b>."],
+ [1,"A carrot is a ...","vegetable",["fruit","grain","dairy food"],"carrot","A carrot is a <b>vegetable</b>."],
+ [1,"Milk is a ...","dairy food",["grain","vegetable","fruit"],"milk","<b>Milk</b> is a dairy food. Curd, butter and cheese are dairy foods too."],
+ [2,"Which one is a grain?","@wheat:Wheat",["@apple:Apple","@milk:Milk","@carrot:Carrot"],null,"<b>Wheat</b> is a grain. We make roti with it."],
+ [2,"Which one is a dairy food?","@milk:Milk",["@rice:Rice","@banana:Banana","@spinach:Spinach"],null,"<b>Milk</b> is a dairy food."],
+ [2,"Dal, beans and nuts are ...","proteins",["grains","dairy foods","sweets"],"peas","<b>Proteins</b> like dal, beans, nuts and eggs help us grow."],
+ [3,"Which food group helps us grow and build muscles?","proteins",["sweets","cool drinks","chips"],"peas","<b>Proteins</b> help us grow and build muscles."],
+ [3,"Which food group gives us energy to play?","grains",["salt","sweets only","nothing"],"rice","<b>Grains</b> like rice and wheat give us energy."],
+ [3,"Which food group makes bones and teeth strong?","dairy foods",["chips","sweets","cool drinks"],"milk","<b>Dairy foods</b> like milk and curd make bones and teeth strong."]];
+const G6_CLOTHES2=[
+ [1,"What do we wear when it is cold?","@sweater:Sweater",["@tshirt:T-shirt","@raincoat:Raincoat","@hat:Hat"],null,"We wear a <b>sweater</b> in winter."],
+ [1,"What do we wear when it rains?","@raincoat:Raincoat",["@sweater:Sweater","@tshirt:T-shirt","@tie:Tie"],null,"We wear a <b>raincoat</b> in the rainy season."],
+ [1,"What do we wear when it is hot?","@tshirt:Cotton T-shirt",["@sweater:Sweater","@coat:Coat","@raincoat:Raincoat"],null,"We wear light <b>cotton clothes</b> in summer."],
+ [2,"Which cloth keeps us cool in summer?","cotton",["wool","plastic","rubber"],"tshirt","<b>Cotton</b> keeps us cool."],
+ [2,"Which cloth keeps us warm in winter?","wool",["cotton","paper","glass"],"sweater","<b>Wool</b> keeps us warm. It comes from sheep."],
+ [3,"Why do we wear clothes?","to protect our body from heat, cold and rain",["to look like animals","to play only","for no reason"],"tshirt","Clothes <b>protect our body from heat, cold and rain</b>."],
+ [3,"What do we carry when it rains?","@umbrella:Umbrella",["@kite:Kite","@ball:Ball","@fan:Fan"],null,"We carry an <b>umbrella</b> in the rain."]];
+const G6_WATERUSE=[
+ [1,"We use water to ...","drink",["fly","read","sing"],"tap","We use water to <b>drink</b>, cook, bathe and clean."],
+ [1,"Where does rain come from?","@cloud:Clouds",["@sun:Sun","@tree:Tree","@house:House"],null,"Rain falls from the <b>clouds</b>."],
+ [2,"Which is a source of water?","@river:River",["@desert:Desert","@mountain:Mountain","@sun:Sun"],null,"Rivers, lakes, wells and rain give us water."],
+ [2,"Which water is safe to drink?","clean, boiled or filtered water",["pond water","rain puddle water","dirty water"],"tap","Drink <b>clean, boiled or filtered water</b>."],
+ [3,"Most of the Earth is covered by ...","water",["sand","ice cream","roads"],"earth","Most of the Earth is covered by <b>water</b>. Most of it is salty sea water."],
+ [3,"Can we drink sea water?","no, it is very salty",["yes, it is sweet","yes, it is clean"],"ship","<b>No.</b> Sea water is very salty."]];
+const G6_WATERPOL=[
+ [1,"Is this good for our rivers? Throw rubbish into the river.","no",["yes"],"river","<b>No.</b> Rubbish makes the river dirty."],
+ [1,"Is this good for our rivers? Keep the river clean.","yes",["no"],"river","<b>Yes.</b> Clean rivers keep fish and people healthy."],
+ [2,"What makes water dirty?","rubbish, plastic and waste",["rain from clouds","fish","sunlight"],"bin","<b>Rubbish, plastic and waste</b> make water dirty."],
+ [2,"Who gets sick from dirty water?","people and animals",["only stones","only cars","nobody"],"fish","Dirty water makes <b>people and animals</b> sick."],
+ [3,"How can we keep water clean?","put rubbish in the bin",["wash clothes in the river","throw plastic in the lake","bathe cattle in drinking water"],"bin","<b>Put rubbish in the bin</b>, never in water."]];
+const G6_AIR=[
+ [1,"Can we see air?","no",["yes"],"cloud","<b>No.</b> We cannot see air, but we can feel it."],
+ [1,"What do we feel when the wind blows?","air",["water","sand only","heat from the moon"],"kite","Moving air is called wind. We <b>feel the air</b>."],
+ [2,"Which toy flies because of moving air?","@kite:Kite",["@ball:Ball","@teddy:Teddy","@toycar:Toy car"],null,"A <b>kite</b> flies in the wind."],
+ [2,"Which helps us feel air on a hot day?","@fan:Fan",["@tv:TV","@book:Book","@bed:Bed"],null,"A <b>fan</b> moves air and keeps us cool."],
+ [2,"What is moving air called?","wind",["rain","snow","fire"],"kite","Moving air is called <b>wind</b>."],
+ [3,"Who needs air to live?","all living things",["only people","only fish","only trees"],"tree","<b>All living things</b> need air."],
+ [3,"Which gives us fresh air?","trees",["smoke","cars","factories"],"tree","<b>Trees</b> give us fresh, clean air."]];
+const G6_AIRPOL=[
+ [1,"Is this good for the air? Plant more trees.","yes",["no"],"tree","<b>Yes.</b> Trees clean the air."],
+ [1,"Is this good for the air? Burn rubbish.","no",["yes"],null,"<b>No.</b> Burning rubbish makes smoke."],
+ [2,"What makes the air dirty?","smoke from cars and factories",["trees","flowers","rain"],"car","<b>Smoke from cars and factories</b> makes the air dirty."],
+ [2,"How can we keep the air clean?","walk or cycle for short trips",["burn plastic","burst many crackers","keep the car running"],"bicycle","<b>Walk or cycle</b> for short trips."],
+ [3,"Dirty air is bad for our ...","lungs",["hair","nails","shoes"],"lungs","Dirty air hurts our <b>lungs</b>."]];
+const G6_SHELTERS=[
+ [1,"Which house is made of ice?","@igloo:Igloo",["@hut:Hut","@tent:Tent","@house:House"],null,"An <b>igloo</b> is made of ice blocks in very cold places."],
+ [1,"Which house is made of mud and straw?","@hut:Hut",["@igloo:Igloo","@tent:Tent","@house:House"],null,"A <b>hut</b> is made of mud and straw."],
+ [1,"Which house is made of cloth and we use it for camping?","@tent:Tent",["@igloo:Igloo","@hut:Hut","@house:House"],null,"A <b>tent</b> is made of cloth."],
+ [2,"Which house is made of bricks and cement?","@house:Pucca house",["@hut:Hut","@tent:Tent","@igloo:Igloo"],null,"A <b>pucca house</b> is strong. It is made of bricks and cement."],
+ [2,"A house on a boat is called a ...","houseboat",["igloo","tent","hut"],"boat","A <b>houseboat</b> floats on water, like in Kerala and Kashmir."],
+ [3,"Why do we need a house?","to keep us safe from rain, heat and cold",["to keep toys only","to grow taller","to watch TV"],"house","A house <b>keeps us safe from rain, heat and cold</b>."],
+ [3,"Which house is built on poles in places with floods?","stilt house",["igloo","tent","castle"],"hut","A <b>stilt house</b> stands on poles above water."]];
+const G6_LANDPOL=[
+ [1,"Where should we throw rubbish?","@bin:Dustbin",["@river:River","@park:Park","@tree:Tree"],null,"Put rubbish in the <b>dustbin</b>."],
+ [1,"Is this good for our land? Throw wrappers on the road.","no",["yes"],"bin","<b>No.</b> Keep roads clean."],
+ [2,"Which rubbish takes very long to go away in soil?","plastic",["banana peel","leaves","paper"],"bin","<b>Plastic</b> stays in the soil for hundreds of years."],
+ [2,"What can we use instead of a plastic bag?","cloth bag",["more plastic bags","no bag, throw items","a balloon"],"bin","Use a <b>cloth bag</b> for shopping."],
+ [3,"Peels and leaves can turn into ...","compost for plants",["plastic","glass","stones"],"plant","Peels and leaves turn into <b>compost</b>, food for plants."]];
+const G6_RECYCLE=[
+ [1,"Which bin is for rubbish?","@bin:Recycle bin",["@cup:Cup","@box:Box","@pot:Pot"],null,"Put paper, plastic and tins in the <b>recycle bin</b>."],
+ [2,"Reduce, Reuse, ...","Recycle",["Refuse","Run","Read"],"bin","<b>Reduce, Reuse, Recycle</b> are the three R's."],
+ [2,"Which can be recycled?","paper and plastic bottles",["banana peel","leftover rice","dry leaves"],"bin","<b>Paper and plastic bottles</b> can be recycled."],
+ [2,"Using an old jar as a pencil holder is ...","reuse",["waste","pollution","burning"],"pen","Using old things again is <b>reuse</b>."],
+ [3,"Switching off lights when we leave a room is ...","reduce",["recycle","reuse","pollute"],"bulb","Using less is <b>reduce</b>."],
+ [3,"Why do we recycle?","to make new things from old and keep the Earth clean",["to make more rubbish","to burn things","to waste water"],"earth","We recycle <b>to make new things from old and keep the Earth clean</b>."]];
+
+/* ---------- The Wonders of Space ---------- */
+const G6_SPACETRAVEL=[
+ [1,"What do astronauts travel in?","@rocket:Rocket",["@bus:Bus","@ship:Ship","@bicycle:Bicycle"],null,"Astronauts go to space in a <b>rocket</b>."],
+ [1,"Who travels to space?","@astronaut:Astronaut",["@stetho:Doctor","@postoffice:Postman","@police:Police officer"],null,"An <b>astronaut</b> travels to space."],
+ [2,"What does an astronaut wear?","space suit",["raincoat","sweater","school uniform"],"astronaut","An astronaut wears a <b>space suit</b> with a helmet and air to breathe."],
+ [2,"Who was the first person to walk on the Moon?","Neil Armstrong",["Rakesh Sharma","Kalpana Chawla","Veera"],"moon","<b>Neil Armstrong</b> walked on the Moon in 1969."],
+ [2,"Who was the first Indian to go to space?","Rakesh Sharma",["Neil Armstrong","Abdul Kalam","Nehru"],"rocket","<b>Rakesh Sharma</b> went to space in 1984."],
+ [3,"Which Indian mission landed near the south pole of the Moon in 2023?","Chandrayaan-3",["Mangalyaan","Apollo 11","Gaganyaan"],"moon","<b>Chandrayaan-3</b> landed near the Moon's south pole on 23 August 2023."],
+ [3,"Which is India's space organisation?","ISRO",["NASA","BCCI","RBI"],"rocket","<b>ISRO</b>, the Indian Space Research Organisation, sends India's rockets to space."],
+ [3,"Why do astronauts float in space?","there is almost no pull of gravity",["they are very light","they can fly like birds","they are sleeping"],"astronaut","In space <b>there is almost no gravity</b> pulling them down, so they float."]];
+
+/* ---------- Our Planet Earth ---------- */
+const G6_EARTHF=[
+ [1,"What is the shape of the Earth?","round, like a ball",["flat like a plate","square like a box","like a star"],"earth","The Earth is <b>round, like a ball</b>."],
+ [1,"Which planet do we live on?","@earth:Earth",["@moon:Moon","@sun:Sun","@star:Star"],null,"We live on <b>planet Earth</b>."],
+ [2,"The Earth goes around the ...","Sun",["Moon","stars","clouds"],"sun","The Earth goes around the <b>Sun</b>. One trip takes one year."],
+ [2,"The Moon goes around the ...","Earth",["Sun only","stars","clouds"],"moon","The Moon goes around the <b>Earth</b>."],
+ [2,"Why is the Earth special?","it has air, water and life",["it is the biggest planet","it is very hot","it has rings"],"earth","The Earth is the only planet we know <b>with air, water and life</b>."],
+ [3,"How many days does the Earth take to go around the Sun?","365 days, one year",["7 days, one week","1 day","30 days"],"earth","The Earth goes around the Sun in <b>365 days, one year</b>."],
+ [3,"Why does the Earth look blue from space?","most of it is covered with water",["it is painted blue","the sky is inside it","it is cold"],"earth","<b>Most of the Earth is covered with water</b>, so it looks blue."]];
+const G6_DAYNIGHT=[
+ [1,"When do we see the Sun?","day",["night"],"sun","We see the Sun in the <b>day</b>."],
+ [1,"When do we see the Moon and stars?","night",["day"],"moon","We see the Moon and stars at <b>night</b>."],
+ [1,"When do we sleep?","night",["day"],"bed","We sleep at <b>night</b>."],
+ [2,"Why do we have day and night?","the Earth spins",["the Sun switches off","the Moon hides the Sun","clouds cover everything"],"earth","<b>The Earth spins</b>. The side facing the Sun has day."],
+ [2,"Which side of the Earth has day?","the side facing the Sun",["the side away from the Sun","the top","the bottom"],"sun","<b>The side facing the Sun</b> has day."],
+ [3,"How long does the Earth take to spin once?","24 hours, one day",["one week","one year","one minute"],"earth","The Earth spins once in <b>24 hours, one day and one night</b>."],
+ [3,"Where does the Sun rise?","east",["west","north","south"],"sun","The Sun rises in the <b>east</b> and sets in the west."]];
+const G6_LANDF=[
+ [1,"Which one is very high land?","@mountain:Mountain",["@river:River","@island:Island","@desert:Desert"],null,"A <b>mountain</b> is very high land."],
+ [1,"Which one is land with water all around?","@island:Island",["@mountain:Mountain","@desert:Desert","@river:River"],null,"An <b>island</b> has water all around."],
+ [1,"Which one is hot and sandy?","@desert:Desert",["@island:Island","@river:River","@mountain:Mountain"],null,"A <b>desert</b> is hot and sandy, with very little rain."],
+ [2,"Which one flows from the mountains to the sea?","@river:River",["@desert:Desert","@island:Island","@mountain:Mountain"],null,"A <b>river</b> flows from the mountains to the sea."],
+ [2,"Flat land good for farming is a ...","plain",["mountain","desert","volcano"],"rice","A <b>plain</b> is flat land. Farmers grow crops there."],
+ [2,"A small mountain is a ...","hill",["island","plain","sea"],"mountain","A <b>hill</b> is smaller than a mountain."],
+ [3,"Low land between two mountains is a ...","valley",["plateau","island","beach"],"mountain","A <b>valley</b> lies between mountains."],
+ [3,"High, flat land is a ...","plateau",["valley","river","beach"],"mountain","A <b>plateau</b> is high land with a flat top."],
+ [3,"Sandy land next to the sea is a ...","beach",["desert","valley","hill"],"crab","A <b>beach</b> is sandy land by the sea. Marina is a beach in Chennai."]];
+
+/* the General Awareness section, in the same order as the book index */
+(function rebuildGA(){
+  const G=SUBJECTS.find(s=>s.id==="ga");if(!G)return;const old=id=>G.units.find(u=>u.id===id)||{};
+  const U=(group,id,t,ref,unit,art,gen)=>({group,id,t,ref:`${ref} · Unit ${unit}`,art,gen,bookUnit:unit});
+  const keep=(group,id,t,ref,unit)=>{const o=old(id);return U(group,id,t,ref,unit,o.art||"earth",o.gen);};
+  const extra=G.units.filter(u=>!["myself","body","internal","sense","habits","family","home","safe","neighbour","helpers","gadgets","living","plants","edible","animals","diet","uses","butterfly","needs","cloth","water","pollution","space","earth"].includes(u.id));
+  G.book="General Awareness · Level IV · same order as the book index";
+  G.units=[
+    keep("All About Me","myself","Myself","Page 2","I"),
+    keep("All About Me","body","My Body Parts","Page 3","I"),
+    U("All About Me","internal","Internal Body Parts: Heart, Lungs, Brain, Stomach, Bones","Pages 4–5","I","heart",FQ("org",G6_ORGANS)),
+    keep("All About Me","sense","My Sense Organs","Pages 6–7","I"),
+    keep("All About Me","habits","Healthy Habits","Pages 8–10","I"),
+    keep("All About Me","family","My Family","Page 11","I"),
+    keep("All About Me","home","My Home","Page 12","I"),
+    keep("All About Me","safe","Keeping Safe","Pages 14–15","II"),
+    keep("All About Me","neighbour","My Neighbourhood","Pages 16–18","II"),
+    U("Community Helpers","build","People Who Build Our Houses","Page 19","II","house",FQ("bld",G6_BUILDERS)),
+    U("Community Helpers","healthy","People Who Keep Us Healthy","Page 20","II","stetho",FQ("hlt",G6_HEALERS)),
+    U("Community Helpers","roles","People and Their Roles","Pages 21–22","II","police",FQ("rol",G6_ROLES)),
+    keep("Everyday Technology","gadgets","Gadgets","Pages 23–24","II"),
+    keep("Living and Non-Living","living","Living and Non-Living","Page 25","III"),
+    U("Living and Non-Living","life","Life or No Life","Page 26","III","sprout",FQ("life",G6_LIFE)),
+    U("Green Kingdom","grow","Growing Plants","Page 30","III","plant",FQ("grow",G6_GROW)),
+    U("Green Kingdom","pcycle","Life Cycle of a Plant","Page 33","III","sprout",FQ("pcy",G6_PCYCLE)),
+    U("Green Kingdom","plants","Parts of a Plant","Pages 34–35","III","plant",FQ("ppt",G6_PPARTS)),
+    keep("Green Kingdom","edible","Edible Parts of a Plant","Pages 36–37","III"),
+    U("Animal World","animals","Animals: Wild, Farm and Pet","Page 38","IV","lion",FQ("wdm",G6_WILDDOM)),
+    U("Animal World","landwater","Land and Water Animals","Page 39","IV","fish",FQ("lnw",G6_LANDWATER)),
+    U("Animal World","afacts","Interesting Facts about Animals","Page 40","IV","elephant",FQ("afc",G6_AFACTS)),
+    U("Animal World","move","Animal Movements","Pages 41–42","IV","frog",FQ("mov",G6_AMOVE)),
+    U("Animal World","diet","Animal Diet","Pages 44–45","IV","cow",FQ("dit",G6_ADIET)),
+    U("Animal World","ahome","Animal Homes","Pages 46–47","IV","nest",FQ("ahm",G6_AHOME)),
+    U("Animal World","uses","Uses of Animals","Pages 48–50","IV","sheep",FQ("use",G6_AUSES)),
+    U("Animal World","care","Animal Care","Pages 51–52","IV","dog",FQ("car",G6_ACARE)),
+    keep("Animal World","butterfly","Life Cycle of a Butterfly","Pages 53–54","IV"),
+    U("Basic Needs","needs","Life's Essentials","Pages 55–56","V","rice",FQ("ess",G6_ESSN)),
+    U("Basic Needs","food","Food","Page 60","V","apple",FQ("fd",G6_FOOD2)),
+    U("Basic Needs","fgroups","Food Groups","Pages 61–62","V","wheat",FQ("fg",G6_FGROUP)),
+    U("Basic Needs","cloth","Clothes","Page 63","V","sweater",FQ("clo",G6_CLOTHES2)),
+    U("Basic Needs","wateruse","Water","Page 64","V","tap",FQ("wtu",G6_WATERUSE)),
+    keep("Basic Needs","water","Save Water","Pages 65–66","V"),
+    U("Basic Needs","waterpol","Water Pollution","Page 67","V","river",FQ("wtp",G6_WATERPOL)),
+    U("Basic Needs","air","Air","Pages 68–69","V","kite",FQ("air",G6_AIR)),
+    U("Basic Needs","pollution","Air Pollution","Pages 70–71","V","bin",FQ("apl",G6_AIRPOL)),
+    U("Basic Needs","shelter","Shelters","Pages 72–73","V","hut",FQ("shl",G6_SHELTERS)),
+    U("Basic Needs","landpol","Land Pollution","Page 74","V","bin",FQ("lpl",G6_LANDPOL)),
+    U("Basic Needs","recycle","Recycle","Page 75","VI","bin",FQ("rcy",G6_RECYCLE)),
+    keep("The Wonders of Space","space","Solar System","Pages 80–84","VI"),
+    U("The Wonders of Space","travel","Space Travel","Page 85","VI","rocket",FQ("spt",G6_SPACETRAVEL)),
+    U("Our Planet Earth","earth","About Earth","Page 89","VI","earth",FQ("ear",G6_EARTHF)),
+    U("Our Planet Earth","daynight","Day and Night","Page 90","VI","moon",FQ("dn",G6_DAYNIGHT)),
+    U("Our Planet Earth","land","Landforms on the Earth","Pages 93–94","VI","mountain",FQ("lnd",G6_LANDF))].concat(extra);
+})();
+
+/* =====================================================================
+   v5.7 — English (Literacy Skill Book) and Language & Communication,
+   split to follow their index pages.
+   ===================================================================== */
+const E7_VFAM={a:{at:["cat","hat","bat","mat","rat"],an:["fan","pan","van","man","can"],ap:["cap","map","tap","nap"],ag:["bag","rag","tag","wag"]},
+ e:{en:["hen","pen","ten","men"],ed:["bed","red","fed"],et:["jet","net","wet","pet"],eg:["leg","peg","beg"]},
+ i:{ig:["pig","wig","big","dig"],in:["pin","bin","tin","fin"],ix:["six","mix","fix"],ip:["lip","hip","dip","zip"]},
+ o:{og:["dog","log","fog","jog"],ot:["pot","hot","dot","cot"],ox:["box","fox"],op:["top","mop","hop"]},
+ u:{un:["sun","bun","run","fun"],up:["cup","pup"],ug:["bug","mug","rug","hug"],us:["bus"]}};
+function eVowelFam(v){return()=>{const F=E7_VFAM[v],keys=Object.keys(F),k=pick(keys),w=next1("vf"+v,F[k]);
+  if(LVL===1){const others=sample("aeiou".split("").filter(x=>x!==v),2);
+    return {key:"vf1-"+w,art:D[w]?w:null,word:`<span>${w[0]}</span><span class="blank">?</span><span>${w.slice(2)}</span>`,q:"Which vowel is in the middle?",speak:EN(`${w}. Which vowel is in the middle?`),
+      opts:shuffle([v].concat(others)).map(x=>({html:x,txt:x,ok:x===v,cls:"letter"})),grid:"c3",learn:learnEN(D[w]?w:null,`<b>${w}</b>: ${w.split("").join(" - ")}`,w)};}
+  if(LVL===2){const wr=sample(keys.filter(x=>x!==k).map(x=>pick(F[x])).concat(Object.keys(E7_VFAM).filter(x=>x!==v).map(x=>pick(Object.values(E7_VFAM[x]).flat()))),2);
+    return {key:"vf2-"+w,prompt:`<div class="bigletter">-${k}</div>`,q:`Which word is in the "-${k}" family?`,speak:EN(`Which word is in the ${k} family?`),opts:wordOpts(w,wr,3),grid:"c3",learn:learnEN(D[w]?w:null,`-${k}: <b>${F[k].join(", ")}</b>`,F[k].join(", "))};}
+  const fam=sample(F[k],Math.min(3,F[k].length)),ok2=keys.filter(x=>x!==k&&F[x].length),odd=pick(F[pick(ok2)]);
+  return {key:"vf3-"+k+odd,q:"Which word does NOT rhyme with the others?",speak:EN("Which word does not rhyme with the others?"),opts:shuffle(fam.concat([odd])).map(x=>({html:L(x),txt:x,ok:x===odd,cls:"word1"})),grid:"c2",
+    learn:learnEN(null,`${fam.join(", ")} are in the -${k} family. <b>${odd}</b> is not.`)};};}
+const E7_TEAMS={ai:["rain","train","snail","tail","mail","paint","chain"],ay:["day","play","tray","hay","say","clay"],ee:["tree","bee","feet","seed","sheep","green"],ea:["leaf","sea","tea","eat","read","meat"],
+ ie:["tie","pie","lie","cried","tried","fries"],oa:["boat","goat","coat","road","soap","toad"],oe:["toe","hoe","doe","foe"],
+ ou:["house","mouse","cloud","mouth","loud","shout"],ow:["cow","owl","town","crown","clown","down"],oi:["coin","oil","soil","boil","point"],oy:["boy","toy","joy","enjoy"],
+ oo:["moon","spoon","food","pool","zoo","book","cook","foot","look","wood"],ll:["bell","ball","doll","hill","wall","shell","well"],ss:["dress","grass","kiss","glass","mess","cross"]};
+function eTeam(teams,others){return()=>{const t=pick(teams),w=next1("tm"+teams.join(""),E7_TEAMS[t]),i=w.indexOf(t),pre=w.slice(0,i),post=w.slice(i+t.length);
+  const pool=[...new Set(teams.concat(others))].filter(x=>x!==t);
+  if(LVL<3)return {key:"tm-"+w,art:D[w]?w:null,word:(pre?`<span>${pre}</span>`:"")+`<span class="blank">${"?".repeat(t.length)}</span>`+(post?`<span>${post}</span>`:""),q:"Which letters fill the gap?",speak:EN(`${w}. Which letters fill the gap?`),
+    opts:txtOpts(t,pool,LVL===1?3:4),grid:LVL===1?"c3":"c2",learn:learnEN(D[w]?w:null,`<b>${w}</b> has "${t}"`,w)};
+  const wr=pool.slice(0,6).map(x=>pre+x+post).filter(x=>!Object.values(E7_TEAMS).flat().includes(x));
+  return {key:"tm3-"+w,q:"Which spelling is right?",speak:EN(`${w}. Which spelling is right?`),opts:wordOpts(w,wr,4),grid:"c2",learn:learnEN(D[w]?w:null,`<b>${w}</b>`,w)};};}
+const E7_BE={is:[["She","my sister."],["The cat","black."],["It","a big ball."],["He","tall."],["The sun","hot."],["My bag","red."],["Veera","brave."]],
+ am:[["I","a boy."],["I","happy."],["I","six years old."],["I","hungry."],["I","in school."],["I","ready."]],
+ are:[["They","playing."],["We","friends."],["You","kind."],["The birds","flying."],["The apples","red."],["My shoes","new."]]};
+function eBe(v){return()=>{const use=Math.random()<.7?v:pick(["is","am","are"].filter(x=>x!==v)),[s,rest]=next1("be"+v+use,E7_BE[use]);
+  return {key:"be-"+s+rest,prompt:`<div class="sentence">${s} <span class="blank">?</span> ${rest}</div>`,q:"is, am or are?",speak:EN(`${s}, blank, ${rest}`),
+    opts:fixed(LVL===1&&v!=="are"?["is","am"].concat(use==="are"?["are"]:[]):["is","am","are"],use,"letter",x=>x),grid:"c3",
+    learn:learnEN(null,`<b>${s} ${use} ${rest}</b><br>I → am · He, She, It → is · You, We, They → are`)};};}
+const E7_RREAD=[
+ ["I have a {cat}. My {cat} drinks {milk}.","What does the cat drink?","milk",["water","juice"]],
+ ["Raju flies a {kite}. The {kite} goes up near the {sun}.","What does Raju fly?","a kite",["a ball","a bus"]],
+ ["A {bird} sits in a {tree}. It sings a song.","Where does the bird sit?","in a tree",["in a bus","in a cup"]],
+ ["Mina eats an {apple}. Then she reads a {book}.","What does Mina read?","a book",["a kite","a cake"]],
+ ["The {dog} runs to the {ball}. The {ball} is red.","What colour is the ball?","red",["blue","green"]],
+ ["We go to {school} by {bus}. The {bus} is yellow.","How do we go to school?","by bus",["by boat","by train"]],
+ ["The {fish} swims in the {river}. A {duck} swims too.","Who swims with the fish?","a duck",["a cat","a lion"]],
+ ["At night the {moon} is up. Many {star}s shine.","What shines at night?","stars",["the sun","kites"]]];
+function eRebusRead(){const [t,q,a,w]=next1("rr",E7_RREAD.filter(r=>r[0].match(/\{(\w+)\}/g).every(m=>D[m.slice(1,-1)])));
+  const html=t.replace(/\{(\w+)\}/g,(_,x)=>`<span class="rpic">${art(x,46)}</span>`),said=t.replace(/\{(\w+)\}/g,"$1");
+  return {key:"rr-"+t,prompt:`<div class="sentence rebus small">${html}</div>`,q,speak:EN(LVL===1?`${said} ${q}`:q),opts:mcq(a,w.concat(LVL===3?["nothing"]:[])),grid:"c1",learn:learnEN(null,`${said}<br><b>${cap(a)}</b>`)};}
+
+/* Language & Communication: the stories told in our own words, and one more rhyme question */
+const E7_TALES=[
+ ["Jack and the Beanstalk","Jack and his mother were poor. Jack sold their cow for some magic beans. His mother threw the beans out of the window. In the morning a giant beanstalk had grown up to the sky! Jack climbed it and found a giant's castle and a hen that laid golden eggs.",
+  [["What did Jack sell?","the cow",["the hen","the house","his shoes"]],["What grew from the beans?","a giant beanstalk",["a small flower","an apple tree","a house"]],["What did the hen lay?","golden eggs",["white eggs","stones","apples"]]],"sprout"],
+ ["The Milkmaid and Her Pail","A milkmaid carried a pail of milk on her head. She dreamed: I will sell the milk, buy hens, sell their eggs and buy a new dress. She tossed her head proudly. The pail fell down and all the milk spilled!",
+  [["Where did she carry the pail?","on her head",["in her hand","on a bus","on a cow"]],["What happened when she tossed her head?","the milk spilled",["she found money","the hens came","it rained"]],["What does the story teach us?","finish the work before dreaming too far",["always toss your head","milk is bad","never buy a dress"]]],"milk"],
+ ["The Two Goats","Two goats came to a narrow bridge over a river. One came from each side. Neither goat would go back. They pushed and fought in the middle, and both fell into the river.",
+  [["Where did the two goats meet?","on a narrow bridge",["in a school","on a bus","in a garden"]],["What happened when they fought?","both fell into the river",["they flew away","they became kings","they slept"]],["What should they have done?","let one goat go first",["fight harder","jump into the river","shout louder"]]],"goat"],
+ ["The Ant and the Dove","A thirsty ant fell into a river. A dove saw it and dropped a leaf. The ant climbed on the leaf and was saved. Later a hunter aimed at the dove. The ant bit the hunter's foot. The hunter jumped, and the dove flew away safely.",
+  [["Who dropped a leaf for the ant?","the dove",["the hunter","a fish","a cow"]],["How did the ant save the dove?","it bit the hunter's foot",["it sang a song","it built a nest","it called a lion"]],["What does the story teach us?","help others and they will help you",["never drink water","doves are bad","hunters are kind"]]],"ant"],
+ ["The Capseller and the Monkeys","A capseller sat under a tree and fell asleep. Monkeys took his caps and climbed the tree. He shook his fist, and the monkeys shook their fists. Then he threw his own cap down. The monkeys copied him and threw all the caps down!",
+  [["Where did the capseller sleep?","under a tree",["in a bus","on a boat","in a school"]],["What did the monkeys take?","the caps",["the bananas","the shoes","the bag"]],["How did he get the caps back?","he threw his cap and the monkeys copied him",["he cried loudly","he climbed the tree","he called the police"]]],"hat"],
+ ["The Town Mouse and the Country Mouse","The country mouse visited the town mouse. The town house had lots of tasty food. But a big cat and a dog came, and the mice had to run and hide. The country mouse went home and said: simple food in a safe home is better.",
+  [["Who visited the town mouse?","the country mouse",["the cat","the dog","the lion"]],["Why did the mice run and hide?","a cat and a dog came",["it rained","the food was hot","a bus came"]],["What does the story teach us?","a simple, safe life is better",["big houses are best","cats are kind","never eat food"]]],"house"]];
+function lTale(){const [t,txt,qs,pic]=next1("tale",E7_TALES),[q,a,w]=LVL===1?qs[0]:LVL===2?qs[1]:qs[2];
+  return {key:"tale-"+t+LVL,art:pic,caption:t,passage:txt,q,speak:EN(`${t}. ${txt} ${q}`),opts:mcq(a,w),grid:"c1",learn:learnEN(pic,`<b>${cap(a)}</b>`)};}
+
+(function rebuildEnglish(){
+  const E=SUBJECTS.find(s=>s.id==="en");if(E){const o=id=>E.units.find(u=>u.id===id)||{};
+    const U=(group,id,t,ref,unit,art,gen)=>({group,id,t,ref:`${ref} · Unit ${unit}`,art,gen,bookUnit:unit});
+    const extra=E.units.filter(u=>!["case","letters","short","rhyme","long","magic","sounds","blends","blends3","digraph","phonic","aan","pos","action","plural","pronoun","this","describe","opp","qw","rebus","comp"].includes(u.id));
+    E.book="Literacy Skill Book · Level IV · same order as the book index";
+    E.units=[
+      U("Letters and Sounds","case","Capital and Small Letters","Writing book: Aa – Zz","I","apple",o("case").gen),
+      U("Letters and Sounds","missing","Missing Letters","Page 2","I","ball",()=>eLetters(LVL===3?"around":"miss")),
+      U("Letters and Sounds","letters","Beginning Sound","Pages 3–5","I","ball",()=>eLetters("begin")),
+      U("Letters and Sounds","vc","Vowels and Consonants","Page 6","I","owl",()=>eLetters("vc")),
+      U("Letters and Sounds","short","Vowels in the Middle","Pages 7–8","I","cat",o("short").gen),
+      U("Short Vowel Families","fa","'a' Word Families","Pages 9–11","I","cat",eVowelFam("a")),
+      U("Short Vowel Families","fe","'e' Word Families","Pages 12–14","I","hen",eVowelFam("e")),
+      U("Short Vowel Families","fi","'i' Word Families","Pages 15–17","I","pig",eVowelFam("i")),
+      U("Short Vowel Families","fo","'o' Word Families","Pages 18–20","I","dog",eVowelFam("o")),
+      U("Short Vowel Families","fu","'u' Word Families","Pages 21–23","I","sun",eVowelFam("u")),
+      U("Short Vowel Families","rhyme","Rhyming Words","Pages 26–27","I","hat",o("rhyme").gen),
+      U("Long Vowel Families","lai","Long 'a': ai, ay","Pages 28–31","II","rain",eTeam(["ai","ay"],["ee","oa"])),
+      U("Long Vowel Families","lee","Long 'e': ee, ea","Pages 32–35","II","tree",eTeam(["ee","ea"],["ai","oa"])),
+      U("Long Vowel Families","lie","Long 'i': ie","Pages 36–37","II","tie",eTeam(["ie"],["ai","ee","oa"])),
+      U("Long Vowel Families","loa","Long 'o': oa, oe","Pages 38–41","II","boat",eTeam(["oa","oe"],["ai","ee"])),
+      U("Long Vowel Families","long","Recap: Long Vowels","Page 42","II","rain",o("long").gen),
+      U("Long Vowel Families","magic","Magic 'e'","Pages 45–47","III","kite",o("magic").gen),
+      U("Word Formation","diph","Diphthongs: ou, ow, oi, oy","Pages 48–49","III","cow",eTeam(["ou","ow","oi","oy"],[])),
+      U("Word Formation","oo","Vowel Digraph 'oo'","Pages 50–52","III","moon",eTeam(["oo"],["ee","oa","ou"])),
+      U("Word Formation","llss","Double Consonants 'll' and 'ss'","Pages 53–54","III","bell",eTeam(["ll","ss"],["ff","zz"])),
+      U("Word Formation","blends","Blends L, R and S","Pages 55–82","IV","frog",o("blends").gen),
+      U("Word Formation","blends3","Blends scr, spr, str and Ending Blends","Pages 83–93","V","sprout",o("blends3").gen),
+      U("Word Formation","digraph","Digraphs ch, sh, th, ph","Pages 94–99","V","ship",o("digraph").gen),
+      U("Word Formation","phonic","Phonic Reader","Phonic reader pages","I–V","book",o("phonic").gen),
+      U("Vocabulary Development","aan","'a' and 'an'","Pages 101–102","II","umbrella",o("aan").gen),
+      U("Vocabulary Development","pos","Positional Words","Pages 103–105","III","box",o("pos").gen),
+      U("Vocabulary Development","action","Action Words","Pages 106–108","III","ball",o("action").gen),
+      U("Vocabulary Development","plural","Singular and Plural","Pages 109–111","III","star",o("plural").gen),
+      U("Parts of Speech","is","Use of 'is' (He, She, It)","Pages 112–114","V","girl",eBe("is")),
+      U("Parts of Speech","am","Use of 'am' (I)","Page 115","V","boy",eBe("am")),
+      U("Parts of Speech","are","Use of 'are' (You, We, They)","Pages 116–118","V","girl",eBe("are")),
+      U("Parts of Speech","pronoun","He, She, It, We, They","Unit V","V","boy",o("pronoun").gen),
+      U("Parts of Speech","this","This and That","Pages 119–122","VI","kite",()=>eThis("one")),
+      U("Parts of Speech","these","These and Those","Pages 123–126","VI","kite",()=>eThis("many")),
+      U("Vocabulary Development","describe","Describing Words","Pages 127–128","VI","elephant",o("describe").gen),
+      U("Vocabulary Development","opp","Opposites","Pages 129–131","VI","sun",o("opp").gen),
+      U("Question Formation","yn","'Yes' or 'No'","Pages 132–133","VI","owl",()=>eQuest("yn")),
+      U("Question Formation","qw","Question Words","Pages 134–136","VI","owl",()=>eQuest("qw")),
+      U("Sentence Writing","rebus","Rebus Sentences","Page 137","VI","kite",o("rebus").gen),
+      U("Read and Comprehend","rreader","Rebus Reader","Pages 138–141","VI","book",eRebusRead),
+      U("Read and Comprehend","comp","Comprehension","Pages 142–144","VI","book",o("comp").gen)].concat(extra);}
+  const C=SUBJECTS.find(s=>s.id==="lc");if(C){
+    if(typeof RHYMEQ!=="undefined")RHYMEQ.push(["Bubble, Bubble","What do we blow in this rhyme?","bubbles",["kites","balloons only","whistles"],"cloud"]);
+    const at=C.units.findIndex(u=>u.id==="story");C.units.splice(at+1,0,{id:"tales",t:"Listen to the Story",art:"book",ref:"Jack and the Beanstalk, The Milkmaid, The Two Goats, The Ant and the Dove, The Capseller, The Town Mouse",gen:lTale});}
 })();
 
 /* ===================== v5.2 =====================
