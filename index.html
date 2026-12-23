@@ -597,6 +597,10 @@ svg.art{overflow:visible}
 .gamefield.balloon.still .opt.bal{animation:none!important;bottom:auto;top:calc(10% + var(--sy,0px));width:84px;height:100px;margin-left:-42px}
 .gamefield.balloon.still .opt.bal:nth-child(even){--sy:70px}
 @media (prefers-reduced-motion:reduce){.gamefield.balloon .opt.bal{animation:none!important;bottom:auto;top:10%;width:84px;height:100px;margin-left:-42px}.gamefield.balloon .opt.bal:nth-child(even){top:calc(10% + 70px)}}
+@media (max-width:700px){
+  .card>.speakrow{position:static;justify-content:flex-end;margin:-2px 0 6px}
+  .card>.q{padding:0 4px!important;text-align:left}
+}
 
 </style>
 </head>
