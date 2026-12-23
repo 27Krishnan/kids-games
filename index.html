@@ -1955,7 +1955,7 @@ function tUyir(){
 const MEIW=[["வா","த்","து","duck"],["கொ","த்","து",null],["ம","த்","து",null],["ப","ந்","து","ball"],["த","ந்","தை",null],["வி","ந்","தை",null],["க","ப்","பல்","ship"],["கோ","ப்","பை","cup"],["சா","ப்","பாடு","rice"],["சிங்க","ம்","","lion"],["தங்க","ம்","",null],["பா","ய்","","mat"],["கா","ய்","",null],["பயி","ர்","",null],["தயி","ர்","",null],["செங்க","ல்","",null],["வாச","ல்","",null],["பா","ல்","","milk"],["செ","வ்","வகம்",null],["செ","வ்","வாழை",null],["தமி","ழ்","",null],["மகி","ழ்","ச்சி",null],["மஞ்ச","ள்","",null],["வெ","ள்","ளம்",null],["உ","ள்","ளே",null],["ப","ற்","கள்","teeth"],["க","ற்","கள்",null],["கா","ற்","று",null],["அ","ன்","னம்",null],["ம","ன்","னன்",null],["அண்ண","ன்","",null]];
 function tMei(){
   const list=LVL===1?MEIW.filter(x=>x[3]&&D[x[3]]):MEIW,[pre,l,post,pic]=next1("mei",list),w=pre+l+post,a=pic&&D[pic]?pic:null;
-  if(LVL===3){const others=sample(MEIW.filter(x=>x[1]!==l),3).map(x=>x[0]+x[1]+x[2]);return {prompt:`<div class="bigletter tword">${l}</div>`,q:`'${l}' உள்ள சொல் எது?`,speak:TA("இந்த மெய் எழுத்து உள்ள சொல் எது?"),opts:fixed(shuffle([w].concat(others)),w,"tl tw",T),grid:"c2",learn:learnTA(a,`<b>${w}</b>`)};}
+  if(LVL===3){const others=sample(MEIW.filter(x=>x[1]!==l&&!(x[0]+x[1]+x[2]).includes(l)).map(x=>x).filter((x,i,a)=>a.findIndex(y=>y.join("")===x.join(""))===i),3).map(x=>x[0]+x[1]+x[2]);return {prompt:`<div class="bigletter tword">${l}</div>`,q:`'${l}' உள்ள சொல் எது?`,speak:TA("இந்த மெய் எழுத்து உள்ள சொல் எது?"),opts:fixed(shuffle([w].concat(others)),w,"tl tw",T),grid:"c2",learn:learnTA(a,`<b>${w}</b>`)};}
   return {art:a,word:`<span>${pre}</span><span class="blank">?</span>`+(post?`<span>${post}</span>`:""),tamil:true,q:"விடுபட்ட மெய் எழுத்து எது?",speak:TA("விடுபட்ட மெய் எழுத்து எது?"),opts:txtOpts(l,MEIL,3,"tl"),grid:"c3",learn:learnTA(a,`<b>${w}</b>`)};
 }
 const UYNEW=[["அ","ழகு"],["ஆ","தவன்"],["இ","தயம்"],["ஈ","ர்ப்பு"],["உ","ண்மை"],["ஊ","ஞ்சல்"],["எ","ந்திரன்"],["ஏ","வல்"],["ஐ","யம்"],["ஒ","ற்றுமை"],["ஓ","டம்"],["ஔ","வையார்"]];
@@ -2445,7 +2445,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.4 · 23 Dec 2026";
+const VERSION="v5.5 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -3120,7 +3120,7 @@ function mGtLt(lo,hi){return()=>{let a=lo+rnd(hi-lo+1),b=lo+rnd(hi-lo+1);if(rnd(
   const ans=a>b?">":a<b?"<":"=";const nm={">":"greater than","<":"less than","=":"equal to"};
   return {key:"gl-"+a+"-"+b,prompt:`<div class="seqnum"><span>${a}</span><span class="blank">?</span><span>${b}</span></div>`,q:`${a} is ___ ${b}`,speak:EN(`Is ${a} greater than, less than, or equal to ${b}?`),
     opts:(LVL===1?[">","<"]:[">","<","="]).map(x=>({html:`${x}<span class="lbl">${nm[x]}</span>`,txt:x,ok:x===ans,cls:"letter sym"})),grid:LVL===1?"c2":"c3",learn:learnEN(null,`${a} <b>${ans}</b> ${b} — ${a} is ${nm[ans]} ${b}.`)};};}
-function mOrder(lo,hi){return()=>{const k=LV(3,4,4),inc=LVL===1?true:!!rnd(2),nums=sample(Array.from({length:hi-lo+1},(_,i)=>lo+i),k),good=[...nums].sort((x,y)=>inc?x-y:y-x);
+function mOrder(lo,hi,dir){return()=>{const k=LV(3,4,4),inc=dir==="inc"?true:dir==="dec"?false:(LVL===1?true:!!rnd(2)),nums=sample(Array.from({length:hi-lo+1},(_,i)=>lo+i),k),good=[...nums].sort((x,y)=>inc?x-y:y-x);
   const uniq=[good];let g=0;while(uniq.length<3&&g<50){g++;const r=g===1?[...good].reverse():shuffle([...good]);if(!uniq.some(u=>u.join()===r.join()))uniq.push(r);}
   return {key:"or-"+nums.join()+inc,q:`Which row is in ${inc?"INCREASING (small to big)":"DECREASING (big to small)"} order?`,speak:EN(`Which row is in ${inc?"increasing order, small to big":"decreasing order, big to small"}?`),
     opts:shuffle(uniq).map(r=>({html:L(r.join(", ")),txt:r.join(","),ok:r.join()===good.join(),cls:"word1"})),grid:"c1",learn:learnEN(null,`<b>${good.join(", ")}</b>`)};};}
@@ -3134,13 +3134,13 @@ function mOrdinal(){const n=LV(3,5,7),row=sample(RACERS,n),i=rnd(n),ask=rnd(2);
   const sc=`<div class="race"><span class="flagend">🏁</span>${row.map((x,k)=>`<span class="rc">${art(x,52)}<i>${k+1}</i></span>`).join("")}</div>`;
   if(ask||LVL===1)return {key:"ord-"+row.join()+i,scene:sc,q:`Who is ${ORD[i].toUpperCase()} in the race?`,speak:EN(`Who is ${ORD[i]} in the race?`),opts:picOpt(sample(row.filter(x=>x!==row[i]),Math.min(N()-1,n-1)).concat([row[i]]),row[i],cap),grid:"c3",learn:learnEN(row[i],`The ${row[i]} is <b>${ORD[i]}</b>.`)};
   return {key:"ord2-"+row.join()+i,scene:sc,q:`The ${row[i]} is ___ in the race.`,speak:EN(`The ${row[i]} is blank in the race.`),opts:wordOpts(ORD[i],ORD.slice(0,n)),grid:"c2",learn:learnEN(row[i],`The ${row[i]} is <b>${ORD[i]}</b>.`)};}
-function mGroup(){const g=LVL===1?2:pick([2,5]),k=LV(2+rnd(3),2+rnd(4),3+rnd(4)),o=pick(CNTOBJ),left=LVL===3&&rnd(2)?1+rnd(g-1):0;
+function mGroup(gf){return()=>{const g=gf||(LVL===1?2:pick([2,5])),k=LV(2+rnd(3),2+rnd(4),3+rnd(4)),o=pick(CNTOBJ),left=LVL===3&&rnd(2)?1+rnd(g-1):0;
   const sc=`<div class="grps">${Array.from({length:k},()=>`<span class="grp">${Array.from({length:g},()=>art(o,34)).join("")}</span>`).join("")}${left?`<span class="grp left">${Array.from({length:left},()=>art(o,34)).join("")}</span>`:""}</div>`;
   if(LVL<3||!left)return {key:"gp-"+g+k,scene:sc,q:`Groups of ${g}. How many groups?`,speak:EN(`These are groups of ${g}. How many groups?`),opts:NUM(k,near(k,1,9,3)),grid:"c3",learn:learnEN(null,`${k} groups of ${g} = <b>${k*g}</b> ${o}s`)};
-  return {key:"gpl-"+g+k+left,scene:sc,q:`Groups of ${g}. How many are left over?`,speak:EN(`Groups of ${g}. How many are left over?`),opts:NUM(left,[0,1,2,3,4].filter(x=>x!==left)),grid:"c3",learn:learnEN(null,`${k} groups of ${g}, and <b>${left}</b> left over.`)};}
-function mSkip(){const step=LV(2,pick([2,5]),pick([2,5,10])),start=step*(1+rnd(step===10?5:step===5?10:20)),len=4,arr=Array.from({length:len},(_,i)=>start+i*step).filter(x=>x<=100);
+  return {key:"gpl-"+g+k+left,scene:sc,q:`Groups of ${g}. How many are left over?`,speak:EN(`Groups of ${g}. How many are left over?`),opts:NUM(left,[0,1,2,3,4].filter(x=>x!==left)),grid:"c3",learn:learnEN(null,`${k} groups of ${g}, and <b>${left}</b> left over.`)};}};
+function mSkip(sf){return()=>{const step=sf||LV(2,pick([2,5]),pick([2,5,10])),start=step*(1+rnd(step===10?5:step===5?10:20)),len=4,arr=Array.from({length:len},(_,i)=>start+i*step).filter(x=>x<=100);
   while(arr.length<len)arr.unshift(arr[0]-step);const bi=LVL===1?len-1:rnd(len);
-  return {key:"sk-"+step+arr[0]+bi,prompt:seqRow(arr,bi),q:`Skip counting by ${step}s. Which number is missing?`,speak:EN(`Count in ${step}s. ${arr.map((x,i)=>i===bi?"blank":x).join(", ")}.`),opts:NUM(arr[bi],[arr[bi]+1,arr[bi]-1,arr[bi]+step,arr[bi]-step].filter(x=>x>0)),grid:"c3",learn:learnEN(null,arr.map((x,i)=>i===bi?`<b>${x}</b>`:x).join(", "))};}
+  return {key:"sk-"+step+arr[0]+bi,prompt:seqRow(arr,bi),q:`Skip counting by ${step}s. Which number is missing?`,speak:EN(`Count in ${step}s. ${arr.map((x,i)=>i===bi?"blank":x).join(", ")}.`),opts:NUM(arr[bi],[arr[bi]+1,arr[bi]-1,arr[bi]+step,arr[bi]-step].filter(x=>x>0)),grid:"c3",learn:learnEN(null,arr.map((x,i)=>i===bi?`<b>${x}</b>`:x).join(", "))};}};
 const GOBJ=["apple","banana","ball","kite","fish","flower"];
 function mGraph(){const it=sample(GOBJ,LV(2,3,4)),cnt=it.map(()=>1+rnd(LV(5,6,8)));while(new Set(cnt).size<cnt.length)cnt[rnd(cnt.length)]=1+rnd(LV(5,6,8));
   const sc=`<div class="pgraph">${it.map((o,i)=>`<div class="pgr"><span class="pgl">${art(o,34)}</span>${Array.from({length:cnt[i]},()=>art(o,30)).join("")}</div>`).join("")}</div>`;
@@ -3175,47 +3175,86 @@ function mClock(){const h=1+rnd(12);
   if(LVL===1||rnd(2))return {key:"clk-"+h,prompt:clockSvg(h,150),q:"What time is it?",speak:EN("The long hand is on 12. What time is it?"),opts:wordOpts(`${h} o'clock`,[h%12+1,(h+5)%12+1,(h+9)%12+1].map(x=>`${x} o'clock`)),grid:"c2",learn:learnEN(null,`The short hand is on ${h}. It is <b>${h} o'clock</b>.`)};
   return {key:"clkb-"+h,q:`Find the clock that shows ${h} o'clock.`,speak:EN(`Find the clock that shows ${h} o'clock.`),opts:shuffle([h,h%12+1,(h+5)%12+1].slice(0,N()===4?3:3)).map(x=>({html:clockSvg(x,90),ok:x===h,name:"c"+x})),grid:"c3",learn:learnEN(null,`<b>${h} o'clock</b>`)};}
 
-/* ---------- the Maths section ---------- */
-const MATH_UNITS=[
+/* ---------- added after checking the book index page by page ---------- */
+function mPair(kind){return()=>{const n=LV(2,3,4),sm=["small","short","short"][["big","tall","long"].indexOf(kind)],askBig=rnd(2),word=askBig?kind:sm;
+  const o=kind==="big"?next1("pb",SIZEOBJ):kind==="tall"?next1("pt",TALLOBJ):null,cols=sample(COLS,4);
+  const draw=(isBig,i)=>kind==="big"?art(o,isBig?96:44):kind==="tall"?towerSvg(o,isBig?6:0):pencilSvg(isBig?80:18,cols[i]);
+  const oddBig=askBig?true:false,items=Array.from({length:n},(_,i)=>i===0?oddBig:!oddBig);
+  return {key:"pr-"+kind+(o||"")+askBig+n,q:`Which one is ${word.toUpperCase()}?`,speak:EN(`Which one is ${word}?`),
+    opts:shuffle(items.map((b,i)=>({html:draw(b,i),ok:i===0,name:kind+i}))),grid:kind==="long"?"c1":n===4?"c2":"c3",learn:learnEN(o,`This one is <b>${word}</b>.`)};};}
+function mRead(lo,hi){return()=>{const n=lo+rnd(hi-lo+1),rev=(n%10)*10+Math.floor(n/10);
+  if(LVL===3)return {key:"rd3-"+n,prompt:big(n),q:"Read the number. What is its name?",speak:EN("Read the number aloud. What is its name?"),opts:wordOpts(NW(n),[NW(n+1>100?n-2:n+1),NW(rev>=1&&rev<=100&&rev!==n?rev:n+10>100?n-10:n+10),NW(n-1<1?n+2:n-1)]),grid:"c1",learn:learnEN(null,`${n} is <b>${NW(n)}</b>.`)};
+  const w=LVL===1?[n+10,n-10,n+1]:[rev,n+1,n-1,n+10];
+  return {key:"rd-"+n,q:"Listen. Tap the number you hear.",speak:EN(`Tap ${n}.`),opts:NUM(n,w.filter(x=>x>=1&&x<=100&&x!==n)),grid:"c3",learn:learnEN(null,`This is <b>${n}</b>, ${NW(n)}.`)};};}
+function mWord(op){return()=>{const hi=LV(5,9,10),h=pick(HEROES),o=pick(CNTOBJ);
+  if(op==="+"){const a=1+rnd(hi-1),b=1+rnd(Math.max(1,hi-a)),s=a+b,q=pick([`${h} has ${a} ${o}s. ${h} gets ${b} more. How many ${o}s now?`,`There are ${a} ${o}s on the table. Mum puts ${b} more. How many ${o}s in all?`]);
+    return {key:"wpa-"+a+b+o,scene:LVL===1?`<div class="mixrow">${cntRow(o,a,"sm")}<b>+</b>${cntRow(o,b,"sm")}</div>`:"",q,speak:EN(q),opts:NUM(s,near(s,1,20,3)),grid:"c3",learn:learnEN(null,`${a} + ${b} = <b>${s}</b>`)};}
+  const a=2+rnd(hi-1),b=1+rnd(a-1),d=a-b,q=pick([`${h} has ${a} ${o}s. ${h} gives away ${b}. How many are left?`,`${a} ${o}s are in a basket. ${b} fall out. How many are still in the basket?`]);
+  const pics=Array.from({length:a},(_,i)=>`<span class="${i>=a-b?"crossed":""}">${art(o,40)}</span>`).join("");
+  return {key:"wps-"+a+b+o,scene:LVL===1?`<div class="cnt">${pics}</div>`:"",q,speak:EN(q),opts:NUM(d,near(d,0,20,3)),grid:"c3",learn:learnEN(null,`${a} − ${b} = <b>${d}</b>`)};};}
+function mRecap(u){return()=>{const MS=SUBJECTS.find(s=>s.id==="m"),pool=MS.units.filter(x=>x.bookUnit===u&&!x.trace&&!x.recap);let q=null,g=0;
+  while(!q&&g<20){g++;try{q=pick(pool).gen();}catch(e){q=null;}}if(q)q.key="rc"+u+"-"+(q.key||q.q);return q;};}
+const WRITE=(id,t,ref,from,to,unit)=>({group:null,id,t,ref,unit,write:[from,to]});
+const MATH_LIST=[
   ["Pre-Math","sort","Sorting","Pages 2–3",mSort,"I"],
-  ["Pre-Math","bigsmall","Big, Bigger, Biggest","Pages 4–6",mBigSmall,"I"],
-  ["Pre-Math","tall","Tall, Taller, Tallest","Pages 7–9",mTall,"II"],
-  ["Pre-Math","long","Long, Longer, Longest","Pages 10–12",mLong,"III"],
+  ["Pre-Math","bigsmall1","Big and Small","Page 4",mPair("big"),"I"],
+  ["Pre-Math","bigsmall","Big, Bigger, Biggest","Pages 5–6",mBigSmall,"I"],
+  ["Pre-Math","tallshort","Tall and Short","Page 7",mPair("tall"),"II"],
+  ["Pre-Math","tall","Tall, Taller, Tallest","Pages 8–9",mTall,"II"],
+  ["Pre-Math","longshort","Long and Short","Page 10",mPair("long"),"III"],
+  ["Pre-Math","long","Long, Longer, Longest","Pages 11–12",mLong,"III"],
   ["Pre-Math","leftright","Left and Right","Pages 13–16",mLeftRight,"IV"],
-  ["Patterns, Colours and Shapes","pattern","Patterns","Pages 17–20",mPattern,"I"],
-  ["Patterns, Colours and Shapes","colours","Secondary Colours","Pages 21–22",mColours,"I"],
-  ["Patterns, Colours and Shapes","shape2d","2D Shapes","Pages 23–32",m2D,"I"],
-  ["Patterns, Colours and Shapes","shape3d","3D Shapes: Sphere, Cube, Cylinder, Cone","Pages 23–32",m3D,"II"],
-  ["Numbers 1 to 20","count20","Count 1 to 20","Page 33",mCount,"I"],
-  ["Numbers 1 to 20","names20","Number Names 1 to 20","Pages 35–36",mNames(1,20),"I"],
-  ["Numbers 1 to 20","back20","Backward Counting 20 to 1","Page 37",mBack(20),"I"],
-  ["Numbers 1 to 50","seq50","Missing Numbers 1 to 50","Pages 38–40",mMissing(1,50),"II"],
+  ["Pattern, Colours and Shapes","pattern","Patterns","Pages 17–20",mPattern,"I"],
+  ["Pattern, Colours and Shapes","colours","Secondary Colours","Pages 21–22",mColours,"I"],
+  ["Pattern, Colours and Shapes","shape2d","2D Shapes and Oval","Pages 23–32",m2D,"I"],
+  ["Pattern, Colours and Shapes","shape3d","3D Shapes: Sphere, Cube, Cylinder, Cone","Pages 23–32",m3D,"II"],
+  ["Number Concept 1 to 20","count20","Count and Circle 1 to 20","Page 33",mCount,"I"],
+  ["Number Concept 1 to 20","write20","Writing 1 to 20","Page 34",[1,20],"I"],
+  ["Number Concept 1 to 20","names20","Number Names 1 to 20","Pages 35–36",mNames(1,20),"I"],
+  ["Number Concept 1 to 20","back20","Backward Counting 20 to 1","Page 37",mBack(20),"I"],
+  ["Numbers 1 to 50","write50","Writing 1 to 50","Page 38",[1,50],"II"],
+  ["Numbers 1 to 50","seq50","Sequencing Numbers 1 to 50","Page 39",mSeq(1,50),"II"],
+  ["Numbers 1 to 50","miss50","Missing Numbers 1 to 50","Page 40",mMissing(1,50),"II"],
   ["Numbers 1 to 50","big50","Biggest and Smallest 1 to 50","Page 41",mBigSmallN(1,50),"II"],
-  ["Numbers 1 to 50","gtlt50","Greater, Less, Equal 1 to 50","Pages 42–46",mGtLt(1,50),"II"],
-  ["Numbers 1 to 50","order50","Increasing and Decreasing Order 1 to 50","Pages 47–50",mOrder(1,50),"II"],
+  ["Numbers 1 to 50","gtlt50","Greater than, Less than, Equal to (1 to 50)","Pages 42–46",mGtLt(1,50),"II"],
+  ["Numbers 1 to 50","inc50","Increasing Order 1 to 50","Pages 47–48",mOrder(1,50,"inc"),"II"],
+  ["Numbers 1 to 50","dec50","Decreasing Order 1 to 50","Pages 49–50",mOrder(1,50,"dec"),"II"],
   ["Numbers 1 to 50","back50","Backward Counting 50 to 1","Page 51",mBack(50),"II"],
   ["Numbers 1 to 50","tens50","Tens and Ones 1 to 50","Page 52",mTens(10,50),"II"],
   ["Numbers 1 to 50","names50","Number Names 21 to 50","Pages 53–57",mNames(21,50),"II"],
-  ["Numbers 51 to 100","bab100","Before, After and Between","Pages 58–68",mSeq(1,100),"III"],
-  ["Numbers 51 to 100","miss100","Missing Numbers 1 to 100","Page 71",mMissing(51,100),"IV"],
-  ["Numbers 51 to 100","big100","Biggest and Smallest 1 to 100","Page 72",mBigSmallN(1,100),"IV"],
-  ["Numbers 51 to 100","gtlt100","Greater, Less, Equal 1 to 100","Pages 73–75",mGtLt(1,100),"V"],
-  ["Numbers 51 to 100","order100","Increasing and Decreasing Order 1 to 100","Pages 76–79",mOrder(1,100),"V"],
-  ["Numbers 51 to 100","tens100","Tens and Ones 1 to 100","Pages 80–83",mTens(10,99),"IV"],
-  ["Counting Fun","ordinal","Ordinal Numbers 1 to 10","Pages 84–89",mOrdinal,"V"],
-  ["Counting Fun","group","Grouping in 2s and 5s","Pages 90, 94",mGroup,"III"],
-  ["Counting Fun","skip","Skip Counting by 2s, 5s, 10s","Pages 91–99",mSkip,"III"],
-  ["Counting Fun","graph","Picture Graph","Pages 100–102",mGraph,"III"],
-  ["Adding and Taking Away","add","Addition","Pages 103–113",mAdd,"V"],
-  ["Adding and Taking Away","sub","Subtraction","Pages 114–124",mSub,"VI"],
-  ["Calendar and Time","days","Days of the Week","Pages 125–127",mDays,"VI"],
-  ["Calendar and Time","months","Months of the Year","Pages 128–130",mMonths,"VI"],
-  ["Calendar and Time","clock","Clock: O'clock","Pages 131–133",mClock,"VI"]];
-const MART={sort:"star",bigsmall:"elephant",tall:"tree",long:"pen",leftright:"hand",pattern:"flower",colours:"rainbow",shape2d:"kite",shape3d:"ball",count20:"apple",names20:"book",back20:"rocket",seq50:"ladder",big50:"elephant",gtlt50:"fish",order50:"ladder",back50:"rocket",tens50:"pen",names50:"book",bab100:"train",miss100:"ladder",big100:"lion",gtlt100:"fish",order100:"train",tens100:"pen",ordinal:"flag",group:"eggs",skip:"frog",graph:"banana",add:"apple",sub:"cake",days:"calendar",months:"calendar",clock:"clock"};
+  ["Numbers 51 to 100","seq100","Sequencing 51 to 100: Before, After, Between","Pages 58–68",mSeq(51,100),"III"],
+  ["Numbers 1 to 100","write100","Writing 1 to 100","Pages 69–70",[1,100],"IV"],
+  ["Numbers 1 to 100","read100","Read Aloud 1 to 100","Annual planner",mRead(1,100),"IV"],
+  ["Numbers 1 to 100","miss100","Missing Numbers 1 to 100","Page 71",mMissing(1,100),"IV"],
+  ["Numbers 1 to 100","big100","Biggest and Smallest 1 to 100","Page 72",mBigSmallN(1,100),"IV"],
+  ["Numbers 1 to 100","bab100","Before, After and Between 1 to 100","Pages 73–74",mSeq(1,100),"IV"],
+  ["Numbers 1 to 100","gtlt100","Greater than, Less than, Equal to (1 to 100)","Page 75",mGtLt(1,100),"V"],
+  ["Numbers 1 to 100","inc100","Increasing Order 1 to 100","Pages 76–77",mOrder(1,100,"inc"),"V"],
+  ["Numbers 1 to 100","dec100","Decreasing Order 1 to 100","Pages 78–79",mOrder(1,100,"dec"),"V"],
+  ["Numbers 1 to 100","tens100","Tens and Ones 1 to 100","Pages 80–83",mTens(10,99),"IV"],
+  ["Relative Position","ordinal","Ordinal Numbers 1 to 10","Pages 84–89",mOrdinal,"V"],
+  ["Number Concept: Groups and Skip Counting","group2","Grouping in 2s","Page 90",mGroup(2),"III"],
+  ["Number Concept: Groups and Skip Counting","skip2","Skip Counting by 2s","Pages 91–93",mSkip(2),"III"],
+  ["Number Concept: Groups and Skip Counting","group5","Grouping in 5s","Page 94",mGroup(5),"IV"],
+  ["Number Concept: Groups and Skip Counting","skip5","Skip Counting by 5s","Pages 95–96",mSkip(5),"IV"],
+  ["Number Concept: Groups and Skip Counting","skip10","Skip Counting by 10s","Pages 97–98",mSkip(10),"V"],
+  ["Number Concept: Groups and Skip Counting","skip","Recap: Skip Counting by 2s, 5s, 10s","Page 99",mSkip(),"V"],
+  ["Data Handling","graph","Picture Graph","Pages 100–102",mGraph,"III"],
+  ["Number Operations","add","Addition","Pages 103–113",mAdd,"V"],
+  ["Number Operations","sub","Subtraction","Pages 114–124",mSub,"VI"],
+  ["Number Operations","addword","Addition Word Problems","Annual planner, Unit VI",mWord("+"),"VI"],
+  ["Number Operations","subword","Subtraction Word Problems","Annual planner, Unit VI",mWord("-"),"VI"],
+  ["Calendar Concepts","days","Days of the Week","Pages 125–127",mDays,"VI"],
+  ["Calendar Concepts","months","Months of the Year","Pages 128–130",mMonths,"VI"],
+  ["Time","clock","Clock: O'clock","Pages 131–133",mClock,"VI"]];
+const MART={bigsmall1:"elephant",tallshort:"tree",longshort:"pen",write20:"pen",write50:"pen",write100:"pen",seq50:"ladder",miss50:"ladder",inc50:"ladder",dec50:"ladder",seq100:"train",read100:"ear",inc100:"train",dec100:"train",group2:"eggs",skip2:"frog",group5:"hand",skip5:"hand",skip10:"hand",addword:"apple",subword:"cake",sort:"star",bigsmall:"elephant",tall:"tree",long:"pen",leftright:"hand",pattern:"flower",colours:"rainbow",shape2d:"kite",shape3d:"ball",count20:"apple",names20:"book",back20:"rocket",seq50:"ladder",big50:"elephant",gtlt50:"fish",order50:"ladder",back50:"rocket",tens50:"pen",names50:"book",bab100:"train",miss100:"ladder",big100:"lion",gtlt100:"fish",order100:"train",tens100:"pen",ordinal:"flag",group:"eggs",skip:"frog",graph:"banana",add:"apple",sub:"cake",days:"calendar",months:"calendar",clock:"clock"};
 (function addMaths(){
-  const at=Math.max(0,SUBJECTS.findIndex(s=>s.id==="ga"))+1;
-  SUBJECTS.splice(at,0,{id:"m",name:"Maths",lang:"en",color:"#1c7ed6",art:"six",book:"Numeracy Skill Book · Level IV · same order as the book",
-    units:MATH_UNITS.map(([g,id,t,ref,gen,unit])=>({group:g,id,t,ref:`${ref} · Unit ${unit}`,art:MART[id]||"six",gen,bookUnit:unit}))});
+  const at=Math.max(0,SUBJECTS.findIndex(s=>s.id==="ga"))+1,range=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i));
+  const units=MATH_LIST.map(([g,id,t,ref,gen,unit])=>{const u={group:g,id,t,ref:`${ref} · Unit ${unit}`,art:MART[id]||"six",bookUnit:unit};
+    if(Array.isArray(gen)){u.trace="en";u.numbers=true;u.pickFrom=range(gen[0],gen[1]);u.pickN=6;Object.defineProperty(u,"letters",{get(){return sample(u.pickFrom,u.pickN);},configurable:true});}
+    else u.gen=gen;return u;});
+  ["I","II","III","IV","V","VI"].forEach(r=>units.push({group:"Recap: one for each book unit",id:"recap"+r,t:`Unit ${r} Recap`,ref:"Mixed questions from this unit",art:"star",bookUnit:r,recap:true,gen:mRecap(r)}));
+  SUBJECTS.splice(at,0,{id:"m",name:"Maths",lang:"en",color:"#1c7ed6",art:"six",book:"Numeracy Skill Book · Level IV · same order as the book index",units});
 })();
 
 /* ---------- month path ---------- */
@@ -3443,6 +3482,63 @@ function songQ(ta){
     {id:"tsongs",t:"தமிழ்ப் பாடல்கள்",art:"bell",ref:"நம் பாடல்கள்",gen:()=>songQ(true)});
   /* festivals in the month path */
   [[0,"leaders"],[7,"leaders"],[9,"leaders"],[10,"leaders"],[0,"states"],[7,"songs"]].forEach(([m,u])=>{if(MPLAN[m])MPLAN[m][3].push(["w",u]);});
+})();
+
+/* =====================================================================
+   v5.5 — Tamil lessons added after checking the Tamil book pages again:
+   the words on pages 2–3 and 12–13, the uyirmei words on pages 36–37 for
+   every consonant, more mei words, and letter order.
+   ===================================================================== */
+const TG=w=>{const out=[];for(const ch of w){if(/[\u0BBE-\u0BCD\u0BD7]/.test(ch)&&out.length)out[out.length-1]+=ch;else out.push(ch);}return out;};
+const hasG=(w,g)=>TG(w).includes(g);
+/* pages 2–3 and the left column of pages 12–13 */
+const UYWORDS=[["அ",["அணில்","அம்மா","அப்பா","அண்ணன்","அன்பு"]],["ஆ",["ஆடு","ஆசான்","ஆலயம்","ஆடை"]],["இ",["இலை","இனிப்பு","இந்தியா","இருவர்","இயற்கை"]],
+ ["ஈ",["ஈ","ஈட்டி","ஈசன்","ஈகை"]],["உ",["உரல்","உலகம்","உழவன்","உடுக்கை","உணவு"]],["ஊ",["ஊதல்","ஊஞ்சல்","ஊசி","ஊர்தி","ஊடல்"]],
+ ["எ",["எறும்பு","எலி","எழுதுகோல்","எலும்பு","எதிர்ப்பு"]],["ஏ",["ஏணி","ஏற்றம்","ஏடு","ஏழு","ஏகலைவன்"]],["ஐ",["ஐதீகம்"]],["ஒ",["ஒற்றன்"]],["ஓ",["ஓங்காரம்"]],["ஔ",["ஔடதம்"]]];
+const UYW=UYWORDS.flatMap(([l,ws])=>ws.map(w=>[l,w]));
+function tUyWords(){
+  const [l,w]=next1("uyw",UYW);
+  if(LVL<3)return {key:"uyw-"+w,prompt:`<div class="bigletter tword">${w}</div>`,q:"இந்தச் சொல் எந்த உயிர் எழுத்தில் தொடங்குகிறது?",speak:TA(`${w}. இந்தச் சொல் எந்த எழுத்தில் தொடங்குகிறது?`),
+    opts:txtOpts(l,UY.filter(x=>x!==l),LVL===1?3:4,"tl"),grid:LVL===1?"c3":"c2",learn:learnTA(null,`<b>${w}</b>: ${l}`,w)};
+  const wr=sample(UYW.filter(x=>x[0]!==l).map(x=>x[1]),3);
+  return {key:"uyw3-"+w,prompt:`<div class="bigletter tword">${l}</div>`,q:`'${l}' எழுத்தில் தொடங்கும் சொல் எது?`,speak:TA(`${l}. இந்த எழுத்தில் தொடங்கும் சொல் எது?`),
+    opts:fixed(shuffle([w].concat(wr)),w,"tl tw",T),grid:"c2",learn:learnTA(null,`<b>${w}</b>`,w)};}
+
+/* pages 36–37: one word for each uyirmei letter, rows அ ஆ இ ஈ and the start of உ */
+const UMROW=[["க","கண்கள்"],["ங","இங்ஙனம்"],["ச","சதுரம்"],["ஞ","கவிஞன்"],["ட","டமாரம்"],["ண","வண்ணம்"],["த","தந்தி"],["ந","நந்தி"],["ப","பட்டம்"],["ம","மரம்"],["ய","அவயம்"],["ர","ரம்பம்"],["ல","லட்டு"],["வ","வட்டம்"],["ழ","அழகு"],["ள","குளம்"],["ற","அறம்"],["ன","ஞானம்"],
+ ["கா","காந்தி"],["சா","சால்வை"],["ஞா","ஞானம்"],["டா","காட்டான்"],["ணா","அண்ணா"],["தா","தாத்தா"],["நா","நாகம்"],["பா","பாட்டி"],["மா","மாமி"],["யா","யானை"],["ரா","ராகம்"],["லா","லாபம்"],["வா","வாழ்க்கை"],["ழா","ஆழாக்கு"],["ளா","வெள்ளாடை"],["றா","சுறா"],["னா","மைனா"],
+ ["கி","கிழக்கு"],["சி","சித்திரம்"],["டி","கடிகாரம்"],["ணி","வாணி"],["தி","திங்கள்"],["நி","நிமிடம்"],["பி","பிரம்பு"],["மி","மிதிவண்டி"],["யி","ஆயிரம்"],["ரி","அரிசி"],["லி","பல்லி"],["வி","விழுது"],["ழி","அகழி"],["ளி","பள்ளி"],["றி","அறிவு"],["னி","கனி"],
+ ["கீ","கீரி"],["சீ","சீரகம்"],["டீ","டீ"],["ணீ","தண்ணீர்"],["தீ","தீர்ப்பு"],["நீ","நீதி"],["பீ","பீமன்"],["மீ","மீன்"],["ரீ","ரீங்காரம்"],["லீ","லீலை"],["வீ","வீணை"],["கு","குண்டு"],["சு","சுவடி"]];
+function tUmFind(){
+  const [g,w]=next1("umf",UMROW),n=LVL===1?3:4;
+  if(LVL===2){const parts=TG(w),i=parts.indexOf(g),base=g[0],row=[base].concat(["ா","ி","ீ","ு"].map(s=>base+s)).filter(x=>x!==g);
+    return {key:"umf2-"+g,word:parts.map((x,k)=>k===i?`<span class="blank">?</span>`:`<span>${x}</span>`).join(""),tamil:true,q:"விடுபட்ட உயிர்மெய் எழுத்து எது?",speak:TA("விடுபட்ட எழுத்து எது?"),
+      opts:txtOpts(g,row,3,"tl"),grid:"c3",learn:learnTA(null,`<b>${w}</b>`,w)};}
+  const wr=sample(UMROW.map(x=>x[1]).filter(x=>!hasG(x,g)),n-1);
+  return {key:"umf-"+g,prompt:`<div class="bigletter tword">${g}</div>`,q:`'${g}' உள்ள சொல் எது?`,speak:TA(`${g}. இந்த எழுத்து உள்ள சொல் எது?`),
+    opts:fixed(shuffle([w].concat(wr)),w,"tl tw",T),grid:n===4?"c2":"c3",learn:learnTA(null,`<b>${w}</b>: ${g}`,w)};}
+
+/* letter order: உயிர், மெய், ஆய்தம், and a row of uyirmei */
+function tOrder(){
+  const k=LVL===1?"uy":LVL===2?pick(["mei","uy","aytham"]):pick(["mei","row","uy"]);
+  if(k==="aytham")return {key:"ay-"+rnd(9),prompt:`<div class="bigletter tword">அ ஆ இ … ஔ ?</div>`,q:"ஆய்த எழுத்து எது?",speak:TA("ஆய்த எழுத்து எது?"),opts:fixed(shuffle(["ஃ","ஔ","ஐ"]),"ஃ","tl",T),grid:"c3",learn:learnTA(null,"ஆய்த எழுத்து <b>ஃ</b>. எஃகு என்ற சொல்லில் உள்ளது.","ஃ. ஆய்த எழுத்து.")};
+  const list=k==="uy"?UY:k==="mei"?MEIL:(()=>{const b=pick(MEIB);return ["","ா","ி","ீ","ு","ூ"].map(s=>b+s);})();
+  const len=LVL===1?3:4,s=rnd(list.length-len+1),seq=list.slice(s,s+len),bi=LVL===1?len-1:rnd(len),ans=seq[bi];
+  const wr=sample(list.filter(x=>x!==ans),2);
+  return {key:"tord-"+k+s+bi,word:seq.map((x,i)=>i===bi?`<span class="blank">?</span>`:`<span>${x}</span>`).join(""),tamil:true,
+    q:k==="uy"?"உயிர் எழுத்து வரிசையில் விடுபட்டது எது?":k==="mei"?"மெய் எழுத்து வரிசையில் விடுபட்டது எது?":"வரிசையில் விடுபட்ட எழுத்து எது?",
+    speak:TA("வரிசையில் விடுபட்ட எழுத்து எது?"),opts:txtOpts(ans,wr,3,"tl"),grid:"c3",learn:learnTA(null,`<b>${seq.join(" ")}</b>`,seq.join(", "))};}
+
+/* mei words for க் ங் ச் ஞ் ட் ண் (common words; the book's pages 4–5 were not in the photos) */
+MEIW.push(["கொ","க்","கு",null],["ம","க்","கள்",null],["ச","ங்","கு",null],["ப","ங்","கு",null],["பூ","ச்","சி",null],["மி","ச்","சம்",null],
+  ["ப","ஞ்","சு",null],["இ","ஞ்","சி",null],["ல","ட்","டு",null],["த","ட்","டு",null],["க","ண்","",null],["ம","ண்","",null],["வ","ண்","டு",null]);
+
+(function addTamil55(){const T5=SUBJECTS.find(s=>s.id==="ta");if(!T5)return;
+  const at=T5.units.findIndex(u=>u.id==="uyirnew")+1||T5.units.length;
+  T5.units.splice(at,0,{id:"uywords",t:"உயிர் எழுத்துச் சொற்கள்",art:"squirrel",ref:"பக்கம் 2–3, 12–13",gen:tUyWords},
+    {id:"order",t:"எழுத்து வரிசை",art:"ladder",ref:"உயிர், மெய், ஆய்தம்",gen:tOrder});
+  const at2=T5.units.findIndex(u=>u.id==="words")+1||T5.units.length;
+  T5.units.splice(at2,0,{id:"umfind",t:"உயிர்மெய் எழுத்து தேடு (க முதல் ன வரை)",art:"kite",ref:"பக்கம் 36–37",gen:tUmFind});
 })();
 
 /* ===================== v5.2 =====================
