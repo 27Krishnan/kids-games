@@ -3026,9 +3026,11 @@ function shadowQ(){const it=next1("shad",SHAD),n=LVL===1?1:LVL===2?2:3,wr=sample
   if(LVL<3)return {key:"shad-"+it,nogame:true,art:it,q:`Which shadow belongs to the ${it}?`,speak:EN(`Which shadow belongs to the ${it}?`),
     opts:shuffle([it].concat(wr)).map(x=>({html:shad(x),ok:x===it,name:x})),grid:n===1?"c2":"c3",learn:learnEN(it,`That is the <b>${it}</b>'s shadow.`)};
   return {key:"shad3-"+it,nogame:true,prompt:`<div class="bigshadow">${art(it,150).replace('class="art','class="art shadowart')}</div>`,q:"Whose shadow is this?",speak:EN("Whose shadow is this?"),
-    opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",learn:learnEN(it,`It is the <b>${it}</b>'s shadow.`)};}
+    opts:picOpt([it].concat(wr),it,x=>niceName(x)),grid:"c2",learn:learnEN(it,`It is the <b>${it}</b>'s shadow.`)};}
 
 /* ---------- 4. shop game ---------- */
+const NICE={toycar:"Toy car",icecream:"Ice cream",tshirt:"T-shirt",fireengine:"Fire engine",giftbox:"Gift box"};
+const niceName=x=>NICE[x]||cap(x);
 const SHOP={eat:["banana","apple","cake","milk","roti","rice","carrot","icecream"],wear:["hat","tshirt","sweater","raincoat","tie","coat"],play:["ball","kite","teddy","toycar"],school:["book","pen"]};
 Object.keys(SHOP).forEach(k=>SHOP[k]=SHOP[k].filter(x=>D[x]));
 const SHOPALL=[].concat(...Object.values(SHOP));
@@ -3036,10 +3038,10 @@ const nameOf=x=>({icecream:"an ice cream",tshirt:"a T-shirt",toycar:"a toy car",
 function shopQ(){
   if(LVL<3){const it=next1("shop",SHOPALL),wr=sample(SHOPALL.filter(x=>x!==it),LVL===1?2:3);
     return {key:"shop-"+it,mode:"basket",q:`A customer says: "Give me ${nameOf(it)}, please."`,speak:EN(`Give me ${nameOf(it)}, please.`),
-      opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",learn:learnEN(it,`Here is ${nameOf(it)}. Thank you!`)};}
+      opts:picOpt([it].concat(wr),it,x=>niceName(x)),grid:"c2",learn:learnEN(it,`Here is ${nameOf(it)}. Thank you!`)};}
   const cat=pick(["eat","wear","play"]),it=next1("shop3"+cat,SHOP[cat]),wr=sample(SHOPALL.filter(x=>!SHOP[cat].includes(x)),3);
   const what={eat:"something to eat",wear:"something to wear",play:"something to play with"}[cat];
-  return {key:"shop3-"+it,mode:"basket",q:`A customer says: "Give me ${what}, please."`,speak:EN(`Give me ${what}, please.`),opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",
+  return {key:"shop3-"+it,mode:"basket",q:`A customer says: "Give me ${what}, please."`,speak:EN(`Give me ${what}, please.`),opts:picOpt([it].concat(wr),it,x=>niceName(x)),grid:"c2",
     learn:learnEN(it,`Here is ${nameOf(it)}. You can ${cat==="play"?"play with":cat} it.`)};}
 
 /* ---------- 5. About me (names stay on this device) ---------- */
