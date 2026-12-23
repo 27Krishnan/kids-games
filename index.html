@@ -640,6 +640,22 @@ svg.tens{max-width:100%}
 .mpchip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px 10px 6px 6px;font-weight:800;font-size:13px;max-width:200px;text-align:left;border-left:5px solid var(--c)}
 .mpchip span{line-height:1.15}
 
+/* v5.4 leaders, flags, songs */
+.lph{display:inline-flex;position:relative;width:96px;height:118px;border-radius:14px;overflow:hidden;background:#eef0f6;box-shadow:0 2px 0 #0002;align-items:center;justify-content:center}
+.lph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.15)}
+.lph .lphx{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:28px;color:#5a5f7a}
+.lph.big{width:170px;height:210px}
+.lphoto,.flagbox{display:flex;justify-content:center;margin:6px 0}
+.opt.photo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px}
+.opt.photo .lbl{font-size:14px;font-weight:700}
+.flag{border-radius:6px;box-shadow:0 2px 6px #0002}
+.lcard{display:flex;gap:14px;align-items:center;text-align:left;flex-wrap:wrap;justify-content:center}
+.lcard .lph.big{width:120px;height:150px}
+.credit{display:block;margin-top:6px;font-size:11px;color:#7a7f99;font-weight:500}
+.song{font-size:clamp(18px,3vh,24px);line-height:1.6;font-weight:700;background:#fff8e6;border-radius:18px;padding:12px 18px;display:inline-block;text-align:left}
+.song .blank{display:inline-block;min-width:60px;border-bottom:3px solid #f08c00;color:transparent}
+@media (max-width:700px){.lph{width:78px;height:96px}.lph.big{width:140px;height:172px}.song{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -2429,7 +2445,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.3 · 23 Dec 2026";
+const VERSION="v5.4 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -3230,6 +3246,205 @@ function monthPath(){const m=new Date().getMonth(),plan=MPLAN[m],u=bookUnitNow()
 function openFromLink(){try{const g=new URLSearchParams(location.search).get("go");if(!g)return;const [sid,uid]=g.split(".");
   const s=SUBJECTS.find(z=>z.id===sid);if(!s)return;store.tab=s.id;save();if(!uid){home();return;}const u=s.units.find(z=>z.id===uid);if(u&&!unitLocked(s,u))setTimeout(()=>levelPick(s,u),300);}catch(e){}}
 
+/* =====================================================================
+   v5.4 — India & the World: leaders with real photos, Tamil Nadu districts,
+   India's states and capitals, countries and flags, our own songs.
+   Photos: Wikimedia Commons, public domain or Government Open Data Licence India.
+   District list: Tamil Nadu Lok Bhavan list of 38 districts.
+   States and capitals: 28 states and 8 union territories (Sri Vijaya Puram is the
+   new name of Port Blair, Ministry of Home Affairs, 2024).
+   ===================================================================== */
+const WM="https://thumb.wikimedia.org/wikipedia/commons/thumb/",WU="https://upload.wikimedia.org/wikipedia/commons/";
+/* [id, English name, Tamil name, photo, credit, English fact (question form), English fact (answer), Tamil question, Tamil answer] */
+const LEADERS=[
+ ["gandhi","Mahatma Gandhi","காந்தியடிகள்",WM+"7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/330px-Mahatma-Gandhi%2C_studio%2C_1931.jpg","Elliott & Fry, 1931 · public domain",
+  "Who is called the Father of the Nation?","Mahatma Gandhi is called the Father of the Nation. His birthday, 2 October, is Gandhi Jayanthi.","தேசத் தந்தை என்று அழைக்கப்படுபவர் யார்?","காந்தியடிகள் தேசத் தந்தை. அக்டோபர் 2 காந்தி ஜெயந்தி."],
+ ["nehru","Jawaharlal Nehru","ஜவஹர்லால் நேரு",WU+"5/55/Jawaharlal_Nehru_1946.jpg","1946 · public domain",
+  "Whose birthday is Children's Day?","Jawaharlal Nehru was India's first Prime Minister. Children's Day, 14 November, is his birthday.","குழந்தைகள் தினம் யாருடைய பிறந்த நாள்?","நேரு இந்தியாவின் முதல் பிரதமர். நவம்பர் 14 குழந்தைகள் தினம்."],
+ ["bose","Netaji Subhas Chandra Bose","நேதாஜி சுபாஷ் சந்திர போஸ்",WU+"9/92/Subhas_Chandra_Bose.jpg","1940 · public domain",
+  "Who led the Indian National Army?","Netaji Subhas Chandra Bose led the Indian National Army.","இந்திய தேசிய ராணுவத்தை வழிநடத்தியவர் யார்?","நேதாஜி இந்திய தேசிய ராணுவத்தை வழிநடத்தினார்."],
+ ["patel","Sardar Vallabhbhai Patel","சர்தார் வல்லபாய் படேல்",WM+"f/f2/Sardar_patel_%28cropped%29.jpg/330px-Sardar_patel_%28cropped%29.jpg","public domain",
+  "Who is called the Iron Man of India?","Sardar Vallabhbhai Patel is called the Iron Man of India.","இந்தியாவின் இரும்பு மனிதர் யார்?","சர்தார் படேல் இந்தியாவின் இரும்பு மனிதர்."],
+ ["ambedkar","B. R. Ambedkar","அம்பேத்கர்",WM+"8/8a/Dr._Ambedkar_1.jpg/330px-Dr._Ambedkar_1.jpg","public domain",
+  "Who led the making of India's Constitution?","Dr. B. R. Ambedkar led the making of the Constitution of India.","இந்திய அரசியலமைப்பை உருவாக்கியதில் முதன்மையானவர் யார்?","அம்பேத்கர் இந்திய அரசியலமைப்பை உருவாக்கினார்."],
+ ["bhagat","Bhagat Singh","பகத் சிங்",WM+"5/54/Bhagat_Singh_1929.jpg/330px-Bhagat_Singh_1929.jpg","1929 · public domain",
+  "Which young hero fought bravely for India's freedom?","Bhagat Singh was a brave young freedom fighter.","சுதந்திரத்துக்காகப் போராடிய இளம் வீரர் யார்?","பகத் சிங் ஒரு இளம் சுதந்திரப் போராட்ட வீரர்."],
+ ["bharathi","Subramania Bharati","பாரதியார்",WM+"e/e8/Subramanya_Bharathi.jpg/330px-Subramanya_Bharathi.jpg","public domain",
+  "Which great Tamil poet is called Mahakavi?","Subramania Bharati, Bharathiyar, is the great Tamil poet called Mahakavi.","மகாகவி என்று அழைக்கப்படுபவர் யார்?","பாரதியார் மகாகவி."],
+ ["kamaraj","K. Kamaraj","காமராஜர்",WU+"6/6a/K_Kamaraj_1976_stamp_of_India_%28cropped%29.jpg","India Post stamp, 1976 · Government of India, GODL-India",
+  "Who brought free noon meals to schools in Tamil Nadu?","K. Kamaraj brought noon meals to schools so that every child could study.","பள்ளிகளில் மதிய உணவுத் திட்டம் கொண்டு வந்தவர் யார்?","காமராஜர் பள்ளிகளில் மதிய உணவு கொடுத்தார்."],
+ ["voc","V. O. Chidambaram Pillai","வ.உ.சிதம்பரனார்",WM+"c/c0/V._O._Chidambaram_Pillai.jpg/330px-V._O._Chidambaram_Pillai.jpg","public domain",
+  "Who is called Kappalottiya Tamizhan, the Tamil who sailed ships?","V. O. Chidambaram Pillai ran Indian ships. He is Kappalottiya Tamizhan.","கப்பலோட்டிய தமிழன் யார்?","வ.உ.சிதம்பரனார் கப்பலோட்டிய தமிழன்."],
+ ["kalam","A. P. J. Abdul Kalam","அப்துல் கலாம்",WM+"6/6e/A._P._J._Abdul_Kalam.jpg/330px-A._P._J._Abdul_Kalam.jpg","Government of India, GODL-India",
+  "Which President of India is called the Missile Man?","Dr. A. P. J. Abdul Kalam was President of India and is called the Missile Man.","ஏவுகணை நாயகன் என்று அழைக்கப்படும் குடியரசுத் தலைவர் யார்?","அப்துல் கலாம் ஏவுகணை நாயகன்."]];
+const LEADER_PHOTOS=LEADERS.map(l=>l[3]);
+function lphoto(l,cls){const ini=l[1].split(" ").filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join("").slice(0,3);
+  return `<span class="lph ${cls||""}"><img src="${l[3]}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><i class="lphx">${ini}</i></span>`;}
+const credit=l=>`<small class="credit">Photo: ${l[4]} · Wikimedia Commons</small>`;
+function leaderQ(ta){
+  const l=next1(ta?"tlead":"lead",LEADERS),nm=x=>ta?x[2]:x[1],others=LEADERS.filter(x=>x!==l),say=ta?TA:EN;
+  const learn=[null,`<div class="lcard">${lphoto(l,"big")}<div><b>${nm(l)}</b><br>${ta?l[8]:l[6]}<br>${credit(l)}</div></div>`,say(ta?l[8]:l[6])];
+  if(LVL===1){const ch=shuffle([l].concat(sample(others,2)));
+    return {key:"ld1-"+l[0],nogame:true,prompt:`<div class="lphoto">${lphoto(l,"big")}</div>`,q:ta?"இவர் யார்?":"Who is this?",
+      speak:say(ta?`இவர் யார்? ${ch.map(nm).join(", ")}`:`Who is this? ${ch.map(nm).join(", or ")}?`),
+      opts:ch.map(x=>({html:ta?nm(x):L(nm(x)),txt:nm(x),ok:x===l,cls:"word1"})),grid:"c1",learn};}
+  const n=LVL===2?3:4,ch=shuffle([l].concat(sample(others,n-1)));
+  const q=LVL===2?(ta?`${nm(l)} எங்கே? படத்தைத் தொடு.`:`Find ${nm(l)}.`):(ta?l[7]:l[5]);
+  return {key:"ld"+LVL+"-"+l[0],nogame:true,q,speak:say(q),opts:ch.map(x=>({html:lphoto(x)+(LVL===3?`<span class="lbl">${nm(x)}</span>`:""),ok:x===l,name:x[0],cls:"photo"})),grid:"c2",learn};}
+
+/* ---------- Tamil Nadu: 38 districts ---------- */
+const TND=[["Ariyalur","அரியலூர்"],["Chengalpattu","செங்கல்பட்டு"],["Chennai","சென்னை"],["Coimbatore","கோயம்புத்தூர்"],["Cuddalore","கடலூர்"],["Dharmapuri","தருமபுரி"],["Dindigul","திண்டுக்கல்"],["Erode","ஈரோடு"],["Kallakurichi","கள்ளக்குறிச்சி"],["Kancheepuram","காஞ்சிபுரம்"],["Kanyakumari","கன்னியாகுமரி"],["Karur","கரூர்"],["Krishnagiri","கிருஷ்ணகிரி"],["Madurai","மதுரை"],["Mayiladuthurai","மயிலாடுதுறை"],["Nagapattinam","நாகப்பட்டினம்"],["Namakkal","நாமக்கல்"],["Perambalur","பெரம்பலூர்"],["Pudukottai","புதுக்கோட்டை"],["Ramanathapuram","இராமநாதபுரம்"],["Ranipet","இராணிப்பேட்டை"],["Salem","சேலம்"],["Sivaganga","சிவகங்கை"],["Tenkasi","தென்காசி"],["Thanjavur","தஞ்சாவூர்"],["Theni","தேனி"],["The Nilgiris","நீலகிரி"],["Thiruvallur","திருவள்ளூர்"],["Thiruvarur","திருவாரூர்"],["Thoothukudi","தூத்துக்குடி"],["Tiruchirappalli","திருச்சிராப்பள்ளி"],["Tirunelveli","திருநெல்வேலி"],["Tirupathur","திருப்பத்தூர்"],["Tiruppur","திருப்பூர்"],["Tiruvannamalai","திருவண்ணாமலை"],["Vellore","வேலூர்"],["Viluppuram","விழுப்புரம்"],["Virudhunagar","விருதுநகர்"]];
+/* places outside Tamil Nadu, for "which one is in Tamil Nadu?" */
+const NOT_TN=[["Mumbai","மும்பை"],["Hyderabad","ஹைதராபாத்"],["Bengaluru","பெங்களூரு"],["Kochi","கொச்சி"],["Jaipur","ஜெய்ப்பூர்"],["Patna","பாட்னா"],["Kolkata","கொல்கத்தா"],["Mysuru","மைசூரு"],["Pune","புனே"],["Goa","கோவா"]];
+/* [district English, Tamil, English clue, Tamil clue, art] */
+const TNFACT=[
+ ["Chennai","சென்னை","The capital of Tamil Nadu, with Marina Beach.","தமிழ்நாட்டின் தலைநகரம். மெரினா கடற்கரை இங்கே உள்ளது.","ship"],
+ ["Madurai","மதுரை","The Meenakshi Amman Temple is here.","மீனாட்சி அம்மன் கோயில் இங்கே உள்ளது.","temple"],
+ ["Thanjavur","தஞ்சாவூர்","The Big Temple is here.","பெரிய கோயில் இங்கே உள்ளது.","temple"],
+ ["Kanyakumari","கன்னியாகுமரி","The southern tip of India, where three seas meet.","இந்தியாவின் தெற்கு முனை. மூன்று கடல்கள் சேரும் இடம்.","sun"],
+ ["The Nilgiris","நீலகிரி","Ooty hills and tea gardens are here.","ஊட்டி மலையும் தேயிலைத் தோட்டங்களும் இங்கே உள்ளன.","mountain"],
+ ["Coimbatore","கோயம்புத்தூர்","Famous for cloth mills. It is called the Manchester of South India.","துணி ஆலைகளுக்குப் புகழ் பெற்றது.","tshirt"],
+ ["Tiruchirappalli","திருச்சிராப்பள்ளி","The Rock Fort temple is here.","மலைக்கோட்டை இங்கே உள்ளது.","mountain"],
+ ["Kancheepuram","காஞ்சிபுரம்","Famous for silk sarees.","பட்டுப் புடவைகளுக்குப் புகழ் பெற்றது.","wool"],
+ ["Thoothukudi","தூத்துக்குடி","The Pearl City, with a big sea port.","முத்து நகரம். பெரிய துறைமுகம் உள்ளது.","ship"],
+ ["Ramanathapuram","இராமநாதபுரம்","Rameswaram island and the Pamban bridge are here.","இராமேஸ்வரம் தீவும் பாம்பன் பாலமும் இங்கே உள்ளன.","island"],
+ ["Dindigul","திண்டுக்கல்","Famous for strong locks.","பூட்டுகளுக்குப் புகழ் பெற்றது.","house"],
+ ["Virudhunagar","விருதுநகர்","Sivakasi, the town of crackers and matchboxes, is here.","பட்டாசு நகரம் சிவகாசி இங்கே உள்ளது.","diya"],
+ ["Nagapattinam","நாகப்பட்டினம்","The Velankanni church is here.","வேளாங்கண்ணி ஆலயம் இங்கே உள்ளது.","bell"],
+ ["Tiruppur","திருப்பூர்","Famous for knitted clothes like T-shirts.","பின்னலாடைகளுக்குப் புகழ் பெற்றது.","tshirt"],
+ ["Vellore","வேலூர்","A big old fort is here.","பழைய கோட்டை இங்கே உள்ளது.","flag"],
+ ["Erode","ஈரோடு","Famous for turmeric.","மஞ்சளுக்குப் புகழ் பெற்றது.","plant"],
+ ["Salem","சேலம்","Famous for sweet mangoes.","மாம்பழத்துக்குப் புகழ் பெற்றது.","tree"],
+ ["Tiruvannamalai","திருவண்ணாமலை","The Karthigai Deepam is lit on the hill here.","மலை மேல் கார்த்திகை தீபம் ஏற்றப்படுகிறது.","diya"]];
+function districtQ(ta){
+  const i=ta?1:0,say=ta?TA:EN,w=x=>ta?x:L(x),o=(list,ans)=>list.map(x=>({html:w(x),txt:x,ok:x===ans,cls:"word1"}));
+  if(LVL===1){const d=next1(ta?"tdis1":"dis1",TND),ch=shuffle([d].concat(sample(TND.filter(x=>x!==d),2)));
+    const q=ta?`${d[1]} மாவட்டத்தைத் தொடு.`:`Tap ${d[0]}.`;
+    return {key:"d1-"+d[0],nogame:true,art:"flag",q,speak:say(q),opts:o(ch.map(x=>x[i]),d[i]),grid:"c1",
+      learn:[null,ta?`<b>${d[1]}</b> தமிழ்நாட்டின் 38 மாவட்டங்களில் ஒன்று.`:`<b>${d[0]}</b> is one of the 38 districts of Tamil Nadu.`,say(ta?`${d[1]} தமிழ்நாட்டின் ஒரு மாவட்டம்.`:`${d[0]} is a district of Tamil Nadu.`)]};}
+  if(LVL===2){const d=next1(ta?"tdis2":"dis2",TND),ch=shuffle([d].concat(sample(NOT_TN,2)));
+    const q=ta?"இதில் எது தமிழ்நாட்டில் உள்ளது?":"Which one is in Tamil Nadu?";
+    return {key:"d2-"+d[0],nogame:true,q,speak:say(ta?`${q} ${ch.map(x=>x[1]).join(", ")}`:`${q} ${ch.map(x=>x[0]).join(", or ")}?`),opts:o(ch.map(x=>x[i]),d[i]),grid:"c1",
+      learn:[null,ta?`<b>${d[1]}</b> தமிழ்நாட்டில் உள்ளது.`:`<b>${d[0]}</b> is in Tamil Nadu.`,say(ta?`${d[1]} தமிழ்நாட்டில் உள்ளது.`:`${d[0]} is in Tamil Nadu.`)]};}
+  const f=next1(ta?"tdis3":"dis3",TNFACT),ch=shuffle([f].concat(sample(TNFACT.filter(x=>x[0]!==f[0]),3)));
+  const q=ta?f[3]:f[2];
+  return {key:"d3-"+f[0],nogame:true,art:f[4],q:ta?`${q} எந்த மாவட்டம்?`:`${q} Which district?`,speak:say(ta?`${q} எந்த மாவட்டம்?`:`${q} Which district is it?`),
+    opts:o([...new Set(ch.map(x=>x[i]))],f[i]),grid:"c2",learn:[f[4],ta?`<b>${f[1]}</b>: ${f[3]}`:`<b>${f[0]}</b>: ${f[2]}`,say(ta?`${f[1]}. ${f[3]}`:`${f[0]}. ${f[2]}`)]};}
+
+/* ---------- India: 28 states and 8 union territories ---------- */
+const STATES=[["Andhra Pradesh","ஆந்திரப் பிரதேசம்","Amaravati","அமராவதி"],["Arunachal Pradesh","அருணாச்சலப் பிரதேசம்","Itanagar","இட்டாநகர்"],["Assam","அசாம்","Dispur","திஸ்பூர்"],["Bihar","பீகார்","Patna","பாட்னா"],["Chhattisgarh","சத்தீஸ்கர்","Raipur","ராய்ப்பூர்"],["Goa","கோவா","Panaji","பனாஜி"],["Gujarat","குஜராத்","Gandhinagar","காந்திநகர்"],["Haryana","ஹரியானா","Chandigarh","சண்டிகர்"],["Himachal Pradesh","இமாச்சலப் பிரதேசம்","Shimla","சிம்லா"],["Jharkhand","ஜார்க்கண்ட்","Ranchi","ராஞ்சி"],["Karnataka","கர்நாடகா","Bengaluru","பெங்களூரு"],["Kerala","கேரளா","Thiruvananthapuram","திருவனந்தபுரம்"],["Madhya Pradesh","மத்தியப் பிரதேசம்","Bhopal","போபால்"],["Maharashtra","மகாராஷ்டிரா","Mumbai","மும்பை"],["Manipur","மணிப்பூர்","Imphal","இம்பால்"],["Meghalaya","மேகாலயா","Shillong","ஷில்லாங்"],["Mizoram","மிசோரம்","Aizawl","ஐஸ்வால்"],["Nagaland","நாகாலாந்து","Kohima","கோஹிமா"],["Odisha","ஒடிசா","Bhubaneswar","புவனேஸ்வர்"],["Punjab","பஞ்சாப்","Chandigarh","சண்டிகர்"],["Rajasthan","ராஜஸ்தான்","Jaipur","ஜெய்ப்பூர்"],["Sikkim","சிக்கிம்","Gangtok","காங்டாக்"],["Tamil Nadu","தமிழ்நாடு","Chennai","சென்னை"],["Telangana","தெலங்கானா","Hyderabad","ஹைதராபாத்"],["Tripura","திரிபுரா","Agartala","அகர்தலா"],["Uttar Pradesh","உத்தரப் பிரதேசம்","Lucknow","லக்னோ"],["Uttarakhand","உத்தராகண்ட்","Dehradun","டேராடூன்"],["West Bengal","மேற்கு வங்காளம்","Kolkata","கொல்கத்தா"]];
+const UTS=[["Andaman and Nicobar Islands","அந்தமான் நிக்கோபார் தீவுகள்","Sri Vijaya Puram","ஸ்ரீ விஜயபுரம்"],["Chandigarh","சண்டிகர்","Chandigarh","சண்டிகர்"],["Dadra and Nagar Haveli and Daman and Diu","தாத்ரா நகர் ஹவேலி, டாமன் டையூ","Daman","டாமன்"],["Delhi","டெல்லி","New Delhi","புது டெல்லி"],["Jammu and Kashmir","ஜம்மு காஷ்மீர்","Srinagar","ஸ்ரீநகர்"],["Ladakh","லடாக்","Leh","லே"],["Lakshadweep","லட்சத்தீவு","Kavaratti","கவரத்தி"],["Puducherry","புதுச்சேரி","Puducherry","புதுச்சேரி"]];
+const STATE_EASY=["Tamil Nadu","Kerala","Karnataka","Andhra Pradesh","Telangana","Maharashtra","West Bengal","Gujarat","Rajasthan","Punjab"];
+const UTNOTE={"Jammu and Kashmir":["Srinagar in summer and Jammu in winter","கோடையில் ஸ்ரீநகர், குளிர்காலத்தில் ஜம்மு"],"Andaman and Nicobar Islands":["Sri Vijaya Puram, which was called Port Blair","ஸ்ரீ விஜயபுரம், முன்பு போர்ட் பிளேர்"]};
+function capQ(ta,list,tag){
+  const say=ta?TA:EN,w=x=>ta?x:L(x),pool=list===UTS?UTS:STATES,n=LVL===3?4:3;
+  const base=list===UTS?UTS:LVL===1?STATES.filter(s=>STATE_EASY.includes(s[0])):STATES;
+  if(list!==UTS&&LVL===1&&Math.random()<.15){const q=ta?"இந்தியாவின் தலைநகரம் எது?":"What is the capital of India?",c=ta?"புது டெல்லி":"New Delhi",wr=ta?["சென்னை","மும்பை"]:["Chennai","Mumbai"];
+    return {key:tag+"-india",nogame:true,art:"flag",q,speak:say(q),opts:shuffle([c].concat(wr)).map(x=>({html:w(x),txt:x,ok:x===c,cls:"word1"})),grid:"c1",learn:["flag",ta?`இந்தியாவின் தலைநகரம் <b>புது டெல்லி</b>.`:`The capital of India is <b>New Delhi</b>.`,say(ta?"இந்தியாவின் தலைநகரம் புது டெல்லி.":"The capital of India is New Delhi.")]};}
+  const s=next1((ta?"t":"")+tag+LVL,base),note=UTNOTE[s[0]];
+  const learnTxt=ta?`<b>${s[1]}</b>: தலைநகரம் <b>${note?note[1]:s[3]}</b>`:`The capital of <b>${s[0]}</b> is <b>${note?note[0]:s[2]}</b>.`;
+  const learn=["flag",learnTxt,say(strip(learnTxt))];
+  if(LVL<3||Math.random()<.5){const wr=sample(pool.filter(x=>x[2]!==s[2]).map(x=>ta?x[3]:x[2]).filter((v,k,a)=>a.indexOf(v)===k),n-1),c=ta?s[3]:s[2];
+    const q=ta?`${s[1]}: தலைநகரம் எது?`:`What is the capital of ${s[0]}?`;
+    return {key:tag+"c-"+s[0],nogame:true,art:"flag",q,speak:say(ta?`${q} ${shuffle([c].concat(wr)).join(", ")}`:q),opts:shuffle([c].concat(wr)).map(x=>({html:w(x),txt:x,ok:x===c,cls:"word1"})),grid:n===4?"c2":"c1",learn};}
+  const others=sample(pool.filter(x=>x[2]!==s[2]),n-1),c=ta?s[1]:s[0],ch=shuffle([c].concat(others.map(x=>ta?x[1]:x[0])));
+  const q=ta?`${s[3]} எந்த ${list===UTS?"யூனியன் பிரதேசத்தின்":"மாநிலத்தின்"} தலைநகரம்?`:`${s[2]} is the capital of which ${list===UTS?"union territory":"state"}?`;
+  return {key:tag+"s-"+s[0],nogame:true,art:"flag",q,speak:say(ta?`${q} ${ch.join(", ")}`:q),opts:ch.map(x=>({html:w(x),txt:x,ok:x===c,cls:"word1"})),grid:"c2",learn};}
+
+/* ---------- countries of the world: simple flags we draw ourselves ---------- */
+function flagSvg(id,w){w=w||120;const h=Math.round(w*2/3),r=(x,y,ww,hh,c)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${c}"/>`;
+  const H3=(a,b,c)=>r(0,0,90,20,a)+r(0,20,90,20,b)+r(0,40,90,20,c),V3=(a,b,c)=>r(0,0,30,60,a)+r(30,0,30,60,b)+r(60,0,30,60,c);let g="";
+  switch(id){
+    case"india":{let sp="";for(let k=0;k<24;k++){const a=k*Math.PI/12;sp+=`<line x1="45" y1="30" x2="${(45+7*Math.cos(a)).toFixed(2)}" y2="${(30+7*Math.sin(a)).toFixed(2)}" stroke="#000080" stroke-width=".6"/>`;}
+      g=H3("#FF9933","#FFFFFF","#138808")+`<circle cx="45" cy="30" r="7.5" fill="none" stroke="#000080" stroke-width="1.2"/>${sp}<circle cx="45" cy="30" r="1.4" fill="#000080"/>`;break;}
+    case"japan":g=r(0,0,90,60,"#FFFFFF")+`<circle cx="45" cy="30" r="18" fill="#BC002D"/>`;break;
+    case"france":g=V3("#0055A4","#FFFFFF","#EF4135");break;
+    case"italy":g=V3("#009246","#FFFFFF","#CE2B37");break;
+    case"germany":g=H3("#000000","#DD0000","#FFCE00");break;
+    case"russia":g=H3("#FFFFFF","#0039A6","#D52B1E");break;
+    case"bangladesh":g=r(0,0,90,60,"#006A4E")+`<circle cx="40.5" cy="30" r="18" fill="#F42A41"/>`;break;
+    case"switzerland":g=r(0,0,90,60,"#DA291C")+r(39,12,12,36,"#FFFFFF")+r(27,24,36,12,"#FFFFFF");break;
+    case"sweden":g=r(0,0,90,60,"#006AA7")+r(25,0,11,60,"#FECC00")+r(0,24.5,90,11,"#FECC00");break;
+    case"thailand":g=r(0,0,90,60,"#A51931")+r(0,10,90,40,"#F4F5F8")+r(0,20,90,20,"#2D2A4A");break;
+    case"nigeria":g=V3("#008751","#FFFFFF","#008751");break;
+    case"ireland":g=V3("#169B62","#FFFFFF","#FF883E");break;
+    case"belgium":g=V3("#000000","#FDDA24","#EF3340");break;
+    case"poland":g=r(0,0,90,30,"#FFFFFF")+r(0,30,90,30,"#DC143C");break;}
+  return `<svg class="flag" width="${w}" height="${h}" viewBox="0 0 90 60" aria-hidden="true"><g>${g}</g><rect x=".5" y=".5" width="89" height="59" fill="none" stroke="#0003"/></svg>`;}
+/* [id, English, Tamil, capital, Tamil capital, English fact, Tamil fact] */
+const COUNTRIES=[
+ ["india","India","இந்தியா","New Delhi","புது டெல்லி","Our country. The flag has saffron, white and green, with a blue wheel.","நம் நாடு. காவி, வெள்ளை, பச்சை, நடுவில் நீலச் சக்கரம்."],
+ ["japan","Japan","ஜப்பான்","Tokyo","டோக்கியோ","It is called the Land of the Rising Sun.","சூரியன் உதிக்கும் நாடு."],
+ ["france","France","பிரான்ஸ்","Paris","பாரிஸ்","The Eiffel Tower is in Paris.","ஈபிள் கோபுரம் பாரிஸில் உள்ளது."],
+ ["italy","Italy","இத்தாலி","Rome","ரோம்","Pizza first came from Italy.","பீட்சா முதலில் இத்தாலியில் வந்தது."],
+ ["germany","Germany","ஜெர்மனி","Berlin","பெர்லின்","The flag is black, red and gold.","கொடி கருப்பு, சிவப்பு, தங்க நிறம்."],
+ ["russia","Russia","ரஷ்யா","Moscow","மாஸ்கோ","It is the biggest country in the world.","உலகின் மிகப் பெரிய நாடு."],
+ ["bangladesh","Bangladesh","வங்காளதேசம்","Dhaka","டாக்கா","It is India's neighbour in the east.","இந்தியாவின் கிழக்குப் பக்க அண்டை நாடு."],
+ ["switzerland","Switzerland","சுவிட்சர்லாந்து","Bern","பெர்ன்","It has snowy mountains called the Alps.","ஆல்ப்ஸ் பனி மலைகள் உள்ள நாடு."],
+ ["sweden","Sweden","ஸ்வீடன்","Stockholm","ஸ்டாக்ஹோம்","The flag is blue with a yellow cross.","நீலக் கொடியில் மஞ்சள் சிலுவை."],
+ ["thailand","Thailand","தாய்லாந்து","Bangkok","பாங்காக்","Elephants are loved there.","யானைகளை மிகவும் நேசிக்கும் நாடு."],
+ ["nigeria","Nigeria","நைஜீரியா","Abuja","அபுஜா","A big country in Africa.","ஆப்பிரிக்காவில் உள்ள பெரிய நாடு."],
+ ["ireland","Ireland","அயர்லாந்து","Dublin","டப்ளின்","It is called the Emerald Isle, a green island.","பச்சைத் தீவு என்று அழைக்கப்படுகிறது."],
+ ["belgium","Belgium","பெல்ஜியம்","Brussels","பிரஸ்ஸல்ஸ்","Famous for chocolates.","சாக்லேட்டுக்குப் புகழ் பெற்றது."],
+ ["poland","Poland","போலந்து","Warsaw","வார்சா","The flag is white and red.","கொடி வெள்ளை, சிவப்பு."]];
+function countryQ(ta){
+  const say=ta?TA:EN,nm=x=>ta?x[2]:x[1],c=next1(ta?"tcty":"cty",COUNTRIES),others=COUNTRIES.filter(x=>x!==c);
+  const learn=[null,`<div class="lcard">${flagSvg(c[0],140)}<div><b>${nm(c)}</b><br>${ta?`தலைநகரம்: ${c[4]}`:`Capital: ${c[3]}`}<br>${ta?c[6]:c[5]}</div></div>`,say(ta?`${c[2]}. தலைநகரம் ${c[4]}. ${c[6]}`:`${c[1]}. The capital is ${c[3]}. ${c[5]}`)];
+  if(LVL===1){const ch=shuffle([c].concat(sample(others,2)));const q=ta?"இது எந்த நாட்டின் கொடி?":"Whose flag is this?";
+    return {key:"cy1-"+c[0],nogame:true,prompt:`<div class="flagbox">${flagSvg(c[0],200)}</div>`,q,speak:say(`${q} ${ch.map(nm).join(ta?", ":", or ")}`),opts:ch.map(x=>({html:ta?nm(x):L(nm(x)),txt:nm(x),ok:x===c,cls:"word1"})),grid:"c1",learn};}
+  if(LVL===2||Math.random()<.4){const ch=shuffle([c].concat(sample(others,LVL===2?2:3)));const q=ta?`${c[2]} நாட்டின் கொடியைத் தொடு.`:`Find the flag of ${c[1]}.`;
+    return {key:"cy2-"+c[0],nogame:true,q,speak:say(q),opts:ch.map(x=>({html:flagSvg(x[0],110),ok:x===c,name:x[0],cls:"photo"})),grid:"c2",learn};}
+  const ch=shuffle([c].concat(sample(others,3)));const q=ta?`${c[2]} நாட்டின் தலைநகரம் எது?`:`What is the capital of ${c[1]}?`;
+  return {key:"cy3-"+c[0],nogame:true,prompt:`<div class="flagbox">${flagSvg(c[0],120)}</div>`,q,speak:say(ta?`${q} ${ch.map(x=>x[4]).join(", ")}`:q),opts:ch.map(x=>({html:ta?x[4]:L(x[3]),txt:ta?x[4]:x[3],ok:x===c,cls:"word1"})),grid:"c2",learn};}
+
+/* ---------- our own songs (written for this game) ---------- */
+const SONGS_EN=[
+ ["My India",["Orange, white and green,","The finest flag I've seen!","India, India, my land,","Let us walk hand in hand."]],
+ ["Tamil Nadu",["Hills in the west and sea in the east,","Pongal is our happy feast,","Temples tall and rivers wide,","Tamil Nadu, our joy and pride."]],
+ ["Our Leaders",["Gandhi walked for peace and right,","Netaji was brave in every fight,","Nehru loved the children so,","Kalam taught us how to grow."]]];
+const SONGS_TA=[
+ ["என் நாடு",["இந்தியா என் நாடு","இனிய நம் நாடு","மூவர்ணம் பறக்கும் நாடு","கூடி வாழும் நாடு"]],
+ ["தமிழ்நாடு",["தமிழ்நாடு நம் நாடு","தமிழ் பாடும் நாடு","குன்று உண்டு கடல் உண்டு","வயல் உண்டு வா வா"]],
+ ["நிலா",["நிலா நிலா வா வா","வானில் ஆடி வா வா","பால் நிறம் நீ தான்","பாப்பா பாட வா வா"]],
+ ["கிளி",["அழகுக் கிளி பறந்து வா","பழம் உனக்கு உண்டு வா","கீ கீ என்று பாடி வா","மரம் மீது ஆடி வா"]],
+ ["சூரியன்",["சூரியன் வந்தான் பாரு","ஒளி தந்தான் பாரு","பூக்கள் சிரிக்குது பாரு","புள்ளினம் பாடுது பாரு"]]];
+function songQ(ta){
+  const S=ta?SONGS_TA:SONGS_EN,say=ta?TA:EN,[title,lines]=next1(ta?"tsong":"song",S),all=S.flatMap(s=>s[1]);
+  const learn=[null,`<div class="song"><b>${title}</b><br>${lines.join("<br>")}</div>`,say(lines.join(". "))];
+  if(LVL===3){const k=rnd(lines.length-1),right=lines[k+1],wr=sample(all.filter(x=>x!==right&&x!==lines[k]),2);
+    const q=ta?"அடுத்த வரி எது?":"Which line comes next?";
+    return {key:"sg3-"+title+k,nogame:true,prompt:`<div class="song">${lines.slice(0,k+1).join("<br>")}<br>…</div>`,q,speak:say(lines.slice(0,k+1).join(". ")+". "+q),
+      opts:shuffle([right].concat(wr)).map(x=>({html:ta?x:L(x),txt:x,ok:x===right,cls:"word1"})),grid:"c1",learn};}
+  const k=rnd(lines.length),words=lines[k].replace(/[,.!?]/g,"").split(/\s+/).filter(x=>x.length>2),ans=pick(words.length?words:lines[k].split(/\s+/));
+  const pool=[...new Set(all.join(" ").replace(/[,.!?]/g,"").split(/\s+/).filter(x=>x.length>2&&!lines[k].includes(x)))];
+  const shown=lines.map((x,j)=>j===k?x.replace(ans,'<span class="blank">____</span>'):x).join("<br>");
+  const q=ta?"பாடலைக் கேள். விடுபட்ட சொல் எது?":"Listen to the song. Which word is missing?";
+  return {key:"sg"+LVL+"-"+title+k+ans,nogame:true,prompt:`<div class="song"><b>${title}</b><br>${shown}</div>`,q,speak:LVL===1?say(lines.join(". ")):say(q),
+    opts:shuffle([ans].concat(sample(pool,LVL===1?2:3))).map(x=>({html:ta?x:L(x),txt:x,ok:x===ans,cls:"word1"})),grid:LVL===1?"c3":"c2",learn};}
+
+/* ---------- put them in the game ---------- */
+(function addWorld(){
+  const at=Math.max(0,SUBJECTS.findIndex(s=>s.id==="m"))+1;
+  SUBJECTS.splice(at,0,{id:"w",name:"India & the World",lang:"en",color:"#f08c00",art:"flag",
+    book:"Leaders, Tamil Nadu, India's states, countries and songs · photos from Wikimedia Commons",units:[
+    {group:"Great leaders",id:"leaders",t:"Great Leaders of India",art:"flag",ref:"Real photos",gen:()=>leaderQ(false)},
+    {group:"Tamil Nadu",id:"districts",t:"Districts of Tamil Nadu",art:"temple",ref:"All 38 districts",gen:()=>districtQ(false)},
+    {group:"India",id:"states",t:"States and Capitals",art:"flag",ref:"28 states",gen:()=>capQ(false,STATES,"st")},
+    {group:"India",id:"uts",t:"Union Territories and Capitals",art:"island",ref:"8 union territories",gen:()=>capQ(false,UTS,"ut")},
+    {group:"The world",id:"countries",t:"Countries and Flags",art:"earth",ref:"14 countries",gen:()=>countryQ(false)},
+    {group:"Songs",id:"songs",t:"Songs: India and Tamil Nadu",art:"bell",ref:"Our own songs",gen:()=>songQ(false)}]});
+  const T=SUBJECTS.find(s=>s.id==="ta");if(!T)return;
+  T.units.push(
+    {id:"lphoto",t:"தலைவர்கள்: படங்கள்",art:"flag",ref:"கேட்டுத் தொடு",listen:true,gen:()=>leaderQ(true)},
+    {id:"tdist",t:"தமிழ்நாட்டு மாவட்டங்கள்",art:"temple",ref:"38 மாவட்டங்கள் · கேட்டுத் தொடு",listen:true,gen:()=>districtQ(true)},
+    {id:"tstates",t:"மாநிலங்களும் தலைநகரங்களும்",art:"flag",ref:"28 மாநிலங்கள் · கேட்டுத் தொடு",listen:true,gen:()=>capQ(true,STATES,"st")},
+    {id:"tuts",t:"யூனியன் பிரதேசங்கள்",art:"island",ref:"8 யூனியன் பிரதேசங்கள் · கேட்டுத் தொடு",listen:true,gen:()=>capQ(true,UTS,"ut")},
+    {id:"tcountry",t:"நாடுகளும் கொடிகளும்",art:"earth",ref:"14 நாடுகள் · கேட்டுத் தொடு",listen:true,gen:()=>countryQ(true)},
+    {id:"tsongs",t:"தமிழ்ப் பாடல்கள்",art:"bell",ref:"நம் பாடல்கள்",gen:()=>songQ(true)});
+  /* festivals in the month path */
+  [[0,"leaders"],[7,"leaders"],[9,"leaders"],[10,"leaders"],[0,"states"],[7,"songs"]].forEach(([m,u])=>{if(MPLAN[m])MPLAN[m][3].push(["w",u]);});
+})();
+
 /* ===================== v5.2 =====================
    Sound blending, jigsaw, shadow match, shop game, About me,
    number writing with checking, short tests, Tamil reading stage
@@ -3254,10 +3469,10 @@ function taNeed(text){let need=0;const s=String(text||"");
       else if(n>=0x0BC6&&n<=0x0BC8)st=6;else if(n>=0x0BCA&&n<=0x0BCC)st=7;need=Math.max(need,st);}}
   return need;}
 /* what the child has to read to answer: the options and the word or sentence shown, not the spoken instruction */
-function tamilOk(q){if(!q||!SUB||SUB.lang!=="ta")return true;const st=taStage();if(st>=7)return true;
+function tamilOk(q){if(!q||!SUB||SUB.lang!=="ta"||(typeof UNIT!=="undefined"&&UNIT&&UNIT.listen))return true;const st=taStage();if(st>=7)return true;
   const parts=[q.prompt,q.word,q.caption,q.passage].concat((q.opts||[]).map(o=>(o.txt||"")+" "+strip(o.html||"")));
   return parts.every(p=>taNeed(strip(String(p||"")))<=st);}
-function unitLocked(s,u){if(!s||s.lang!=="ta"||u.trace||taStage()>=7)return false;const st=taStage();u._ok=u._ok||{};
+function unitLocked(s,u){if(!s||s.lang!=="ta"||u.trace||u.listen||taStage()>=7)return false;const st=taStage();u._ok=u._ok||{};
   if(u._ok[st]==null){const keepL=LVL,keepS=SUB;SUB=s;let ok=0;try{for(const l of [1,2,3]){LVL=l;for(let i=0;i<14;i++){let q=null;try{q=u.gen();}catch(e){}if(q&&tamilOk(q))ok++;}}}catch(e){}LVL=keepL;SUB=keepS;resetDecks();u._ok[st]=ok>=6;}
   return !u._ok[st];}
 function lockedMsg(u){bubble("#bubR","இன்னும் சில எழுத்துகள் படித்த பிறகு!");say([["இந்தப் பாடத்துக்கு இன்னும் சில எழுத்துகள் தெரிய வேண்டும். பெற்றோர் பக்கத்தில் நிலையை மாற்றலாம்.","ta"]]);}
