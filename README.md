@@ -12,3 +12,4 @@ Since v4.8 every picture moves its own way for a moment, every third question is
 Since v4.9 the team has eight heroes, each side has a drum, and tapping the sun gives a surprise.
 
 - v5.0: write letters with a finger, say the answer, talk to Kili, sticker album, parents page.
+- v5.1: good-habit scenes (English and Tamil) and a garden that grows with right answers.

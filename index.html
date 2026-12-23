@@ -527,6 +527,22 @@ svg.art{overflow:visible}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle}
 @media (max-width:520px){.pcols{grid-template-columns:repeat(2,1fr)}.fun{font-size:12px;min-width:84px;padding:6px}.fun svg{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){.stknew,.trboard.won,.speed.mic.on,.kmic.on{animation:none}}
+/* ===== v5.1: garden, habits ===== */
+.topbar .gname{margin-left:auto}
+.gpot{display:flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:0 10px 0 2px;height:44px;box-shadow:0 3px 0 #e3dcf7;font-weight:900;color:#2f9e44;flex:0 0 auto}
+.gpot svg{width:40px;height:40px}
+.gpot.grow svg{animation:gGrow .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gGrow{0%{transform:scale(.6) translateY(6px)}100%{transform:none}}
+.gardenrow{width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(#e6fcf5,#d3f9d8);border-radius:18px;padding:4px 12px;margin:0 0 10px;box-shadow:0 3px 0 #b2f2bb;overflow:hidden}
+.gardenrow .gtitle{font-weight:900;font-size:14px;color:#2b8a3e;white-space:nowrap}
+.gardenrow .gplants{flex:1;display:flex;align-items:flex-end;gap:0;overflow:hidden;min-width:0}
+.gardenrow .gplants svg{flex:0 0 auto;margin-right:-6px}
+.gardenrow .gcount{font-weight:800;font-size:13px;color:#2b8a3e;white-space:nowrap}
+.gbed{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;background:linear-gradient(#e6fcf5 60%,#c3fae8);border-radius:18px;padding:10px;max-height:50vh;overflow:auto}
+.gbed svg{animation:gPop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gPop{0%{transform:scale(0)}100%{transform:none}}
+.plant{overflow:visible}
+@media (prefers-reduced-motion:reduce){.gpot.grow svg,.gbed svg{animation:none}}
 
 </style>
 </head>
@@ -2317,7 +2333,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.0 · 23 Dec 2026";
+const VERSION="v5.1 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -2457,7 +2473,7 @@ function home(){
   SUBJECTS.forEach(s=>{const t=el("button","btn subj"+(s===SUB?" on":""),`<span class="sp">${art(s.art,34)}</span><span class="sn">${s.name}</span>`);t.style.setProperty("--c",s.color);
     t.addEventListener("click",()=>{store.tab=s.id;save();whoosh();home();});tabs.appendChild(t);});
   C.appendChild(tabs);
-  C.appendChild(funRow());
+  C.appendChild(funRow());C.appendChild(gardenRow());
   C.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
   const g=el("div","units");
   let lastG=null;
@@ -2505,7 +2521,7 @@ function next(){
   qn++;tries=0;done=false;cur=ROUND[qn-1];
   const C=$("#center");C.innerHTML="";C.scrollTop=0;
   const top=el("div","topbar");const bk=el("button","btn back",arrowL+"Home");bk.addEventListener("click",home);top.appendChild(bk);
-  top.appendChild(el("div","gname",`${UNIT.t}<span class="lvtag" style="--c:${LVCOL[LVL-1]}">${ui().levels[LVL-1]}</span>`));C.appendChild(top);
+  top.appendChild(el("div","gname",`${UNIT.t}<span class="lvtag" style="--c:${LVCOL[LVL-1]}">${ui().levels[LVL-1]}</span>`));top.appendChild(gardenPot());C.appendChild(top);
   const pr=el("div","progress");for(let i=1;i<=TOTAL;i++)pr.appendChild(el("i",i<qn?"done":i===qn?"now":""));C.appendChild(pr);
   const K=el("div","card"+(SUB.lang==="ta"?" tcard":""));C.appendChild(K);
   const sb=el("div","speakrow");
@@ -2541,7 +2557,7 @@ function answer(b,ok,e){
   if(ok){
     done=true;
     replayMotion(b);replayMotion(document.querySelector("#center .stage"));if(b){b.classList.remove("hint");b.classList.add("good");[...b.parentNode.children].forEach(x=>{if(x!==b)x.classList.add("dim");});}
-    logAnswer(tries===0);if(tries===0){score++;store.stars++;save();}
+    logAnswer(tries===0);gardenGrow();if(tries===0){score++;store.stars++;save();}
     happy();sparks(e&&e.clientX?e.clientX:innerWidth/2,e&&e.clientY?e.clientY:innerHeight/2);
     const blank=document.querySelector("#center .word .blank, #center .seqrow .blank, #center .sentence .blank");
     if(blank&&b&&b._txt&&b._txt.length<6){blank.classList.remove("blank");blank.textContent=b._txt;}
@@ -2697,6 +2713,157 @@ function boot(){
   home();startMoves();
 }
 
+/* ===================== v5.1 =====================
+   4. Good habits: look at the situation, tap the right thing to do (English and Tamil, kept separate)
+   5. Garden: every correct answer grows the plant; every 5 answers a new flower blooms
+=================================================== */
+/* ---------- new pictures (our own) ---------- */
+D.zebra=`<rect x="6" y="30" width="108" height="64" rx="6" fill="#868e96"/>${[0,1,2,3,4].map(i=>`<rect x="${14+i*20}" y="36" width="12" height="52" rx="2" fill="#fff"/>`).join("")}`;
+D.helmet=`<path d="M18 78 Q18 28 62 26 Q104 26 104 74 Z" fill="#fa5252"/><path d="M30 74 Q34 40 62 36" fill="none" style="stroke:#fff;stroke-width:6" class="ns"/><rect x="14" y="74" width="94" height="12" rx="6" fill="#c92a2a"/><path d="M40 86 Q60 104 80 86" fill="none" style="stroke-width:4"/>`;
+D.stop=`<circle cx="60" cy="60" r="50" fill="#fa5252"/><circle cx="60" cy="60" r="40" fill="#fff" class="ns"/><path d="M48 92 V70 L38 60 C34 56 39 51 43 55 L48 60 V38 C48 33 55 33 55 38 V56 V32 C55 27 62 27 62 32 V56 V34 C62 29 69 29 69 34 V58 V44 C69 39 76 39 76 44 V72 C76 84 70 92 60 92Z" fill="#f3c6a0"/>`;
+D.fire=`<path d="M60 108 C30 108 22 84 32 64 C38 52 44 50 44 38 C54 46 56 56 54 64 C62 56 64 40 60 18 C84 32 98 60 92 82 C88 98 76 108 60 108Z" fill="#ff922b"/><path d="M60 106 C46 106 42 94 48 84 C52 78 56 76 56 68 C64 74 66 82 64 88 C70 84 72 78 72 72 C80 82 80 92 76 98 C72 104 66 106 60 106Z" fill="#ffd43b" class="ns"/>`;
+D.knife=`<path d="M24 92 L80 36 Q96 26 98 30 Q100 36 88 50 L36 104 Z" fill="#dee2e6"/><rect x="10" y="88" width="34" height="14" rx="6" transform="rotate(-45 27 95)" fill="#a0461b"/>`;
+D.plug=`<rect x="22" y="22" width="76" height="76" rx="12" fill="#f1f3f5"/><circle cx="46" cy="52" r="7" fill="#495057"/><circle cx="74" cy="52" r="7" fill="#495057"/><circle cx="60" cy="76" r="7" fill="#495057"/><path d="M92 92 l14 14" style="stroke:#fab005;stroke-width:6" class="ns"/><path d="M96 76 l12 -6 M100 100 l8 10" style="stroke:#fab005;stroke-width:4" class="ns"/>`;
+D.medicine=`<rect x="34" y="34" width="52" height="72" rx="10" fill="#e7f5ff"/><rect x="40" y="18" width="40" height="18" rx="4" fill="#4dabf7"/><rect x="40" y="56" width="40" height="28" rx="4" fill="#fff"/><path d="M60 62 V78 M52 70 H68" style="stroke:#fa5252;stroke-width:5" class="ns"/>`;
+D.pool=`<path d="M8 50 H112 V104 H8Z" fill="#74c0fc"/><path d="M8 60 Q22 52 36 60 T64 60 T92 60 T120 60" fill="none" style="stroke:#fff;stroke-width:4"/><path d="M8 78 Q22 70 36 78 T64 78 T92 78 T120 78" fill="none" style="stroke:#fff;stroke-width:4"/><path d="M84 50 V20 M100 50 V20 M84 30 H100 M84 40 H100" style="stroke-width:5"/>`;
+D.slide=`<path d="M20 104 V40 M44 104 V40 M20 52 H44 M20 68 H44 M20 84 H44" style="stroke-width:6"/><path d="M44 40 Q70 44 82 80 Q88 98 108 102" fill="none" style="stroke:#fab005;stroke-width:12"/><path d="M44 40 Q70 44 82 80 Q88 98 108 102" fill="none" style="stroke:#3a2e4d;stroke-width:2"/><rect x="14" y="32" width="36" height="10" rx="4" fill="#fa5252"/>`;
+D.plate=`<ellipse cx="60" cy="72" rx="50" ry="22" fill="#f1f3f5"/><ellipse cx="60" cy="70" rx="34" ry="13" fill="#fff" class="ns"/><path d="M40 66 Q50 58 60 66 T80 66" fill="none" style="stroke:#f08c00;stroke-width:6" class="ns"/>`;
+D.chips=`<path d="M30 20 H90 L84 108 H36 Z" fill="#fab005"/><path d="M30 20 Q60 30 90 20 M36 108 Q60 98 84 108" fill="none"/><ellipse cx="60" cy="62" rx="18" ry="14" fill="#fa5252"/><path d="M50 62 H70" style="stroke:#fff;stroke-width:4" class="ns"/>`;
+
+/* ---------- good-habit scenes ---------- */
+/* [key, context picture, question, [right picture, right label], [[wrong picture, label] ...], what to learn] */
+const HAB_EN={
+ health:[
+  ["eat","roti","Before eating, what should you do?",["soap","Wash hands with soap"],[["tv","Watch TV"],["ball","Play with a ball"],["phone","Play on a phone"]],"Wash your hands with soap before eating."],
+  ["toilet","tap","After using the toilet, what should you do?",["soap","Wash hands with soap"],[["cake","Eat a cake"],["kite","Fly a kite"],["chips","Eat chips"]],"Always wash your hands after using the toilet."],
+  ["teeth","teeth","What do we do every morning and night?",["toothbrush","Brush our teeth"],[["icecream","Eat ice cream"],["tv","Watch TV"],["lollipop","Eat a lollipop"]],"Brush your teeth every morning and every night."],
+  ["snack","apple","Which is a healthy snack?",["banana","A banana"],[["chips","Chips"],["lollipop","A lollipop"],["icecream","Ice cream"]],"Fruits like a banana are healthy snacks."],
+  ["thirst","sun","You are thirsty after playing. What is best?",["cup","Drink clean water"],[["lollipop","Eat a lollipop"],["chips","Eat chips"],["cake","Eat cake"]],"Drink clean water when you are thirsty."],
+  ["sleep","moon","It is night. What should you do?",["bed","Go to bed on time"],[["tv","Watch TV till late"],["phone","Play on the phone"],["ball","Play ball"]],"Sleep on time so you are fresh in the morning."],
+  ["fruit","apple","Fruits must be ... before eating.",["tap","Washed with water"],[["bin","Kept in the dustbin"],["bed","Kept on the bed"],["box","Kept in a toy box"]],"Wash fruits and vegetables before eating."],
+  ["bath","soap","What should we do every day?",["soap","Take a bath"],[["tv","Watch TV all day"],["chips","Eat chips"],["lollipop","Eat sweets"]],"Take a bath every day to stay clean."],
+  ["sunny","sun","It is very sunny outside. What should you wear?",["hat","A cap"],[["sweater","A sweater"],["raincoat","A raincoat"],["wool","A woollen scarf"]],"Wear a cap in the hot sun."],
+  ["rain","rain","It is raining. What should you take?",["umbrella","An umbrella"],[["kite","A kite"],["ball","A ball"],["icecream","An ice cream"]],"Take an umbrella when it rains."],
+  ["strong","boy","Which helps us grow strong?",["milk","Milk"],[["lollipop","Sweets"],["chips","Chips"],["tv","Watching TV"]],"Milk helps us grow strong."],
+  ["play","park","What keeps our body fit?",["ball","Playing outside"],[["tv","Watching TV all day"],["phone","Playing on a phone"],["bed","Lying in bed all day"]],"Play outside every day to stay fit."]],
+ safety:[
+  ["cross","car","Where should we cross the road?",["zebra","At the zebra crossing"],[["bus","In front of a bus"],["car","Between parked cars"],["park","Anywhere we like"]],"Cross the road at the zebra crossing."],
+  ["red","trafficred","The light for people is red. What do you do?",["stop","Stop and wait"],[["boy","Run across"],["ball","Play on the road"],["car","Walk between cars"]],"Red means stop. Wait on the footpath."],
+  ["look","eye","Before crossing the road, we should ...",["eye","Look left and right"],[["phone","Look at a phone"],["cloud","Look at the sky"],["ball","Chase a ball"]],"Look left, right and left again before crossing."],
+  ["helmet","bicycle","When we ride a bicycle, we should wear ...",["helmet","A helmet"],[["hat","A party hat"],["raincoat","A raincoat"],["tie","A tie"]],"Always wear a helmet on a bicycle."],
+  ["fire","fire","You see a fire. What should you do?",["phone","Tell a grown-up at once"],[["fire","Touch it"],["ball","Play near it"],["kite","Fly a kite near it"]],"Never touch fire. Tell a grown-up at once."],
+  ["knife","knife","You see a sharp knife on the table. What do you do?",["stop","Do not touch it"],[["knife","Play with it"],["box","Hide it in your bag"],["ball","Throw it"]],"Sharp things can hurt. Do not touch them."],
+  ["plug","plug","What should you do near a plug point?",["stop","Never put fingers in it"],[["plug","Poke it with a pin"],["cup","Pour water on it"],["hand","Touch it with wet hands"]],"Never touch plug points. Electricity can hurt."],
+  ["stranger","lollipop","A stranger offers you sweets. What do you do?",["stop","Say no and tell Amma"],[["lollipop","Take the sweets"],["car","Go with the stranger"],["phone","Give your phone number"]],"Say no to strangers and tell your parents."],
+  ["water","pool","You see deep water. What should you do?",["girl","Go in only with a grown-up"],[["pool","Jump in alone"],["boat","Push a friend in"],["ball","Run near the edge"]],"Go near deep water only with a grown-up."],
+  ["playwhere","park","Where is a safe place to play?",["park","In the park"],[["car","On the road"],["bus","Near the bus"],["trafficlight","At the signal"]],"Play in the park, never on the road."],
+  ["lost","police","You are lost in a crowd. What do you do?",["police","Ask a police officer for help"],[["car","Go with anyone"],["park","Keep running around"],["lollipop","Take sweets from a stranger"]],"If you are lost, stay where you are and ask a police officer."],
+  ["medicine","medicine","Can we eat medicine like sweets?",["stop","No, only when a parent gives it"],[["medicine","Yes, eat it any time"],["lollipop","Yes, it is a sweet"],["cup","Yes, mix it in water"]],"Take medicine only when a parent or doctor gives it."]],
+ kind:[
+  ["wrapper","bin","You have a chocolate wrapper. What do you do?",["bin","Put it in the dustbin"],[["park","Throw it in the park"],["car","Throw it on the road"],["bed","Hide it under the bed"]],"Always put rubbish in the dustbin."],
+  ["toys","box","Your toys are all over the floor. What do you do?",["box","Put them back in the box"],[["bed","Leave them there"],["bin","Throw them away"],["tv","Watch TV"]],"Put your toys back after playing."],
+  ["fall","girl","Your friend falls down. What do you do?",["hand","Help your friend up"],[["happy","Laugh at your friend"],["ball","Keep playing"],["tv","Go and watch TV"]],"Help a friend who is hurt."],
+  ["please","pen","You want a pencil from a friend. What do you say?",["happy","Please, may I use it?"],[["angry","Give it to me now!"],["sad","Cry for it"],["hand","Grab it"]],"Say please when you ask for something."],
+  ["thanks","giftbox","Someone gives you a gift. What do you say?",["happy","Thank you!"],[["angry","I don't want it"],["sad","Say nothing"],["bin","Throw it away"]],"Say thank you when someone gives you something."],
+  ["sorry","boy","You bump into someone by mistake. What do you say?",["sad","Sorry!"],[["happy","Laugh and run"],["angry","Shout at them"],["ball","Keep running"]],"Say sorry when you make a mistake."],
+  ["tap","tap","The tap is running and nobody is using it. What do you do?",["tap","Close the tap"],[["cup","Leave it running"],["ball","Play with the water"],["bed","Go to sleep"]],"Save water. Close the tap."],
+  ["light","bulb","The light and fan are on in an empty room. What do you do?",["bulb","Switch them off"],[["fan","Leave them on"],["tv","Switch on the TV too"],["bed","Go to sleep"]],"Save electricity. Switch off lights you do not need."],
+  ["share","roti","Your friend forgot lunch. What can you do?",["plate","Share your food"],[["chips","Eat in front of them"],["happy","Laugh at them"],["bin","Throw your food away"]],"Sharing makes everyone happy."],
+  ["listen","book","The teacher is speaking in class. What do you do?",["book","Listen quietly"],[["ball","Play with a ball"],["angry","Talk loudly"],["bed","Go to sleep"]],"Listen quietly when the teacher speaks."],
+  ["plant","plant","What should we do for plants?",["tap","Water them"],[["flower","Pluck all the flowers"],["bin","Throw rubbish on them"],["ball","Kick the pots"]],"Water the plants and keep them safe."],
+  ["turn","slide","Many children want the slide. What do you do?",["slide","Wait for your turn"],[["angry","Push the others"],["sad","Cry loudly"],["hand","Pull a friend down"]],"Wait for your turn and play fair."]]};
+const HAB_TA={
+ health:[
+  ["eat","roti","சாப்பிடும் முன் என்ன செய்ய வேண்டும்?",["soap","சோப்பால் கை கழுவு"],[["tv","டிவி பார்"],["ball","பந்து விளையாடு"],["phone","போனில் விளையாடு"]],"சாப்பிடும் முன் சோப்பால் கை கழுவு."],
+  ["toilet","tap","கழிவறை போன பிறகு என்ன செய்ய வேண்டும்?",["soap","சோப்பால் கை கழுவு"],[["cake","கேக் சாப்பிடு"],["kite","பட்டம் விடு"],["chips","சிப்ஸ் சாப்பிடு"]],"கழிவறை போன பிறகு எப்போதும் கை கழுவு."],
+  ["teeth","teeth","காலையும் இரவும் என்ன செய்வோம்?",["toothbrush","பல் துலக்குவோம்"],[["icecream","ஐஸ்கிரீம் சாப்பிடுவோம்"],["tv","டிவி பார்ப்போம்"],["lollipop","மிட்டாய் சாப்பிடுவோம்"]],"காலையிலும் இரவிலும் பல் துலக்கு."],
+  ["snack","apple","எது நல்ல சிற்றுண்டி?",["banana","வாழைப்பழம்"],[["chips","சிப்ஸ்"],["lollipop","மிட்டாய்"],["icecream","ஐஸ்கிரீம்"]],"வாழைப்பழம் போன்ற பழங்கள் நல்ல சிற்றுண்டி."],
+  ["thirst","sun","விளையாடிய பிறகு தாகமாக இருக்கிறது. எது நல்லது?",["cup","சுத்தமான தண்ணீர் குடி"],[["lollipop","மிட்டாய் சாப்பிடு"],["chips","சிப்ஸ் சாப்பிடு"],["cake","கேக் சாப்பிடு"]],"தாகம் எடுத்தால் சுத்தமான தண்ணீர் குடி."],
+  ["sleep","moon","இரவு ஆகிவிட்டது. என்ன செய்ய வேண்டும்?",["bed","நேரத்தில் தூங்கு"],[["tv","இரவு முழுக்க டிவி பார்"],["phone","போனில் விளையாடு"],["ball","பந்து விளையாடு"]],"நேரத்தில் தூங்கினால் காலையில் சுறுசுறுப்பாக இருப்போம்."],
+  ["fruit","apple","பழங்களைச் சாப்பிடும் முன் ...",["tap","தண்ணீரில் கழுவ வேண்டும்"],[["bin","குப்பைத் தொட்டியில் போட வேண்டும்"],["bed","படுக்கையில் வைக்க வேண்டும்"],["box","பொம்மைப் பெட்டியில் வைக்க வேண்டும்"]],"பழங்களையும் காய்கறிகளையும் கழுவிச் சாப்பிடு."],
+  ["bath","soap","தினமும் என்ன செய்ய வேண்டும்?",["soap","குளிக்க வேண்டும்"],[["tv","நாள் முழுக்க டிவி பார்க்க வேண்டும்"],["chips","சிப்ஸ் சாப்பிட வேண்டும்"],["lollipop","மிட்டாய் சாப்பிட வேண்டும்"]],"சுத்தமாக இருக்க தினமும் குளி."],
+  ["sunny","sun","வெளியே நல்ல வெயில். எதை அணிய வேண்டும்?",["hat","தொப்பி"],[["sweater","ஸ்வெட்டர்"],["raincoat","மழைக்கோட்டு"],["wool","கம்பளித் துணி"]],"வெயிலில் தொப்பி அணி."],
+  ["rain","rain","மழை பெய்கிறது. எதை எடுத்துச் செல்ல வேண்டும்?",["umbrella","குடை"],[["kite","பட்டம்"],["ball","பந்து"],["icecream","ஐஸ்கிரீம்"]],"மழை பெய்தால் குடை எடுத்துச் செல்."],
+  ["strong","boy","நாம் வலிமையாக வளர எது உதவும்?",["milk","பால்"],[["lollipop","மிட்டாய்"],["chips","சிப்ஸ்"],["tv","டிவி பார்ப்பது"]],"பால் நம்மை வலிமையாக வளர்க்கும்."],
+  ["play","park","உடம்பைச் சுறுசுறுப்பாக வைப்பது எது?",["ball","வெளியே விளையாடுவது"],[["tv","நாள் முழுக்க டிவி பார்ப்பது"],["phone","போனில் விளையாடுவது"],["bed","நாள் முழுக்கப் படுத்திருப்பது"]],"தினமும் வெளியே விளையாடு."]],
+ safety:[
+  ["cross","car","சாலையை எங்கே கடக்க வேண்டும்?",["zebra","வரிக்குதிரைக் கோட்டில்"],[["bus","பேருந்துக்கு முன்னால்"],["car","நிற்கும் கார்களுக்கு நடுவில்"],["park","நினைத்த இடத்தில்"]],"சாலையை வரிக்குதிரைக் கோட்டில் கடக்க வேண்டும்."],
+  ["red","trafficred","நடப்பவர்களுக்குச் சிவப்பு விளக்கு. என்ன செய்வாய்?",["stop","நின்று காத்திரு"],[["boy","ஓடிக் கடந்துவிடு"],["ball","சாலையில் விளையாடு"],["car","கார்களுக்கு நடுவில் நட"]],"சிவப்பு என்றால் நில். நடைபாதையில் காத்திரு."],
+  ["look","eye","சாலையைக் கடக்கும் முன் ...",["eye","இடமும் வலமும் பார்க்க வேண்டும்"],[["phone","போனைப் பார்க்க வேண்டும்"],["cloud","வானத்தைப் பார்க்க வேண்டும்"],["ball","பந்தைத் துரத்த வேண்டும்"]],"கடக்கும் முன் இடம், வலம், மீண்டும் இடம் பார்."],
+  ["helmet","bicycle","சைக்கிள் ஓட்டும்போது எதை அணிய வேண்டும்?",["helmet","தலைக்கவசம்"],[["hat","விழாத் தொப்பி"],["raincoat","மழைக்கோட்டு"],["tie","டை"]],"சைக்கிள் ஓட்டும்போது தலைக்கவசம் அணி."],
+  ["fire","fire","தீ எரிவதைப் பார்க்கிறாய். என்ன செய்வாய்?",["phone","உடனே பெரியவர்களிடம் சொல்"],[["fire","தொட்டுப் பார்"],["ball","அருகில் விளையாடு"],["kite","அருகில் பட்டம் விடு"]],"தீயைத் தொடாதே. உடனே பெரியவர்களிடம் சொல்."],
+  ["knife","knife","மேசையில் கூர்மையான கத்தி இருக்கிறது. என்ன செய்வாய்?",["stop","தொடாதே"],[["knife","அதை வைத்து விளையாடு"],["box","பையில் ஒளித்து வை"],["ball","தூக்கி எறி"]],"கூர்மையான பொருட்கள் காயப்படுத்தும். தொடாதே."],
+  ["plug","plug","மின் இணைப்பு அருகில் என்ன செய்ய வேண்டும்?",["stop","விரலை உள்ளே விடாதே"],[["plug","குண்டூசியால் குத்து"],["cup","தண்ணீர் ஊற்று"],["hand","ஈரக் கையால் தொடு"]],"மின் இணைப்பைத் தொடாதே. மின்சாரம் ஆபத்தானது."],
+  ["stranger","lollipop","தெரியாதவர் மிட்டாய் தருகிறார். என்ன செய்வாய்?",["stop","வேண்டாம் என்று சொல்லி அம்மாவிடம் சொல்"],[["lollipop","மிட்டாயை வாங்கு"],["car","அவருடன் போ"],["phone","போன் நம்பர் கொடு"]],"தெரியாதவர்களிடம் வேண்டாம் என்று சொல்லி, பெற்றோரிடம் சொல்."],
+  ["water","pool","ஆழமான தண்ணீரைப் பார்க்கிறாய். என்ன செய்வாய்?",["girl","பெரியவர்களுடன் மட்டும் இறங்கு"],[["pool","தனியாகக் குதி"],["boat","நண்பனைத் தள்ளு"],["ball","ஓரத்தில் ஓடு"]],"ஆழமான தண்ணீர் அருகே பெரியவர்களுடன் மட்டும் போ."],
+  ["playwhere","park","விளையாட எது பாதுகாப்பான இடம்?",["park","பூங்காவில்"],[["car","சாலையில்"],["bus","பேருந்து அருகில்"],["trafficlight","சிக்னலில்"]],"பூங்காவில் விளையாடு, சாலையில் விளையாடாதே."],
+  ["lost","police","கூட்டத்தில் தொலைந்துவிட்டாய். என்ன செய்வாய்?",["police","காவலரிடம் உதவி கேள்"],[["car","யாருடனாவது போ"],["park","அங்கும் இங்கும் ஓடு"],["lollipop","தெரியாதவரிடம் மிட்டாய் வாங்கு"]],"தொலைந்தால் அதே இடத்தில் நின்று காவலரிடம் உதவி கேள்."],
+  ["medicine","medicine","மருந்தை மிட்டாய் போலச் சாப்பிடலாமா?",["stop","கூடாது, பெற்றோர் தந்தால் மட்டும்"],[["medicine","ஆமாம், எப்போது வேண்டுமானாலும்"],["lollipop","ஆமாம், அது மிட்டாய்"],["cup","ஆமாம், தண்ணீரில் கலந்து"]],"பெற்றோர் அல்லது மருத்துவர் தந்தால் மட்டும் மருந்து சாப்பிடு."]],
+ kind:[
+  ["wrapper","bin","சாக்லேட் உறை கையில் இருக்கிறது. என்ன செய்வாய்?",["bin","குப்பைத் தொட்டியில் போடு"],[["park","பூங்காவில் வீசு"],["car","சாலையில் வீசு"],["bed","படுக்கைக்கு அடியில் ஒளி"]],"குப்பையை எப்போதும் குப்பைத் தொட்டியில் போடு."],
+  ["toys","box","பொம்மைகள் தரை முழுக்கக் கிடக்கின்றன. என்ன செய்வாய்?",["box","பெட்டியில் எடுத்து வை"],[["bed","அப்படியே விடு"],["bin","தூக்கி எறி"],["tv","டிவி பார்"]],"விளையாடிய பிறகு பொம்மைகளை எடுத்து வை."],
+  ["fall","girl","நண்பன் கீழே விழுந்துவிட்டான். என்ன செய்வாய்?",["hand","கை கொடுத்துத் தூக்கு"],[["happy","பார்த்துச் சிரி"],["ball","தொடர்ந்து விளையாடு"],["tv","டிவி பார்க்கப் போ"]],"அடிபட்ட நண்பனுக்கு உதவு."],
+  ["please","pen","நண்பனிடம் பென்சில் வேண்டும். என்ன சொல்வாய்?",["happy","தயவுசெய்து தருவாயா?"],[["angry","உடனே கொடு!"],["sad","அழுது கேள்"],["hand","பிடுங்கு"]],"கேட்கும்போது தயவுசெய்து என்று சொல்."],
+  ["thanks","giftbox","ஒருவர் பரிசு தருகிறார். என்ன சொல்வாய்?",["happy","நன்றி!"],[["angry","எனக்கு வேண்டாம்"],["sad","எதுவும் சொல்லாதே"],["bin","தூக்கி எறி"]],"யாராவது ஏதாவது தந்தால் நன்றி சொல்."],
+  ["sorry","boy","தெரியாமல் ஒருவர் மீது மோதிவிட்டாய். என்ன சொல்வாய்?",["sad","மன்னிக்கவும்!"],[["happy","சிரித்து ஓடு"],["angry","கத்து"],["ball","ஓடிக்கொண்டே இரு"]],"தவறு செய்தால் மன்னிப்புக் கேள்."],
+  ["tap","tap","குழாய் ஓடுகிறது, யாரும் பயன்படுத்தவில்லை. என்ன செய்வாய்?",["tap","குழாயை மூடு"],[["cup","ஓட விடு"],["ball","தண்ணீரில் விளையாடு"],["bed","தூங்கப் போ"]],"தண்ணீரைச் சேமி. குழாயை மூடு."],
+  ["light","bulb","யாரும் இல்லாத அறையில் விளக்கும் மின்விசிறியும் ஓடுகின்றன. என்ன செய்வாய்?",["bulb","அணைத்துவிடு"],[["fan","அப்படியே விடு"],["tv","டிவியையும் போடு"],["bed","தூங்கப் போ"]],"மின்சாரத்தைச் சேமி. தேவையில்லாத விளக்கை அணை."],
+  ["share","roti","நண்பன் மதிய உணவு கொண்டுவரவில்லை. என்ன செய்யலாம்?",["plate","உன் உணவைப் பகிர்ந்துகொள்"],[["chips","அவன் முன்னால் சாப்பிடு"],["happy","பார்த்துச் சிரி"],["bin","உணவைக் கொட்டிவிடு"]],"பகிர்ந்து கொடுத்தால் எல்லோரும் மகிழ்வார்கள்."],
+  ["listen","book","வகுப்பில் ஆசிரியர் பேசுகிறார். என்ன செய்வாய்?",["book","அமைதியாகக் கேள்"],[["ball","பந்து விளையாடு"],["angry","சத்தமாகப் பேசு"],["bed","தூங்கு"]],"ஆசிரியர் பேசும்போது அமைதியாகக் கேள்."],
+  ["plant","plant","செடிகளுக்கு என்ன செய்ய வேண்டும்?",["tap","தண்ணீர் ஊற்று"],[["flower","எல்லாப் பூக்களையும் பறி"],["bin","குப்பை கொட்டு"],["ball","தொட்டியை உதை"]],"செடிகளுக்குத் தண்ணீர் ஊற்றிப் பாதுகாப்போம்."],
+  ["turn","slide","சறுக்கு மரத்தில் விளையாடப் பலர் காத்திருக்கிறார்கள். என்ன செய்வாய்?",["slide","உன் முறைக்குக் காத்திரு"],[["angry","மற்றவர்களைத் தள்ளு"],["sad","சத்தமாக அழு"],["hand","நண்பனை இழு"]],"உன் முறைக்குக் காத்திருந்து நியாயமாக விளையாடு."]]};
+function habitQ(table,lang,key){
+  const [k,ctx,q,right,wrongs,learn]=next1(key,table);const n=LVL===1?1:LVL===2?2:3;
+  const lbl=(a,t)=>(D[a]?art(a,72):"")+`<span class="lbl">${t}</span>`;
+  const opts=shuffle([{html:lbl(right[0],right[1]),ok:true,txt:right[1],name:right[0]}].concat(sample(wrongs,n).map(w=>({html:lbl(w[0],w[1]),ok:false,txt:w[1],name:w[0]}))));
+  const say=lang==="ta"?TA:EN;
+  return {key:key+"-"+k,nogame:true,art:LVL<3&&D[ctx]?ctx:null,q,speak:say(q+" "+opts.map(o=>o.txt).join(". ")),opts,grid:n===1?"c2":n===2?"c3":"c2",
+    learn:(lang==="ta"?learnTA:learnEN)(right[0],learn)};}
+(function addHabits(){
+  const GA=SUBJECTS.find(s=>s.id==="ga"),TAS=SUBJECTS.find(s=>s.id==="ta");const G="Good habits and safety",GT="நல்ல பழக்கங்கள்";
+  if(GA)GA.units.push({group:G,id:"habhealth",t:"What Should I Do? Health",art:"toothbrush",ref:"Tap the right thing to do",gen:()=>habitQ(HAB_EN.health,"en","hh")},
+    {group:G,id:"habsafe",t:"What Should I Do? Safety",art:"zebra",ref:"Road, home and play safety",gen:()=>habitQ(HAB_EN.safety,"en","hs")},
+    {group:G,id:"habkind",t:"What Should I Do? Kind and Clean",art:"bin",ref:"Manners and keeping clean",gen:()=>habitQ(HAB_EN.kind,"en","hk")});
+  if(TAS)TAS.units.push({group:GT,id:"thabhealth",t:"என்ன செய்வேன்? உடல் நலம்",art:"toothbrush",ref:"சரியானதைத் தொடு",gen:()=>habitQ(HAB_TA.health,"ta","th")},
+    {group:GT,id:"thabsafe",t:"என்ன செய்வேன்? பாதுகாப்பு",art:"zebra",ref:"சாலை, வீடு, விளையாட்டு",gen:()=>habitQ(HAB_TA.safety,"ta","ts")},
+    {group:GT,id:"thabkind",t:"என்ன செய்வேன்? அன்பும் சுத்தமும்",art:"bin",ref:"நல்ல நடத்தை",gen:()=>habitQ(HAB_TA.kind,"ta","tk")});
+})();
+
+/* ---------- garden ---------- */
+const G_PER=5,G_COL=[["#ff6b6b","#ffd43b"],["#cc5de8","#fff3bf"],["#ff922b","#fff"],["#4dabf7","#ffe066"],["#f783ac","#ffd43b"],["#ffd43b","#a0461b"]];
+const gStore=()=>store.garden=store.garden||{n:0};
+function gPlantSvg(stage,ci,sz){const c=G_COL[ci%G_COL.length],s=sz||60;
+  const pot=`<path d="M38 96 H82 L76 118 H44Z" fill="#e8590c"/><rect x="34" y="90" width="52" height="10" rx="3" fill="#fd7e14"/>`;
+  let p="";
+  if(stage===0)p=`<ellipse cx="60" cy="88" rx="7" ry="5" fill="#a0461b"/>`;
+  if(stage>=1)p+=`<path d="M60 90 V${[0,76,62,48,40,34][stage]}" style="stroke:#2f9e44;stroke-width:5" fill="none"/>`;
+  if(stage>=1)p+=`<path d="M60 ${stage>=2?76:82} q-14 -4 -16 -14 q12 0 16 10Z" fill="#51cf66"/>`;
+  if(stage>=2)p+=`<path d="M60 ${stage>=3?64:72} q14 -4 16 -14 q-12 0 -16 10Z" fill="#51cf66"/>`;
+  if(stage===3)p+=`<ellipse cx="60" cy="44" rx="7" ry="10" fill="${c[0]}"/><path d="M53 48 Q60 56 67 48" fill="#51cf66"/>`;
+  if(stage===4)p+=`<ellipse cx="60" cy="38" rx="9" ry="13" fill="${c[0]}"/><path d="M51 42 Q60 52 69 42" fill="#51cf66"/>`;
+  if(stage>=5)p+=[0,60,120,180,240,300].map(a=>`<ellipse cx="60" cy="20" rx="8" ry="13" fill="${c[0]}" transform="rotate(${a} 60 34)"/>`).join("")+`<circle cx="60" cy="34" r="8" fill="${c[1]}"/>`;
+  return `<svg class="art plant" width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true">${p}${pot}</svg>`;}
+function gState(){const n=gStore().n;return{flowers:Math.floor(n/G_PER),stage:n%G_PER,n};}
+function gardenPot(){const g=gState(),b=el("button","btn gpot",gPlantSvg(g.stage,g.flowers,40)+`<b>${g.flowers}</b>`);b.setAttribute("aria-label","My garden");b.addEventListener("click",openGarden);return b;}
+function gardenGrow(){
+  const G=gStore();G.n++;save();const g=gState();
+  document.querySelectorAll(".gpot").forEach(b=>{b.innerHTML=(g.stage===0?gPlantSvg(5,g.flowers-1,40):gPlantSvg(g.stage,g.flowers,40))+`<b>${g.flowers}</b>`;b.classList.remove("grow");void b.offsetWidth;b.classList.add("grow");});
+  if(g.stage===0){const ta=SUB&&SUB.lang==="ta";setTimeout(()=>{chimeSound();bubble("#bubR",ta?"புதிய பூ பூத்தது!":"A new flower!");
+    const b=document.querySelector(".gpot");if(b){const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2);}
+    setTimeout(()=>document.querySelectorAll(".gpot").forEach(x=>x.innerHTML=gPlantSvg(0,g.flowers,40)+`<b>${g.flowers}</b>`),1400);},500);}
+}
+function gardenRow(){const g=gState(),ta=SUB&&SUB.lang==="ta",show=Math.min(g.flowers,9);
+  const r=el("button","btn gardenrow",`<span class="gtitle">${ta?"என் தோட்டம்":"My garden"}</span><span class="gplants">${Array.from({length:show},(_,i)=>gPlantSvg(5,g.flowers-show+i,40)).join("")}${gPlantSvg(g.stage,g.flowers,40)}</span><span class="gcount">${g.flowers} ${ta?"பூக்கள்":g.flowers===1?"flower":"flowers"}</span>`);
+  r.addEventListener("click",()=>{whoosh();openGarden();});return r;}
+function openGarden(){const g=gState(),ta=SUB&&SUB.lang==="ta",M=el("div","modal");const left=G_PER-g.stage;
+  const all=Array.from({length:Math.min(g.flowers,60)},(_,i)=>gPlantSvg(5,i,64)).join("");
+  M.innerHTML=`<div class="sheet garden"><h2>${ta?"என் தோட்டம்":"My garden"}</h2>
+   <div class="gbed">${all}${gPlantSvg(g.stage,g.flowers,64)}</div>
+   <div class="note">${ta?`${g.flowers} பூக்கள் பூத்திருக்கின்றன. இன்னும் ${left} சரியான பதில்களில் அடுத்த பூ பூக்கும்.`:`${g.flowers} ${g.flowers===1?"flower has":"flowers have"} bloomed. ${left} more right ${left===1?"answer":"answers"} and the next flower blooms.`}</div>
+   <div class="row"><button class="btn next" id="gOk">OK</button></div></div>`;
+  document.body.appendChild(M);M.querySelector("#gOk").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});
+  M.querySelectorAll(".gbed svg").forEach((s,i)=>{s.style.animationDelay=(i%12)*0.08+"s";});}
+
 /* ===================== v5.0 =====================
    1. Write letters with a finger (tracing), English and Tamil
    2. Say the answer with the microphone (browser speech service)
@@ -2756,7 +2923,7 @@ function traceNext(){
   qn++;tries=0;done=false;const ch=ROUND[qn-1],lang=UNIT.trace,T=v5t(lang);
   const C=$("#center");C.innerHTML="";C.scrollTop=0;
   const top=el("div","topbar");const bk=el("button","btn back",arrowL+"Home");bk.addEventListener("click",home);top.appendChild(bk);
-  top.appendChild(el("div","gname",`${UNIT.t}<span class="lvtag" style="--c:${LVCOL[LVL-1]}">${ui().levels[LVL-1]}</span>`));C.appendChild(top);
+  top.appendChild(el("div","gname",`${UNIT.t}<span class="lvtag" style="--c:${LVCOL[LVL-1]}">${ui().levels[LVL-1]}</span>`));top.appendChild(gardenPot());C.appendChild(top);
   const pr=el("div","progress");for(let i=1;i<=TOTAL;i++)pr.appendChild(el("i",i<qn?"done":i===qn?"now":""));C.appendChild(pr);
   const K=el("div","card trcard");C.appendChild(K);
   const sb=el("div","speakrow");const sp=el("button","btn speak",speakerSvg);sp.setAttribute("aria-label","Speak");sp.addEventListener("click",()=>say(trSay(ch,lang)));sb.appendChild(sp);K.appendChild(sb);
@@ -2857,7 +3024,7 @@ function traceBoard(board,meter,ch,lang){
   TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);pth.fill(0);showMeter({cov:0});if(hinted){hinted=false;guide();}},W,H};
 }
 function traceWin(gx,drawGlyph,ch,lang){
-  done=true;const first=tries===0;if(first){score++;store.stars++;}logAnswer(first);save();
+  done=true;const first=tries===0;if(first){score++;store.stars++;}logAnswer(first);gardenGrow();save();
   const W=TR.W,H=TR.H;const gr=gx.createLinearGradient(0,0,W,H);["#ff6b6b","#ffd43b","#51cf66","#4dabf7","#cc5de8"].forEach((c,i)=>gr.addColorStop(i/4,c));
   gx.clearRect(0,0,W,H);drawGlyph(gx,gr,1);
   const b=$("#center .trboard");if(b){b.classList.add("won");const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2);}
