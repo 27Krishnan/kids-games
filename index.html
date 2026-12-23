@@ -3035,17 +3035,6 @@ const trFree=()=>!!(UNIT&&(UNIT.free||(UNIT.numbers&&LVL===3)));
     {group:"Play and say",id:"aboutme",t:"About Me",art:"boy",ref:"My name is ...",gen:aboutQ,before:aboutBefore,noTest:true});
   if(X)X.units.push({group:"Puzzles",id:"jigsaw",t:"Picture Jigsaw",art:"butterfly",ref:"Drag the pieces into place",gen:jigQ,noTest:true},
     {group:"Puzzles",id:"shadow",t:"Find the Shadow",art:"cat",ref:"Match each thing to its shadow",gen:shadowQ});
-  if(WR){const d=n=>Array.from({length:n},(_,i)=>String(i));
-    WR.units.push({group:"Numbers",id:"wn0",t:"Numbers 0 – 9",art:"six",ref:"0 1 2 3 4 5 6 7 8 9",trace:"en",numbers:true,letters:d(10)},
-      {group:"Numbers",id:"wn1",t:"Numbers 10 – 15",art:"six",ref:"10 11 12 13 14 15",trace:"en",numbers:true,letters:["10","11","12","13","14","15"]},
-      {group:"Numbers",id:"wn2",t:"Numbers 16 – 20",art:"six",ref:"16 17 18 19 20",trace:"en",numbers:true,letters:["16","17","18","19","20"]},
-      {group:"Numbers",id:"wn3",t:"Big Numbers",art:"six",ref:"25 50 75 99 100 120",trace:"en",numbers:true,letters:["25","30","50","75","99","100","120"]},
-      {group:"Numbers",id:"wnw",t:"Number Names: one – six",art:"book",ref:"one two three four five six",trace:"en",letters:["one","two","three","four","five","six"]},
-      {group:"Writing tests",id:"wtn",t:"Test: Write the Number",art:"star",ref:"Hear it, write it, no lines to trace",trace:"en",numbers:true,free:true,pickFrom:d(10).concat(["10","12","15","20","50","100"]),pickN:6},
-      {group:"Writing tests",id:"wtc",t:"Test: Capital Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),pickN:6},
-      {group:"Writing tests",id:"wts",t:"Test: Small Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"abcdefghijklmnopqrstuvwxyz".split(""),pickN:6},
-      {group:"Writing tests",id:"wtt",t:"Test: உயிர் எழுத்துகள்",art:"star",ref:"கோடு இல்லாமல் எழுது",trace:"ta",free:true,pickFrom:["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ"],pickN:6});
-    WR.units.forEach(u=>{if(u.pickFrom)Object.defineProperty(u,"letters",{get(){return sample(u.pickFrom,u.pickN);},configurable:true});});}
   /* a short test at the end of each question section: mixed questions, one try each */
   SUBJECTS.forEach(s=>{if(s.id==="wr")return;const pool=s.units.filter(u=>u.gen&&!u.noTest&&!u.before);if(pool.length<2)return;
     const ta=s.lang==="ta";
@@ -3066,6 +3055,19 @@ function examWrong(b,e){
   afterSpeak=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(go,1500);};
   say([[msg,lang]].concat(answerSpeech()),false,afterSpeak);
 }
+
+/* number writing and writing tests, added into the Write section when it is built (v5.js) */
+function addWR52(U){const WR={units:U};const d=n=>Array.from({length:n},(_,i)=>String(i));
+    WR.units.push({group:"Numbers",id:"wn0",t:"Numbers 0 – 9",art:"six",ref:"0 1 2 3 4 5 6 7 8 9",trace:"en",numbers:true,letters:d(10)},
+      {group:"Numbers",id:"wn1",t:"Numbers 10 – 15",art:"six",ref:"10 11 12 13 14 15",trace:"en",numbers:true,letters:["10","11","12","13","14","15"]},
+      {group:"Numbers",id:"wn2",t:"Numbers 16 – 20",art:"six",ref:"16 17 18 19 20",trace:"en",numbers:true,letters:["16","17","18","19","20"]},
+      {group:"Numbers",id:"wn3",t:"Big Numbers",art:"six",ref:"25 50 75 99 100 120",trace:"en",numbers:true,letters:["25","30","50","75","99","100","120"]},
+      {group:"Numbers",id:"wnw",t:"Number Names: one – six",art:"book",ref:"one two three four five six",trace:"en",letters:["one","two","three","four","five","six"]},
+      {group:"Writing tests",id:"wtn",t:"Test: Write the Number",art:"star",ref:"Hear it, write it, no lines to trace",trace:"en",numbers:true,free:true,pickFrom:d(10).concat(["10","12","15","20","50","100"]),pickN:6},
+      {group:"Writing tests",id:"wtc",t:"Test: Capital Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),pickN:6},
+      {group:"Writing tests",id:"wts",t:"Test: Small Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"abcdefghijklmnopqrstuvwxyz".split(""),pickN:6},
+      {group:"Writing tests",id:"wtt",t:"Test: உயிர் எழுத்துகள்",art:"star",ref:"கோடு இல்லாமல் எழுது",trace:"ta",free:true,pickFrom:["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ"],pickN:6});
+    WR.units.forEach(u=>{if(u.pickFrom)Object.defineProperty(u,"letters",{get(){return sample(u.pickFrom,u.pickN);},configurable:true});});}
 
 /* ===================== v5.0 =====================
    1. Write letters with a finger (tracing), English and Tamil
@@ -3111,6 +3113,7 @@ const TR_WORD={A:"Apple",B:"Ball",C:"Cat",D:"Dog",E:"Elephant",F:"Fish",G:"Goat"
   chunk(uyir,7).forEach((c,i)=>U.push({id:"wu"+i,group:"தமிழ் உயிர் எழுத்துகள்",t:`உயிர் ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:i?"ladder":"leaf",trace:"ta",letters:c}));
   chunk(mei,6).forEach((c,i)=>U.push({id:"wm"+i,group:"தமிழ் மெய் எழுத்துகள்",t:`மெய் ${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:"pen",trace:"ta",letters:c}));
   chunk(ka,6).forEach((c,i)=>U.push({id:"wk"+i,group:"உயிர்மெய்: க வரிசை",t:`${c[0]} – ${c[c.length-1]}`,ref:c.join(" "),art:"book",trace:"ta",letters:c}));
+  addWR52(U);
   const at=Math.min(2,SUBJECTS.length);
   SUBJECTS.splice(at,0,{id:"wr",name:"Write · எழுது",lang:"en",color:"#e8590c",art:"pen",book:"Trace English and Tamil letters with your finger",units:U});
 })();
