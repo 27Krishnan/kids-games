@@ -13,3 +13,4 @@ Since v4.9 the team has eight heroes, each side has a drum, and tapping the sun 
 
 - v5.0: write letters with a finger, say the answer, talk to Kili, sticker album, parents page.
 - v5.1: good-habit scenes (English and Tamil) and a garden that grows with right answers.
+- v5.2: sound blending, jigsaw, shadows, shop game, About Me (details stay on the device), number writing with tests, short tests, Tamil reading stage.

@@ -543,6 +543,34 @@ svg.art{overflow:visible}
 @keyframes gPop{0%{transform:scale(0)}100%{transform:none}}
 .plant{overflow:visible}
 @media (prefers-reduced-motion:reduce){.gpot.grow svg,.gbed svg{animation:none}}
+/* ===== v5.2 ===== */
+.trmeter.hide{display:none}
+.numword{font-size:30px;color:#e8590c}
+.trdone{padding:10px 22px}
+.unit.locked{opacity:.5;filter:grayscale(.6)}
+.lockbadge{position:absolute;top:8px;right:10px;font-size:18px}
+.unit{position:relative}
+.phon{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.phtile{min-width:64px;height:72px;padding:0 10px;border-radius:16px;background:#fff3bf;font-size:40px;font-weight:900;color:#e8590c;box-shadow:0 4px 0 #ffd43b}
+.phtile.on{background:#d3f9d8;color:#2b8a3e;box-shadow:0 4px 0 #8ce99a}
+.phword{flex-basis:100%;text-align:center;font-size:0;font-weight:900;color:#5f3dc4;transition:font-size .3s}
+.phon.blend .phword{font-size:44px}
+.jig{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0}
+.jboard{position:relative;background:#f8f9fa;border:3px dashed #d0bfff;border-radius:12px}
+.jboard.done{border:3px solid #51cf66;animation:trWin .6s ease}
+.jslot{position:absolute;box-sizing:border-box;border:1px dashed #e5dbff}
+.jtray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%}
+.jpiece{position:relative;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);touch-action:none;cursor:grab}
+.jslot .jpiece{box-shadow:none;border-radius:0}
+.jpiece.sel{outline:4px solid #7950f2}
+.jpiece.shake{animation:jshake .35s}
+@keyframes jshake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+.jin{position:absolute;pointer-events:none}
+.shadow svg *,.shadowart *{fill:#2b2340!important;stroke:#2b2340!important}
+.bigshadow{display:flex;justify-content:center}
+.pme{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pme input,.sheet input[type=text]{font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;border:2px solid #e3dcf7;user-select:text;-webkit-user-select:text;min-width:0}
+@media (max-width:520px){.pme{grid-template-columns:1fr}.phtile{min-width:52px;height:60px;font-size:32px}}
 
 </style>
 </head>
@@ -2333,7 +2361,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.1 · 23 Dec 2026";
+const VERSION="v5.2 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -2480,7 +2508,8 @@ function home(){
   SUB.units.forEach((u,i)=>{
     if(u.group&&u.group!==lastG){lastG=u.group;g.appendChild(el("div","ugroup",u.group));}
     const card=el("button","btn unit"+(SUB.lang==="ta"?" tunit":""),`<div class="pic">${art(u.art,70)}</div><h3>${i+1}. ${u.t}</h3><span class="ref">${u.ref}</span><div class="best">${levelDots(SUB,u)}</div>`);
-    card.addEventListener("click",()=>levelPick(SUB,u));g.appendChild(card);});
+    const lk=unitLocked(SUB,u);if(lk){card.classList.add("locked");card.appendChild(el("span","lockbadge","🔒"));}
+    card.addEventListener("click",()=>unitLocked(SUB,u)?lockedMsg(u):levelPick(SUB,u));g.appendChild(card);});
   C.appendChild(g);
   charMove("L","idle");charMove("R",pick(chOf("R").cheer));bubble("#bubR",ui().bubble);
   setTimeout(checkNewSticker,900);
@@ -2505,11 +2534,12 @@ function makeRound(){
   LVL=UNIT._lvl;resetDecks();const out=[],seen=new Set(),objs=new Set();let guard=0;
   // a round never repeats an object or sentence; a lesson with fewer than 10 different items gets a shorter round
   while(out.length<MAXQ&&guard<400){guard++;let q=null;try{q=UNIT.gen();}catch(e){q=null;}if(!q)continue;
-    const k=sig(q),o=objKey(q);if(seen.has(k)||objs.has(o))continue;seen.add(k);objs.add(o);out.push(q);}
-  while(out.length<MINQ){const q=UNIT.gen();if(q)out.push(q);}
+    if(!tamilOk(q))continue;const k=sig(q),o=objKey(q);if(seen.has(k)||objs.has(o))continue;seen.add(k);objs.add(o);out.push(q);}
+  let g2=0;while(out.length<MINQ&&g2<300){g2++;let q=null;try{q=UNIT.gen();}catch(e){}if(q&&tamilOk(q))out.push(q);}
   return out;
 }
 function start(s,u,l,retest){SUB=s;UNIT=u;if(l)u._lvl=l;LVL=u._lvl||1;qn=0;score=0;
+  if(u.before&&u.before()===false)return;
   if(u.trace)return traceStart();
   if(!retest||!ROUND.length||ROUND._unit!==u||ROUND._lvl!==LVL){ROUND=makeRound();ROUND._unit=u;ROUND._lvl=LVL;}
   else ROUND.forEach(q=>{if(q.opts)q.opts=shuffle(q.opts);});
@@ -2536,7 +2566,8 @@ function next(){
   if(cur.prompt)K.appendChild(el("div","prompt",cur.prompt));
   if(cur.caption)K.appendChild(el("div","cap",cur.caption));
   if(cur.word)K.appendChild(el("div","word"+(cur.tamil?" tamil":""),cur.word));
-  if(cur.type==="plant"){K.querySelectorAll(".plantpick .part").forEach(g=>g.addEventListener("click",e=>{if(done)return;const ok=g.getAttribute("data-part")===cur.part;g.classList.add(ok?"hl":"wr");if(!ok)setTimeout(()=>g.classList.remove("wr"),500);answer(null,ok,e);}));}
+  if(cur.custom){cur.custom(K,cur);}
+  else if(cur.type==="plant"){K.querySelectorAll(".plantpick .part").forEach(g=>g.addEventListener("click",e=>{if(done)return;const ok=g.getAttribute("data-part")===cur.part;g.classList.add(ok?"hl":"wr");if(!ok)setTimeout(()=>g.classList.remove("wr"),500);answer(null,ok,e);}));}
   else{let grid=cur.grid||"c3";const n=cur.opts.length,longest=Math.max(...cur.opts.map(o=>strip(o.html).length));
     if(grid==="c3"&&n===4)grid="c2";if(grid==="c3"&&n===2)grid="c2";if(longest>22&&grid!=="c1")grid=n<=3?"c1":"c2";
     const mode=gameMode(cur,qn);
@@ -2571,6 +2602,7 @@ function answer(b,ok,e){
     say([[p,lang]].concat(answerSpeech()),false,afterSpeak);
     setTimeout(()=>{try{n.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(x){}},150);
   }else{
+    if(UNIT&&UNIT.exam)return examWrong(b,e);
     tries++;if(tries===1)logMiss(rightLabel(cur));oops();charMove("R","think",1400);bubble("#bubR",ui().tryAgain);
     if(b){b.classList.add("bad");setTimeout(()=>{b.classList.remove("bad");b.classList.add("dim");},380);}
     fb.innerHTML=`<div class="try">${ui().tryAgain}</div>`;
@@ -2631,6 +2663,7 @@ function showShelf(){const M=el("div","modal");const all=store.prizes||[];
 const GHINT={en:{bubbles:"Pop the right bubble!",balloon:"Pop the right balloon!",basket:"Drag the right one into the basket!"},
  ta:{bubbles:"சரியான குமிழியைத் தொடு!",balloon:"சரியான பலூனைத் தொடு!",basket:"சரியானதைக் கூடைக்குள் இழு!"}};
 function gameMode(c,n){
+  if(c.mode&&c.opts&&c.opts.length>=2&&c.opts.length<=4)return c.mode;
   if(c.nogame||c.type||c.later||c.passage||!c.opts||c.opts.length<2||c.opts.length>4||n%3!==2)return null;
   const pics=c.opts.every(o=>/<svg/.test(o.html)),short=c.opts.every(o=>strip(o.html).length<=14);
   if(pics)return rnd(2)?"bubbles":"basket";
@@ -2864,6 +2897,176 @@ function openGarden(){const g=gState(),ta=SUB&&SUB.lang==="ta",M=el("div","modal
   document.body.appendChild(M);M.querySelector("#gOk").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});
   M.querySelectorAll(".gbed svg").forEach((s,i)=>{s.style.animationDelay=(i%12)*0.08+"s";});}
 
+/* ===================== v5.2 =====================
+   Sound blending, jigsaw, shadow match, shop game, About me,
+   number writing with checking, short tests, Tamil reading stage
+=================================================== */
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Tamil reading stage: only show what he can read ---------- */
+const TA_STAGES=[
+ ["உயிர் எழுத்துகள் மட்டும் (அ ஆ இ ...)","Vowels only (அ ஆ இ ...)"],
+ ["+ மெய் எழுத்துகள் (க் ங் ச் ...)","+ consonants with dot (க் ங் ச் ...)"],
+ ["+ அ, ஆ வரிசை (க கா, ம மா ...)","+ the அ and ஆ rows (க கா, ம மா ...)"],
+ ["+ இ, ஈ வரிசை (கி கீ ...)","+ the இ and ஈ rows (கி கீ ...)"],
+ ["+ உ, ஊ வரிசை (கு கூ ...)","+ the உ and ஊ rows (கு கூ ...)"],
+ ["+ எ, ஏ, ஐ வரிசை (கெ கே கை ...)","+ the எ, ஏ and ஐ rows (கெ கே கை ...)"],
+ ["எல்லா எழுத்துகளும்","All letters"]];
+const taStage=()=>store.taStage||5;
+function taNeed(text){let need=0;const s=String(text||"");
+  for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c<0x0B80||c>0x0BFF)continue;
+    if((c>=0x0B85&&c<=0x0B94)||c===0x0B83){need=Math.max(need,1);continue;}
+    if(c>=0x0B95&&c<=0x0BB9){if(c===0x0B9C||c>=0x0BB7){need=7;continue;}const n=s.charCodeAt(i+1);let st=3;
+      if(n===0x0BCD)st=2;else if(n===0x0BBE)st=3;else if(n===0x0BBF||n===0x0BC0)st=4;else if(n===0x0BC1||n===0x0BC2)st=5;
+      else if(n>=0x0BC6&&n<=0x0BC8)st=6;else if(n>=0x0BCA&&n<=0x0BCC)st=7;need=Math.max(need,st);}}
+  return need;}
+/* what the child has to read to answer: the options and the word or sentence shown, not the spoken instruction */
+function tamilOk(q){if(!q||!SUB||SUB.lang!=="ta")return true;const st=taStage();if(st>=7)return true;
+  const parts=[q.prompt,q.word,q.caption,q.passage].concat((q.opts||[]).map(o=>(o.txt||"")+" "+strip(o.html||"")));
+  return parts.every(p=>taNeed(strip(String(p||"")))<=st);}
+function unitLocked(s,u){if(!s||s.lang!=="ta"||u.trace||taStage()>=7)return false;const st=taStage();u._ok=u._ok||{};
+  if(u._ok[st]==null){const keepL=LVL,keepS=SUB;SUB=s;let ok=0;try{for(const l of [1,2,3]){LVL=l;for(let i=0;i<14;i++){let q=null;try{q=u.gen();}catch(e){}if(q&&tamilOk(q))ok++;}}}catch(e){}LVL=keepL;SUB=keepS;resetDecks();u._ok[st]=ok>=6;}
+  return !u._ok[st];}
+function lockedMsg(u){bubble("#bubR","இன்னும் சில எழுத்துகள் படித்த பிறகு!");say([["இந்தப் பாடத்துக்கு இன்னும் சில எழுத்துகள் தெரிய வேண்டும். பெற்றோர் பக்கத்தில் நிலையை மாற்றலாம்.","ta"]]);}
+
+/* ---------- 1. sound blending ---------- */
+const SND={a:"ah",b:"buh",c:"kuh",d:"duh",e:"eh",f:"fff",g:"guh",h:"huh",i:"ih",j:"juh",k:"kuh",l:"lll",m:"mmm",n:"nnn",o:"aw",p:"puh",r:"rrr",s:"sss",t:"tuh",u:"uh",v:"vvv",w:"wuh",x:"ks",y:"yuh",z:"zzz"};
+const CVC=["cat","dog","bus","sun","hen","pig","cup","pen","bed","fan","box","hat","mat","pot"].filter(w=>D[w]);
+const CCVC=["frog","crab","duck","fish","ship","milk","nest","tent","flag","star","bell"].filter(w=>D[w]);
+function phonQ(){
+  const list=LVL===3?CCVC:CVC,w=next1("phon",list),n=LVL===1?1:LVL===2?2:3;
+  const wr=sample(list.concat(LVL===3?CVC:[]).filter(x=>x!==w),n);
+  const letters=w==="duck"?["d","u","ck"]:w==="fish"?["f","i","sh"]:w==="ship"?["sh","i","p"]:w==="bell"?["b","e","ll"]:w.split("");
+  const sOf=l=>l==="ck"?"kuh":l==="sh"?"shh":l==="ll"?"lll":SND[l];
+  return {key:"phon-"+w,nogame:true,q:"Tap each sound, then find the picture.",speak:EN("Tap each sound. Then find the picture."),
+    prompt:`<div class="phon" data-w="${w}">${letters.map(l=>`<button class="btn phtile" data-s="${sOf(l)}">${l}</button>`).join("")}<div class="phword">${w}</div></div>`,
+    opts:picOpt([w].concat(wr),w),grid:n===1?"c2":n===2?"c3":"c2",learn:learnEN(w,`${letters.join(" - ")} makes <b>${w}</b>.`,`${letters.map(sOf).join(", ")}. ${w}.`)};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".phtile");if(!t)return;
+  const box=t.closest(".phon");t.classList.add("on");if(t.animate)t.animate([{transform:"scale(1)"},{transform:"scale(1.25)"},{transform:"scale(1)"}],{duration:300});
+  const all=[...box.querySelectorAll(".phtile")];
+  if(all.every(x=>x.classList.contains("on"))&&!box.classList.contains("blend")){box.classList.add("blend");say([[all.map(x=>x.dataset.s).join(", ")+".  "+box.dataset.w+"!","en"]],true);}
+  else say([[t.dataset.s,"en"]],true);});
+
+/* ---------- 2. jigsaw ---------- */
+const JIG=["apple","cat","elephant","fish","butterfly","house","tree","car","aeroplane","ship","rocket","lion","cow","duck","teddy","umbrella","kite","bus","train","peacock"].filter(x=>D[x]);
+function jigQ(){const it=next1("jig",JIG),g=LVL===1?[2,2]:LVL===2?[2,3]:[3,3];
+  return {key:"jig-"+it,nogame:true,custom:jigsawUI,item:it,grid2:g,q:"Put the pieces together!",speak:EN("Put the pieces together. What picture is it?"),opts:[],
+    learn:learnEN(it,`It is a <b>${it}</b>!`)};}
+function jigsawUI(K,q){
+  const [r,c]=q.grid2,S=Math.min(260,(K.clientWidth||320)-40),pw=S/c,ph=S/r,pieces=[];
+  const wrap=el("div","jig");const board=el("div","jboard");board.style.width=S+"px";board.style.height=S+"px";
+  const tray=el("div","jtray");wrap.appendChild(board);wrap.appendChild(tray);K.appendChild(wrap);
+  const svg=art(q.item,S).replace("<svg",`<svg style="width:${S}px;height:${S}px"`);
+  for(let i=0;i<r*c;i++){const R=Math.floor(i/c),C=i%c;
+    const slot=el("div","jslot");slot.style.cssText=`left:${C*pw}px;top:${R*ph}px;width:${pw}px;height:${ph}px`;slot.dataset.i=i;board.appendChild(slot);
+    const p=el("div","jpiece",`<div class="jin" style="left:${-C*pw}px;top:${-R*ph}px">${svg}</div>`);p.style.width=pw+"px";p.style.height=ph+"px";p.dataset.i=i;pieces.push(p);}
+  shuffle(pieces).forEach(p=>tray.appendChild(p));
+  let sel=null,left=r*c;
+  const place=(p,slot,ev)=>{if(p.dataset.i!==slot.dataset.i||slot.firstChild){oops();p.classList.add("shake");setTimeout(()=>p.classList.remove("shake"),400);return false;}
+    p.style.transform="";p.classList.remove("sel");slot.appendChild(p);p.classList.add("placed");whoosh();left--;
+    if(left===0){board.classList.add("done");say([[`It is a ${q.item}!`,"en"]]);setTimeout(()=>answer(null,true,ev||{clientX:innerWidth/2,clientY:innerHeight/2}),700);}return true;};
+  pieces.forEach(p=>{let st=null;
+    p.addEventListener("pointerdown",e=>{if(p.classList.contains("placed")||done)return;e.preventDefault();st={x:e.clientX,y:e.clientY,moved:false};try{p.setPointerCapture(e.pointerId);}catch(x){}});
+    p.addEventListener("pointermove",e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.abs(dx)+Math.abs(dy)>8)st.moved=true;if(st.moved){p.style.transform=`translate(${dx}px,${dy}px)`;p.style.zIndex=5;}});
+    const up=e=>{if(!st)return;const moved=st.moved;st=null;p.style.zIndex="";
+      if(moved){p.style.visibility="hidden";const t=document.elementFromPoint(e.clientX,e.clientY);p.style.visibility="";const slot=t&&t.closest&&t.closest(".jslot");
+        if(!slot||!place(p,slot,e))p.style.transform="";return;}
+      if(sel)sel.classList.remove("sel");sel=p;p.classList.add("sel");};
+    p.addEventListener("pointerup",up);p.addEventListener("pointercancel",()=>{st=null;p.style.transform="";});});
+  board.querySelectorAll(".jslot").forEach(s=>s.addEventListener("click",e=>{if(sel&&!done)place(sel,s,e);}));
+  K._solve=()=>{pieces.forEach(p=>{if(!p.classList.contains("placed"))place(p,board.querySelector(`.jslot[data-i="${p.dataset.i}"]`));});};
+}
+
+/* ---------- 3. shadow match ---------- */
+const SHAD=["apple","banana","cat","elephant","fish","bird","cow","umbrella","kite","house","tree","car","aeroplane","ship","rocket","star","moon","bell","cup","chair","teddy","butterfly","lion","snake","duck","hat","giraffe","rabbit","monkey","bicycle","hen","owl"].filter(x=>D[x]);
+const shad=x=>`<span class="shadow">${art(x,72)}</span>`;
+function shadowQ(){const it=next1("shad",SHAD),n=LVL===1?1:LVL===2?2:3,wr=sample(SHAD.filter(x=>x!==it),n);
+  if(LVL<3)return {key:"shad-"+it,nogame:true,art:it,q:`Which shadow belongs to the ${it}?`,speak:EN(`Which shadow belongs to the ${it}?`),
+    opts:shuffle([it].concat(wr)).map(x=>({html:shad(x),ok:x===it,name:x})),grid:n===1?"c2":"c3",learn:learnEN(it,`That is the <b>${it}</b>'s shadow.`)};
+  return {key:"shad3-"+it,nogame:true,prompt:`<div class="bigshadow">${art(it,150).replace('class="art','class="art shadowart')}</div>`,q:"Whose shadow is this?",speak:EN("Whose shadow is this?"),
+    opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",learn:learnEN(it,`It is the <b>${it}</b>'s shadow.`)};}
+
+/* ---------- 4. shop game ---------- */
+const SHOP={eat:["banana","apple","cake","milk","roti","rice","carrot","icecream"],wear:["hat","tshirt","sweater","raincoat","tie","coat"],play:["ball","kite","teddy","toycar"],school:["book","pen"]};
+Object.keys(SHOP).forEach(k=>SHOP[k]=SHOP[k].filter(x=>D[x]));
+const SHOPALL=[].concat(...Object.values(SHOP));
+const nameOf=x=>({icecream:"an ice cream",tshirt:"a T-shirt",toycar:"a toy car",milk:"some milk",rice:"some rice",roti:"a roti",apple:"an apple",umbrella:"an umbrella"}[x]||"a "+x);
+function shopQ(){
+  if(LVL<3){const it=next1("shop",SHOPALL),wr=sample(SHOPALL.filter(x=>x!==it),LVL===1?2:3);
+    return {key:"shop-"+it,mode:"basket",q:`A customer says: "Give me ${nameOf(it)}, please."`,speak:EN(`Give me ${nameOf(it)}, please.`),
+      opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",learn:learnEN(it,`Here is ${nameOf(it)}. Thank you!`)};}
+  const cat=pick(["eat","wear","play"]),it=next1("shop3"+cat,SHOP[cat]),wr=sample(SHOPALL.filter(x=>!SHOP[cat].includes(x)),3);
+  const what={eat:"something to eat",wear:"something to wear",play:"something to play with"}[cat];
+  return {key:"shop3-"+it,mode:"basket",q:`A customer says: "Give me ${what}, please."`,speak:EN(`Give me ${what}, please.`),opts:picOpt([it].concat(wr),it,x=>cap(x)),grid:"c2",
+    learn:learnEN(it,`Here is ${nameOf(it)}. You can ${cat==="play"?"play with":cat} it.`)};}
+
+/* ---------- 5. About me (names stay on this device) ---------- */
+const me=()=>store.me||{};
+function aboutBefore(){if(me().child)return true;
+  const C=$("#center");C.innerHTML="";const top=el("div","topbar");const bk=el("button","btn back",arrowL+"Home");bk.addEventListener("click",home);top.appendChild(bk);C.appendChild(top);
+  const K=el("div","card",`<h2>About Me</h2><p class="q">Ask Amma or Appa to type your name on the Parents page.</p>`);
+  const b=el("button","btn next","Open Parents page");b.addEventListener("click",()=>openParents(true));K.appendChild(b);C.appendChild(K);
+  say([["Ask Amma or Appa to type your name on the Parents page.","en"]]);return false;}
+const COLOURS=["red","blue","green","yellow","pink","orange","purple","black","white"];
+function aboutQ(){const m=me(),names=[m.child,m.father,m.mother].filter(Boolean).map(esc);
+  const L=[];const nm=t=>`<span class="oen">${t}</span>`;
+  const others=a=>sample(names.filter(x=>x!==a),Math.min(LVL===1?1:2,names.length-1));
+  if(m.child){const c=esc(m.child);L.push({key:"me-name",q:"What is your name?",speak:EN("What is your name?"),opts:shuffle([c].concat(others(c))).map(x=>({html:nm(x),txt:x,ok:x===c,cls:"word1"})),learn:learnEN("boy",`My name is <b>${c}</b>.`)});
+    L.push({key:"me-say",q:"Say it: complete the sentence.",word:`My name is <span class="blank">____</span>.`,speak:EN("My name is, blank."),opts:shuffle([c].concat(others(c))).map(x=>({html:nm(x),txt:x,ok:x===c,cls:"word1"})),learn:learnEN("boy",`My name is <b>${c}</b>.`)});}
+  if(m.father&&names.length>1){const f=esc(m.father);L.push({key:"me-father",q:"What is your father's name?",speak:EN("What is your father's name?"),opts:shuffle([f].concat(others(f))).map(x=>({html:nm(x),txt:x,ok:x===f,cls:"word1"})),learn:learnEN(null,`My father's name is <b>${f}</b>.`)});}
+  if(m.mother&&names.length>1){const o=esc(m.mother);L.push({key:"me-mother",q:"What is your mother's name?",speak:EN("What is your mother's name?"),opts:shuffle([o].concat(others(o))).map(x=>({html:nm(x),txt:x,ok:x===o,cls:"word1"})),learn:learnEN(null,`My mother's name is <b>${o}</b>.`)});}
+  L.push({key:"me-country",q:"Which country do you live in?",speak:EN("Which country do you live in?"),opts:shuffle(["India","Japan","America"].slice(0,LVL===1?2:3)).map(x=>({html:nm(x),txt:x,ok:x==="India",cls:"word1"})),learn:learnEN("flag","I live in <b>India</b>.")});
+  if(m.cls){const k=esc(m.cls),pool=["LKG","UKG","Class 1","Class 2","Class 3"].filter(x=>x.toLowerCase()!==String(m.cls).toLowerCase());
+    L.push({key:"me-class",q:"Which class are you in?",speak:EN("Which class are you in?"),opts:shuffle([k].concat(sample(pool,LVL===1?1:2))).map(x=>({html:nm(x),txt:x,ok:x===k,cls:"word1"})),learn:learnEN("school",`I am in <b>${k}</b>.`)});}
+  if(m.colour){const k=String(m.colour).toLowerCase().trim(),pool=COLOURS.filter(x=>x!==k);if(k)L.push({key:"me-colour",q:"What is your favourite colour?",speak:EN("What is your favourite colour?"),opts:shuffle([esc(k)].concat(sample(pool,LVL===1?1:2))).map(x=>({html:nm(x),txt:x,ok:x===esc(k),cls:"word1"})),learn:learnEN("rainbow",`My favourite colour is <b>${esc(k)}</b>.`)});}
+  L.push({key:"me-hello",q:"How do you greet your teacher in the morning?",speak:EN("How do you greet your teacher in the morning?"),opts:shuffle(["Good morning!","Good night!","Bye-bye!"].slice(0,LVL===1?2:3)).map(x=>({html:nm(x),txt:x,ok:x==="Good morning!",cls:"word1"})),learn:learnEN("sun","<b>Good morning</b>, teacher!")});
+  L.push({key:"me-feel",q:"How do you say you are happy?",speak:EN("How do you say you are happy?"),opts:shuffle(["I am happy.","I am sad.","I am angry."].slice(0,LVL===1?2:3)).map(x=>({html:nm(x),txt:x,ok:x==="I am happy.",cls:"word1"})),learn:learnEN("happy","<b>I am happy.</b>")});
+  return next1("me"+names.join("|")+(m.cls||"")+(m.colour||""),L);}
+
+/* ---------- 6. numbers for writing ---------- */
+const NUMW={0:"zero",1:"one",2:"two",3:"three",4:"four",5:"five",6:"six",7:"seven",8:"eight",9:"nine",10:"ten",11:"eleven",12:"twelve",13:"thirteen",14:"fourteen",15:"fifteen",16:"sixteen",17:"seventeen",18:"eighteen",19:"nineteen",20:"twenty",25:"twenty-five",30:"thirty",40:"forty",50:"fifty",60:"sixty",75:"seventy-five",80:"eighty",99:"ninety-nine",100:"one hundred",120:"one hundred and twenty"};
+const trFree=()=>!!(UNIT&&(UNIT.free||(UNIT.numbers&&LVL===3)));
+
+/* ---------- add everything to the sections ---------- */
+(function addV52(){
+  const LC=SUBJECTS.find(s=>s.id==="lc"),X=SUBJECTS.find(s=>s.id==="x"),WR=SUBJECTS.find(s=>s.id==="wr");
+  if(LC)LC.units.push({group:"Play and say",id:"blend",t:"Sound It Out: c-a-t",art:"cat",ref:"Blend sounds into words",gen:phonQ},
+    {group:"Play and say",id:"shop",t:"Shop Game",art:"banana",ref:"Give the customer what they ask for",gen:shopQ},
+    {group:"Play and say",id:"aboutme",t:"About Me",art:"boy",ref:"My name is ...",gen:aboutQ,before:aboutBefore,noTest:true});
+  if(X)X.units.push({group:"Puzzles",id:"jigsaw",t:"Picture Jigsaw",art:"butterfly",ref:"Drag the pieces into place",gen:jigQ,noTest:true},
+    {group:"Puzzles",id:"shadow",t:"Find the Shadow",art:"cat",ref:"Match each thing to its shadow",gen:shadowQ});
+  if(WR){const d=n=>Array.from({length:n},(_,i)=>String(i));
+    WR.units.push({group:"Numbers",id:"wn0",t:"Numbers 0 – 9",art:"six",ref:"0 1 2 3 4 5 6 7 8 9",trace:"en",numbers:true,letters:d(10)},
+      {group:"Numbers",id:"wn1",t:"Numbers 10 – 15",art:"six",ref:"10 11 12 13 14 15",trace:"en",numbers:true,letters:["10","11","12","13","14","15"]},
+      {group:"Numbers",id:"wn2",t:"Numbers 16 – 20",art:"six",ref:"16 17 18 19 20",trace:"en",numbers:true,letters:["16","17","18","19","20"]},
+      {group:"Numbers",id:"wn3",t:"Big Numbers",art:"six",ref:"25 50 75 99 100 120",trace:"en",numbers:true,letters:["25","30","50","75","99","100","120"]},
+      {group:"Numbers",id:"wnw",t:"Number Names: one – six",art:"book",ref:"one two three four five six",trace:"en",letters:["one","two","three","four","five","six"]},
+      {group:"Writing tests",id:"wtn",t:"Test: Write the Number",art:"star",ref:"Hear it, write it, no lines to trace",trace:"en",numbers:true,free:true,pickFrom:d(10).concat(["10","12","15","20","50","100"]),pickN:6},
+      {group:"Writing tests",id:"wtc",t:"Test: Capital Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),pickN:6},
+      {group:"Writing tests",id:"wts",t:"Test: Small Letters",art:"star",ref:"Write without lines to trace",trace:"en",free:true,pickFrom:"abcdefghijklmnopqrstuvwxyz".split(""),pickN:6},
+      {group:"Writing tests",id:"wtt",t:"Test: உயிர் எழுத்துகள்",art:"star",ref:"கோடு இல்லாமல் எழுது",trace:"ta",free:true,pickFrom:["அ","ஆ","இ","ஈ","உ","ஊ","எ","ஏ","ஐ","ஒ","ஓ","ஔ"],pickN:6});
+    WR.units.forEach(u=>{if(u.pickFrom)Object.defineProperty(u,"letters",{get(){return sample(u.pickFrom,u.pickN);},configurable:true});});}
+  /* a short test at the end of each question section: mixed questions, one try each */
+  SUBJECTS.forEach(s=>{if(s.id==="wr")return;const pool=s.units.filter(u=>u.gen&&!u.noTest&&!u.before);if(pool.length<2)return;
+    const ta=s.lang==="ta";
+    s.units.push({group:ta?"சிறு தேர்வு":"Short test",id:"test_"+s.id,t:ta?"சிறு தேர்வு: கலந்த கேள்விகள்":"Short Test: Mixed Questions",art:"star",ref:ta?"ஒவ்வொரு கேள்விக்கும் ஒரு வாய்ப்பு":"One try for each question",exam:true,noTest:true,
+      gen:()=>{const av=pool.filter(u=>!unitLocked(s,u));const u=pick(av.length?av:pool);const q=u.gen();if(q){q.key=(q.key||sig(q))+"@"+u.id;q.fromUnit=u.t;}return q;}});});
+})();
+
+/* one try in a test: a wrong answer shows the right one, then moves on */
+function examWrong(b,e){
+  tries=1;done=true;oops();logMiss(rightLabel(cur));const lang=SUB.lang,fb=$("#center .fb");
+  if(b)b.classList.add("bad");
+  const box=$("#center .opts")||$("#center .gamefield");if(box)[...box.querySelectorAll(".opt")].forEach(x=>{if(x._ok)x.classList.add("good");else x.classList.add("dim");});
+  const Ln=cur.learn||[null,"",null],msg=lang==="ta"?"சரியான பதில் இதோ.":"Here is the right answer.";
+  charMove("R","think",1400);bubble("#bubR",msg);
+  fb.innerHTML=`<div class="try">${msg}</div>`+(Ln[1]?`<div class="learn">${Ln[0]?art(Ln[0],52):""}<span>${Ln[1]}</span></div>`:"")+"<br>";
+  const myQ=qn;const go=()=>{clearTimeout(autoTimer);if(qn!==myQ||!document.body.contains(n))return;whoosh();next();};
+  const n=el("button","btn next",(qn>=TOTAL?"Finish":"Next")+arrowR);n.addEventListener("click",()=>{speakToken++;go();});fb.appendChild(n);
+  afterSpeak=()=>{clearTimeout(autoTimer);autoTimer=setTimeout(go,1500);};
+  say([[msg,lang]].concat(answerSpeech()),false,afterSpeak);
+}
+
 /* ===================== v5.0 =====================
    1. Write letters with a finger (tracing), English and Tamil
    2. Say the answer with the microphone (browser speech service)
@@ -2871,10 +3074,10 @@ function openGarden(){const g=gState(),ta=SUB&&SUB.lang==="ta",M=el("div","modal
    4. Sticker album: a new hero sticker every 8 stars, days in a row
    5. Parents page: days played, lessons done, words to practise
 =================================================== */
-const V5T={en:{write:"Trace the letter with your finger",clear:"Clear",skip:"Skip",inside:"Stay inside the letter!",more:"Finish the red dots too!",
+const V5T={en:{write:"Trace the letter with your finger",writeNum:"Trace the number with your finger",freeNum:"Write this number in the box",freeL:"Write this letter in the box. No lines to help!",done:"Done",bigger:"Write it bigger!",model:"Look, write it like this.",traceNow:"Now trace it on the lines.",clear:"Clear",skip:"Skip",inside:"Stay inside the letter!",more:"Finish the red dots too!",
   stickers:"Stickers",talk:"Talk to Kili",parents:"Parents",newStk:"New sticker!",heard:"I heard",sayIt:"Say it",listen:"Listening...",noHear:"I didn't hear you. Try again!",
   micAllow:"Please allow the microphone for this page."},
- ta:{write:"விரலால் எழுத்தை எழுது",clear:"அழி",skip:"அடுத்தது",inside:"எழுத்தின் உள்ளே எழுது!",more:"சிவப்புப் புள்ளிகளையும் எழுது!",
+ ta:{write:"விரலால் எழுத்தை எழுது",writeNum:"விரலால் எண்ணை எழுது",freeNum:"இந்த எண்ணைக் கட்டத்தில் எழுது",freeL:"இந்த எழுத்தைக் கட்டத்தில் எழுது",done:"முடிந்தது",bigger:"பெரிதாக எழுது!",model:"பார், இப்படி எழுத வேண்டும்.",traceNow:"இப்போது கோட்டின் மேல் எழுது.",clear:"அழி",skip:"அடுத்தது",inside:"எழுத்தின் உள்ளே எழுது!",more:"சிவப்புப் புள்ளிகளையும் எழுது!",
   stickers:"ஸ்டிக்கர்",talk:"கிளியிடம் பேசு",parents:"பெற்றோர்",newStk:"புதிய ஸ்டிக்கர்!",heard:"நான் கேட்டது",sayIt:"சொல்",listen:"கேட்கிறேன்...",noHear:"கேட்கவில்லை. மீண்டும் சொல்!",
   micAllow:"இந்தப் பக்கத்துக்கு மைக்கை அனுமதிக்கவும்."}};
 const v5t=l=>V5T[l||((SUB&&SUB.lang)||"en")]||V5T.en;
@@ -2916,7 +3119,7 @@ let TR=null;
 function traceStart(){
   const L=UNIT.letters.slice();ROUND=LVL===1?L:shuffle(L);ROUND._unit=UNIT;ROUND._lvl=LVL;TOTAL=ROUND.length;qn=0;score=0;
   themeIdx++;applyTheme();charMove("L",pick(chOf("L").jump));traceNext();}
-function trSay(ch,lang){const w=TR_WORD[ch];return lang==="ta"?[[ch+" எழுது",lang]].concat(w&&w!==ch?[[ch+", "+w,lang]]:[]):[["Write "+ch,"en"]].concat(w?[[ch+" for "+w,"en"]]:[]);}
+function trSay(ch,lang){if(UNIT&&UNIT.numbers&&trFree())return [["Write "+(NUMW[ch]||ch),"en"]];if(UNIT&&UNIT.numbers)return [["Write "+ch+". "+(NUMW[ch]||""),"en"]];const w=TR_WORD[ch];return lang==="ta"?[[ch+" எழுது",lang]].concat(w&&w!==ch?[[ch+", "+w,lang]]:[]):[["Write "+ch,"en"]].concat(w?[[ch+" for "+w,"en"]]:[]);}
 function traceNext(){
   clearTimeout(autoTimer);afterSpeak=null;
   if(qn>=TOTAL)return finish();
@@ -2927,15 +3130,15 @@ function traceNext(){
   const pr=el("div","progress");for(let i=1;i<=TOTAL;i++)pr.appendChild(el("i",i<qn?"done":i===qn?"now":""));C.appendChild(pr);
   const K=el("div","card trcard");C.appendChild(K);
   const sb=el("div","speakrow");const sp=el("button","btn speak",speakerSvg);sp.setAttribute("aria-label","Speak");sp.addEventListener("click",()=>say(trSay(ch,lang)));sb.appendChild(sp);K.appendChild(sb);
-  K.appendChild(el("div","q",T.write));
-  const pic=TR_PIC[ch.toUpperCase()]||TR_PIC[ch];
-  const head=el("div","trhead",`<span class="trmodel${lang==="ta"?" tamil":""}">${ch}</span>${pic&&D[pic]?art(pic,64):""}${TR_WORD[ch.toUpperCase()]&&lang==="en"?`<b>${ch} for ${TR_WORD[ch.toUpperCase()]}</b>`:TR_WORD[ch]?`<b class="tamil">${TR_WORD[ch]}</b>`:""}`);
+  const fr=trFree();K.appendChild(el("div","q",fr?(UNIT.numbers?T.freeNum:T.freeL):UNIT.numbers?T.writeNum:T.write));
+  const pic=UNIT.numbers?null:TR_PIC[ch.toUpperCase()]||TR_PIC[ch];
+  const head=UNIT.numbers?el("div","trhead",fr?`<b class="numword">${NUMW[ch]||ch}</b>`:`<span class="trmodel">${ch}</span><b>${NUMW[ch]||""}</b>`):el("div","trhead",`<span class="trmodel${lang==="ta"?" tamil":""}">${ch}</span>${pic&&D[pic]?art(pic,64):""}${TR_WORD[ch.toUpperCase()]&&lang==="en"?`<b>${ch} for ${TR_WORD[ch.toUpperCase()]}</b>`:TR_WORD[ch]?`<b class="tamil">${TR_WORD[ch]}</b>`:""}`);
   K.appendChild(head);
   const board=el("div","trboard");K.appendChild(board);
-  const meter=el("div","trmeter","<i></i>");K.appendChild(meter);
+  const meter=el("div","trmeter"+(fr?" hide":""),"<i></i>");K.appendChild(meter);
   const row=el("div","row trbtns");
   const clr=el("button","btn ghost",T.clear);const skp=el("button","btn ghost",T.skip+arrowL.replace("M15 5l-7 7 7 7","M9 5l7 7-7 7"));
-  row.appendChild(clr);row.appendChild(skp);K.appendChild(row);
+  row.appendChild(clr);if(fr){const dn=el("button","btn next trdone",T.done);dn.addEventListener("click",()=>{if(!done&&TR&&TR.check)TR.check();});row.appendChild(dn);}row.appendChild(skp);K.appendChild(row);
   K.appendChild(el("div","fb"));
   if(qn>1){themeIdx++;applyTheme();}
   requestAnimationFrame(()=>traceBoard(board,meter,ch,lang));
@@ -2989,10 +3192,12 @@ function traceBoard(board,meter,ch,lang){
   const x=W/2-(abr-abl)/2,y=H/2+(asc-desc)/2;
   const brush=Math.max(16,Math.round(fs*0.12));
   const drawGlyph=(ctx,fill,alpha)=>{ctx.save();ctx.font=font();ctx.textAlign="center";ctx.textBaseline="alphabetic";ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.fillText(ch,x,y);ctx.restore();};
+  let freeNow=trFree(),model=null;
   const guide=()=>{gx.clearRect(0,0,W,H);
     gx.save();gx.strokeStyle="#e9e3fb";gx.lineWidth=2;gx.setLineDash([8,8]);[H*.2,H*.8].forEach(yy=>{gx.beginPath();gx.moveTo(10,yy);gx.lineTo(W-10,yy);gx.stroke();});gx.restore();
-    if(LVL===1)drawGlyph(gx,"#ffd8a8",1);else if(LVL===2)drawGlyph(gx,"#ffd8a8",.35);else drawGlyph(gx,"#ced4da",.16);
-    if(LVL<3){gx.save();gx.font=font();gx.textAlign="center";gx.lineWidth=3;gx.setLineDash(LVL===1?[]:[7,7]);gx.strokeStyle=LVL===1?"#f59f00":"#868e96";gx.strokeText(ch,x,y);gx.restore();}};
+    if(freeNow){if(model){gx.save();gx.translate(model.cx*cell,model.cy*cell);gx.scale(model.sx,model.sy);gx.translate(-model.gx*cell,-model.gy*cell);drawGlyph(gx,"#74c0fc",.45);gx.restore();}return;}
+    const lv=trFree()?1:LVL;if(lv===1)drawGlyph(gx,"#ffd8a8",1);else if(lv===2)drawGlyph(gx,"#ffd8a8",.35);else drawGlyph(gx,"#ced4da",.16);
+    if(lv<3){gx.save();gx.font=font();gx.textAlign="center";gx.lineWidth=3;gx.setLineDash(lv===1?[]:[7,7]);gx.strokeStyle=lv===1?"#f59f00":"#868e96";gx.strokeText(ch,x,y);gx.restore();}};
   guide();
   /* masks on a coarse grid */
   const cell=4,cw=Math.ceil(W/cell),chh=Math.ceil(H/cell);
@@ -3016,12 +3221,31 @@ function traceBoard(board,meter,ch,lang){
   const showMeter=s=>{const i=meter.querySelector("i");if(i)i.style.width=Math.round(Math.min(1,s.cov/thr())*100)+"%";};
   k.addEventListener("pointerdown",e=>{if(done)return;e.preventDefault();if(hinted){hinted=false;guide();}try{k.setPointerCapture(e.pointerId);}catch(x){}last=pos(e);seg(last,last);});
   k.addEventListener("pointermove",e=>{if(!last||done)return;e.preventDefault();const p=pos(e);seg(last,p);last=p;const now=Date.now();if(now-lastStat>120){lastStat=now;showMeter(stats());}});
-  const up=()=>{if(!last||done)return;last=null;const s=stats();showMeter(s);
+  const up=()=>{if(!last||done)return;last=null;if(freeNow)return;const s=stats();showMeter(s);
     if(s.cov>=thr()&&s.gap<=s.maxGap&&s.out<=.35)return traceWin(gx,drawGlyph,ch,lang);
     if(s.cov>=.55&&s.out<=.45&&s.miss.length){hint(s.miss);bubble("#bubR",v5t(lang).more);if(!saidMore){saidMore=true;say([[v5t(lang).more,lang]]);}}
     if(s.out>.45&&s.inkN>gN*.5){fails++;tries++;oops();bubble("#bubR",v5t(lang).inside);charMove("R","think",1200);say([[v5t(lang).inside,lang]]);setTimeout(()=>{if(!done)TR.clear();},700);}};
   k.addEventListener("pointerup",up);k.addEventListener("pointercancel",up);
-  TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);pth.fill(0);showMeter({cov:0});if(hinted){hinted=false;guide();}},W,H};
+  /* free writing: fit the letter to where the child wrote, then check it the same way */
+  const gbb=(()=>{let x0=1e9,y0=1e9,x1=-1,y1=-1;for(let i=0;i<glyph.length;i++)if(glyph[i]){const X=i%cw,Y=(i-X)/cw;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}return{x0,y0,x1:x1+1,y1:y1+1};})();
+  const freeCheck=()=>{const T=v5t(lang);let x0=1e9,y0=1e9,x1=-1,y1=-1,n=0;
+    for(let i=0;i<ink.length;i++)if(ink[i]){n++;const X=i%cw,Y=(i-X)/cw;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y;}
+    if(!n||((y1-y0)<chh*0.3&&(x1-x0)<cw*0.3)){bubble("#bubR",T.bigger);say([[T.bigger,lang]]);return;}
+    const gw=gbb.x1-gbb.x0,gh=gbb.y1-gbb.y0,iw=x1+1-x0,ih=y1+1-y0;let sx=iw/gw,sy=ih/gh;if(gw<gh*0.45||iw<ih*0.3)sx=sy=ih/gh;
+    const M={cx:(x0+x1+1)/2,cy:(y0+y1+1)/2,sx,sy,gx:(gbb.x0+gbb.x1)/2,gy:(gbb.y0+gbb.y1)/2};
+    const c2=document.createElement("canvas");c2.width=cw;c2.height=chh;const x2=c2.getContext("2d");
+    x2.translate(M.cx,M.cy);x2.scale(sx,sy);x2.translate(-M.gx,-M.gy);x2.scale(1/cell,1/cell);drawGlyph(x2,"#000",1);
+    let G2;try{G2=x2.getImageData(0,0,cw,chh).data;}catch(e){return;}
+    const g2=new Uint8Array(cw*chh),n2=new Uint8Array(cw*chh);for(let i=0;i<cw*chh;i++)if(G2[i*4+3]>110)g2[i]=1;
+    for(let yy=0;yy<chh;yy++)for(let xx=0;xx<cw;xx++)if(g2[yy*cw+xx])for(let dy=-rr;dy<=rr;dy++)for(let dx=-rr;dx<=rr;dx++){const X=xx+dx,Y=yy+dy;if(X>=0&&Y>=0&&X<cw&&Y<chh&&dx*dx+dy*dy<=rr*rr)n2[Y*cw+X]=1;}
+    const P2=trPrep(g2,cw,chh),j=trJudge(P2,pth,cw,chh);let inkN=0,out=0;for(let i=0;i<ink.length;i++)if(ink[i]){inkN++;if(!n2[i])out++;}
+    if(j.cov>=.85&&j.gap<=.6&&out/inkN<=.4)return traceWin(gx,drawGlyph,ch,lang);
+    tries++;oops();fails++;
+    if(fails>=2){freeNow=false;model=null;guide();TR.clear();bubble("#bubR",T.traceNow);say([[T.traceNow,lang]]);return;}
+    model=M;guide();gx.save();gx.fillStyle="#fa5252";j.miss.forEach((p,k)=>{if(k%3)return;gx.beginPath();gx.arc(p.x*cell+cell/2,p.y*cell+cell/2,Math.max(3,brush*0.22),0,7);gx.fill();});gx.restore();hinted=true;
+    bubble("#bubR",T.model);charMove("R","think",1400);say([[T.model,lang]]);};
+  TR={clear(){kx.clearRect(0,0,W,H);ink.fill(0);pth.fill(0);showMeter({cov:0});if(hinted){hinted=false;guide();}},W,H,
+    check(){if(freeNow)return freeCheck();last={x:0,y:0};up();}};
 }
 function traceWin(gx,drawGlyph,ch,lang){
   done=true;const first=tries===0;if(first){score++;store.stars++;}logAnswer(first);gardenGrow();save();
@@ -3150,7 +3374,7 @@ function checkNewSticker(){
 }
 
 /* ---------- 5. parents page ---------- */
-function openParents(){
+function openParents(focusMe){
   const M=el("div","modal");const d=store.days||{};const days=[];const t=new Date();
   for(let i=6;i>=0;i--){const x=new Date(t);x.setDate(t.getDate()-i);const k=dayKey(x);days.push({k,lab:x.toLocaleDateString("en-IN",{weekday:"short"}),q:(d[k]||{}).q||0,c:(d[k]||{}).c||0});}
   const mx=Math.max(5,...days.map(x=>x.q));
@@ -3167,10 +3391,20 @@ function openParents(){
    <label>Lessons played</label><table class="ptab"><tr><th>Section</th><th>Lessons</th><th>Best score</th></tr>${subj}</table>
    <label>Words to practise</label>${miss.length?`<table class="ptab"><tr><th>Word</th><th>Lesson</th><th>Missed</th></tr>${miss.map(m=>`<tr><td>${m.w}</td><td>${m.u||""}</td><td>${m.n}×</td></tr>`).join("")}</table>
    <div class="row"><button class="btn ghost" id="pClr">Clear this list</button></div>`:`<div class="note">Nothing yet. Words missed on the first try show here.</div>`}
-   <div class="note">Everything here stays on this phone or computer. Counting started with version 5.0.</div>
+   <label>Tamil reading level · தமிழ் படிக்கும் நிலை</label>
+   <select id="pTa">${TA_STAGES.map((t,i)=>`<option value="${i+1}" ${taStage()===i+1?"selected":""}>${i+1}. ${t[0]}</option>`).join("")}</select>
+   <div class="note">Tamil questions use only letters up to this level. Raise it when he learns the next row, and the lessons follow by themselves.</div>
+   <label id="pMeL">About Me details (kept only on this phone or computer)</label>
+   <div class="pme">${[["child","Child's name"],["father","Father's name"],["mother","Mother's name"],["cls","Class (for example UKG)"],["colour","Favourite colour"]].map(([k,l])=>`<input type="text" id="pm_${k}" maxlength="30" placeholder="${l}" aria-label="${l}" value="${esc(me()[k]||"")}">`).join("")}</div>
+   <div class="row"><button class="btn ghost" id="pMeS">Save details</button><span class="note" id="pMeOk"></span></div>
+   <div class="note">Everything here stays on this phone or computer. Nothing is sent anywhere. Counting started with version 5.0.</div>
    <div class="row"><button class="btn next" id="pC">Done</button></div></div>`;
-  document.body.appendChild(M);const c=M.querySelector("#pClr");if(c)c.onclick=()=>{store.miss={};save();M.remove();openParents();};
-  M.querySelector("#pC").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});
+  document.body.appendChild(M);
+  M.querySelector("#pTa").onchange=e=>{store.taStage=+e.target.value;save();SUBJECTS.forEach(s=>s.units.forEach(u=>u._ok&&(u._ok={})));};
+  M.querySelector("#pMeS").onclick=()=>{const m={};["child","father","mother","cls","colour"].forEach(k=>{const v=M.querySelector("#pm_"+k).value.replace(/\s+/g," ").trim().slice(0,30);if(v)m[k]=v;});store.me=m;save();M.querySelector("#pMeOk").textContent="Saved";};
+  if(focusMe)setTimeout(()=>{const l=M.querySelector("#pMeL");if(l)l.scrollIntoView({block:"start"});},50);
+  const c=M.querySelector("#pClr");if(c)c.onclick=()=>{store.miss={};save();M.remove();openParents();};
+  const closeP=()=>{M.remove();if(!document.querySelector(".modal")&&!document.querySelector("#center .progress"))home();};M.querySelector("#pC").onclick=closeP;M.addEventListener("click",e=>{if(e.target===M)closeP();});
 }
 
 /* ---------- home row ---------- */
