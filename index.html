@@ -607,6 +607,38 @@ svg.art{overflow:visible}
 .opt.sunx>*{opacity:.3;filter:grayscale(1)}
 .opt.sunx::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:72px;font-weight:900;color:#fa5252;line-height:1;opacity:.9}
 .side .bubble{white-space:normal;width:max-content;max-width:90%;text-align:center}
+/* ===== v5.3 maths + month path ===== */
+.mnum{font-size:clamp(48px,9vh,70px)}
+.cnt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:420px}
+.cnt svg{width:clamp(34px,6.5vh,46px);height:auto}
+.cnt.sm{max-width:180px}.cnt.sm svg{width:34px}
+.cnt .crossed{position:relative;opacity:.45}
+.cnt .crossed::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fa5252;font-weight:900}
+.srow,.lrrow,.patrow,.mixrow{display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap}
+.mixrow{align-items:center}.mixrow b{font-size:34px;color:#5f3dc4}
+.lrrow .lrl,.lrrow .lrr{font-weight:900;font-size:14px;color:#fff;background:#7950f2;border-radius:10px;padding:4px 8px;align-self:center}
+.lrrow .lrr{background:#e8590c}
+.pblank{display:inline-grid;place-items:center;width:52px;height:52px;border:3px dashed #9775fa;border-radius:14px;font-size:30px;font-weight:900;color:#9775fa}
+.seqnum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.seqnum span{min-width:58px;padding:8px 10px;background:#fff;border-radius:16px;font-size:clamp(26px,5vh,36px);font-weight:900;text-align:center;box-shadow:inset 0 -4px 0 #ece6ff}
+.seqnum .blank{color:#9775fa;border:3px dashed #9775fa;background:#f8f0ff}
+.opt.sym{font-size:40px}.opt.sym .lbl{display:block;font-size:13px}
+.race{display:flex;align-items:flex-end;gap:4px;justify-content:center;flex-wrap:wrap}
+.race .rc{display:flex;flex-direction:column;align-items:center}.race .rc i{font-style:normal;font-weight:900;color:#5f3dc4}
+.race .flagend{font-size:30px;align-self:center}
+.grps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}
+.grp{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border:3px dashed #74c0fc;border-radius:16px;max-width:120px;justify-content:center}
+.grp.left{border-color:#ffa8a8}
+.pgraph{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:16px;padding:8px 10px;box-shadow:inset 0 -4px 0 #ece6ff}
+.pgr{display:flex;align-items:center;gap:2px;min-height:34px}.pgr .pgl{border-right:3px solid #2b2340;padding-right:6px;margin-right:4px}
+svg.tens{max-width:100%}
+.opt svg.pencil{max-width:100%}
+.mpath{background:linear-gradient(135deg,#e7f5ff,#fff4e6);border-radius:20px;padding:10px 12px;margin:2px 0 10px;box-shadow:0 4px 0 rgba(108,92,231,.12)}
+.mphead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px}
+.mphead b{font-size:17px;color:#1c7ed6}.mphead span{font-size:13px;color:var(--muted);font-weight:700}
+.mprow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.mpchip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px 10px 6px 6px;font-weight:800;font-size:13px;max-width:200px;text-align:left;border-left:5px solid var(--c)}
+.mpchip span{line-height:1.15}
 
 </style>
 </head>
@@ -2397,7 +2429,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.2.2 · 23 Dec 2026";
+const VERSION="v5.3 · 23 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -2540,9 +2572,9 @@ function home(){
     t.setAttribute("aria-expanded",s===SUB?"true":"false");
     t.addEventListener("click",()=>{store.tab=s.id;save();whoosh();home();if(isPhone())setTimeout(()=>{const b=$("#center .subj.on");if(b)b.scrollIntoView({block:"start",behavior:"smooth"});},30);});tabs.appendChild(t);
     if(phone&&s===SUB){openBtn=t;tabs.appendChild(el("div","accbody"));}});
-  if(phone){C.appendChild(funRow());C.appendChild(gardenRow());}
+  if(phone){C.appendChild(funRow());C.appendChild(gardenRow());C.appendChild(monthPath());}
   C.appendChild(tabs);
-  if(!phone){C.appendChild(funRow());C.appendChild(gardenRow());}
+  if(!phone){C.appendChild(funRow());C.appendChild(gardenRow());C.appendChild(monthPath());}
   const host=phone?tabs.querySelector(".accbody"):C;
   host.appendChild(el("div","bookline",`${SUB.book} · ${SUB.units.length} ${ui().lessons}`));
   const g=el("div","units");
@@ -2944,6 +2976,259 @@ function openGarden(){const g=gState(),ta=SUB&&SUB.lang==="ta",M=el("div","modal
    <div class="row"><button class="btn next" id="gOk">OK</button></div></div>`;
   document.body.appendChild(M);M.querySelector("#gOk").onclick=()=>M.remove();M.addEventListener("click",e=>{if(e.target===M)M.remove();});
   M.querySelectorAll(".gbed svg").forEach((s,i)=>{s.style.animationDelay=(i%12)*0.08+"s";});}
+
+/* ===================== v5.3: Maths (Numeracy Skill Book, Level IV) + month path ===================== */
+const MCOL={red:"#ff6b6b",blue:"#4dabf7",yellow:"#ffd43b",green:"#51cf66",orange:"#ff922b",purple:"#9775fa",pink:"#f783ac",brown:"#a0522d"};
+const numS=n=>String(n);
+const NUM=(c,w,n)=>opts(numS(c),[...new Set(w.map(numS))].filter(x=>x!==numS(c)),n||N(),x=>x,{cls:"letter"});
+const near=(a,lo,hi,k)=>{const s=new Set();let g=0;while(s.size<k&&g<200){g++;const d=1+rnd(4),v=a+(rnd(2)?d:-d);if(v>=lo&&v<=hi&&v!==a)s.add(v);}while(s.size<k){const v=lo+rnd(hi-lo+1);if(v!==a)s.add(v);}return [...s];};
+const big=t=>`<div class="bigletter mnum">${t}</div>`;
+const LV=(a,b,c)=>LVL===1?a:LVL===2?b:c;
+
+/* ---------- pictures ---------- */
+function shapeSvg(k,col,sz){sz=sz||70;const c=col||"#4dabf7",st=`fill="${c}" stroke="#2b2340" stroke-width="4"`;let p="";
+  if(k==="circle")p=`<circle cx="60" cy="60" r="44" ${st}/>`;
+  if(k==="square")p=`<rect x="18" y="18" width="84" height="84" rx="4" ${st}/>`;
+  if(k==="triangle")p=`<path d="M60 14 L106 100 H14 Z" ${st} stroke-linejoin="round"/>`;
+  if(k==="rectangle")p=`<rect x="8" y="32" width="104" height="56" rx="4" ${st}/>`;
+  if(k==="oval")p=`<ellipse cx="60" cy="60" rx="50" ry="32" ${st}/>`;
+  if(k==="star")p=`<path d="M60 10 L73 44 L110 46 L81 68 L91 104 L60 84 L29 104 L39 68 L10 46 L47 44 Z" ${st} stroke-linejoin="round"/>`;
+  if(k==="heart")p=`<path d="M60 104 C20 76 8 54 22 34 C36 16 56 24 60 40 C64 24 84 16 98 34 C112 54 100 76 60 104Z" ${st}/>`;
+  return `<svg class="art mshape" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${p}</svg>`;}
+function solidSvg(k,sz){sz=sz||80;const o=`stroke="#2b2340" stroke-width="4" stroke-linejoin="round"`;let p="";
+  if(k==="sphere")p=`<circle cx="60" cy="60" r="44" fill="#ff6b6b" ${o}/><ellipse cx="60" cy="60" rx="44" ry="14" fill="none" stroke="#2b2340" stroke-width="2" stroke-dasharray="5 5"/><circle cx="44" cy="44" r="9" fill="#fff" opacity=".6"/>`;
+  if(k==="cube")p=`<path d="M24 42 L60 24 L96 42 L96 86 L60 104 L24 86 Z" fill="#ffd43b" ${o}/><path d="M24 42 L60 60 L96 42 M60 60 V104" fill="none" ${o}/><path d="M60 60 L96 42 L96 86 L60 104Z" fill="#f59f00" ${o}/>`;
+  if(k==="cylinder")p=`<path d="M28 30 V92 A32 12 0 0 0 92 92 V30" fill="#51cf66" ${o}/><ellipse cx="60" cy="30" rx="32" ry="12" fill="#b2f2bb" ${o}/>`;
+  if(k==="cone")p=`<path d="M60 12 L94 92 A34 12 0 0 1 26 92 Z" fill="#9775fa" ${o}/><path d="M26 92 A34 12 0 0 0 94 92" fill="none" stroke="#2b2340" stroke-width="2" stroke-dasharray="5 5"/>`;
+  return `<svg class="art mshape" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${p}</svg>`;}
+function pencilSvg(len,col){const w=Math.round(26+len*1.6),c=col||"#ffd43b";
+  return `<svg class="art pencil" width="${w}" height="34" viewBox="0 0 ${w} 34" aria-hidden="true"><rect x="2" y="7" width="${w-26}" height="20" rx="3" fill="${c}" stroke="#2b2340" stroke-width="3"/><path d="M${w-24} 7 L${w-3} 17 L${w-24} 27 Z" fill="#ffe8cc" stroke="#2b2340" stroke-width="3" stroke-linejoin="round"/><path d="M${w-9} 14 L${w-3} 17 L${w-9} 20Z" fill="#2b2340"/><rect x="2" y="7" width="9" height="20" fill="#ff8787" stroke="#2b2340" stroke-width="3"/></svg>`;}
+function towerSvg(name,h){const H=Math.round(50+h*14);return `<svg class="art tall" width="64" height="${H}" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">${D[name]||""}</svg>`;}
+function blob(c,sz){return `<svg class="art" width="${sz||64}" height="${sz||64}" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12 C88 10 110 34 106 62 C104 92 80 110 56 106 C28 104 10 84 14 56 C18 30 34 14 60 12Z" fill="${c}" stroke="#2b2340" stroke-width="4"/></svg>`;}
+function clockSvg(h,sz){const a=(h%12)*30*Math.PI/180,hx=60+28*Math.sin(a),hy=60-28*Math.cos(a);let t="";
+  for(let i=1;i<=12;i++){const b=i*30*Math.PI/180;t+=`<text x="${60+44*Math.sin(b)}" y="${60-44*Math.cos(b)+5}" font-size="13" font-weight="800" text-anchor="middle" fill="#2b2340">${i}</text>`;}
+  return `<svg class="art" width="${sz||150}" height="${sz||150}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#e8590c" stroke-width="6"/>${t}<line x1="60" y1="60" x2="60" y2="22" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="60" x2="${hx}" y2="${hy}" stroke="#2b2340" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#2b2340"/></svg>`;}
+function tensSvg(t,o){let s="",x=6;
+  for(let i=0;i<t;i++){s+=`<g transform="translate(${x} 6)"><rect width="14" height="100" rx="3" fill="#ffd43b" stroke="#2b2340" stroke-width="3"/>${[1,2,3,4,5,6,7,8,9].map(k=>`<line x1="0" y1="${k*10}" x2="14" y2="${k*10}" stroke="#2b2340" stroke-width="1.5"/>`).join("")}</g>`;x+=20;}
+  x+=10;for(let i=0;i<o;i++){const c=Math.floor(i/5),r=i%5;s+=`<rect x="${x+c*18}" y="${90-r*16}" width="14" height="14" rx="2" fill="#ff8787" stroke="#2b2340" stroke-width="3"/>`;}
+  const W=x+(o>5?40:22);return `<svg class="art tens" width="${Math.min(300,W*1.35)}" height="150" viewBox="0 0 ${W} 112" aria-hidden="true">${s}</svg>`;}
+const cntRow=(name,n,cls)=>`<div class="cnt ${cls||""}">${Array.from({length:n},()=>art(name,46)).join("")}</div>`;
+
+/* ---------- Pre-Math ---------- */
+const SHAPES2=["circle","square","triangle","rectangle","oval","star","heart"],COLS=Object.values(MCOL);
+function mSort(){const k=pick(["circle","square","triangle","star","heart"]),odd=pick(SHAPES2.filter(x=>x!==k));
+  if(LVL===3){const pool=sample(SHAPES2,4),ans=pick(pool);return {key:"sortf-"+ans,q:`Find the ${ans}.`,speak:EN(`Find the ${ans}.`),
+    opts:shuffle(pool).map(s=>({html:shapeSvg(s,pick(COLS),70),ok:s===ans,name:s})),grid:"c2",learn:learnEN(null,`This is a <b>${ans}</b>.`)};}
+  const n=LVL===1?3:4,items=Array.from({length:n-1},()=>k).concat([odd]),cs=sample(COLS,n);
+  return {key:"sort-"+k+odd,q:"Which shape is different?",speak:EN("Which shape is different?"),opts:shuffle(items.map((s,i)=>({html:shapeSvg(s,cs[i],70),ok:s===odd,name:s+i}))),grid:n===3?"c3":"c2",
+    learn:learnEN(null,`The <b>${odd}</b> is different. The others are ${k}s.`)};}
+const SIZEOBJ=["ball","apple","fish","cat","house","tree","star","cup","bus","elephant","flower","teddy"];
+function mBigSmall(){const o=next1("bs",SIZEOBJ);
+  if(LVL===1){const bigQ=rnd(2);return {key:"bs-"+o+bigQ,q:bigQ?"Which one is BIG?":"Which one is SMALL?",speak:EN(bigQ?"Which one is big?":"Which one is small?"),
+    opts:shuffle([{html:art(o,96),ok:!!bigQ,name:"big"},{html:art(o,44),ok:!bigQ,name:"small"}]),grid:"c2",learn:learnEN(o,bigQ?`The <b>big</b> ${o}.`:`The <b>small</b> ${o}.`)};}
+  const w=pick(LVL===2?["big","bigger","biggest"]:["biggest","smallest"]),sizes=[42,66,96];
+  const ansIdx=w==="smallest"?0:w==="big"?0:w==="bigger"?1:2;
+  if(LVL===2){return {key:"bs2-"+o,scene:`<div class="srow">${sizes.map(s=>art(o,s)).join("")}</div>`,q:`Match: big, bigger, biggest. Which one is "${w}"?`,speak:EN(`Big, bigger, biggest. Which one is ${w}?`),
+    opts:shuffle(sizes.map((s,i)=>({html:art(o,s),ok:i===ansIdx,name:o+s}))),grid:"c3",learn:learnEN(o,`Big, bigger, <b>biggest</b>.`)};}
+  const s4=[38,56,74,96];return {key:"bs3-"+o+w,q:`Which ${o} is the ${w}?`,speak:EN(`Which ${o} is the ${w}?`),
+    opts:shuffle(s4.map((s,i)=>({html:art(o,s),ok:w==="smallest"?i===0:i===3,name:o+s}))),grid:"c2",learn:learnEN(o,`The <b>${w}</b> ${o}.`)};}
+const TALLOBJ=["tree","ladder","flower","girl","boy","house","giraffe"].filter(x=>D[x]);
+function mTall(){const o=next1("tl",TALLOBJ);
+  if(LVL===1){const t=rnd(2);return {key:"tl-"+o+t,q:t?"Which one is TALL?":"Which one is SHORT?",speak:EN(t?"Which one is tall?":"Which one is short?"),
+    opts:shuffle([{html:towerSvg(o,6),ok:!!t,name:"tall"},{html:towerSvg(o,0),ok:!t,name:"short"}]),grid:"c2",learn:learnEN(o,t?"<b>Tall</b>":"<b>Short</b>")};}
+  const hs=LVL===2?[0,3,6]:[0,2,4,6],w=LVL===2?pick(["tall","taller","tallest"]):pick(["tallest","shortest"]);
+  const ans=w==="tall"?0:w==="taller"?1:w==="tallest"?hs.length-1:0;
+  return {key:"tl2-"+o+w,q:LVL===2?`Tall, taller, tallest. Which one is "${w}"?`:`Which one is the ${w}?`,speak:EN(LVL===2?`Tall, taller, tallest. Which one is ${w}?`:`Which one is the ${w}?`),
+    opts:hs.map((h,i)=>({html:towerSvg(o,h),ok:i===ans,name:o+h})),grid:LVL===2?"c3":"c2",keepOrder:LVL===2,learn:learnEN(o,`Tall, taller, <b>tallest</b>. Short, shorter, <b>shortest</b>.`)};}
+function mLong(){const cols=sample(COLS,4);
+  if(LVL===1){const l=rnd(2);return {key:"lg-"+l+cols[0],q:l?"Which pencil is LONG?":"Which pencil is SHORT?",speak:EN(l?"Which pencil is long?":"Which pencil is short?"),
+    opts:shuffle([{html:pencilSvg(80,cols[0]),ok:!!l,name:"long"},{html:pencilSvg(16,cols[1]),ok:!l,name:"short"}]),grid:"c1",learn:learnEN(null,l?"The <b>long</b> pencil.":"The <b>short</b> pencil.")};}
+  const ls=LVL===2?[14,46,80]:[10,34,58,82],w=LVL===2?pick(["long","longer","longest"]):pick(["longest","shortest"]);
+  const ans=w==="long"?0:w==="longer"?1:w==="longest"?ls.length-1:0;
+  return {key:"lg2-"+w+cols[0],q:LVL===2?`Long, longer, longest. Which pencil is "${w}"?`:`Which pencil is the ${w}?`,speak:EN(LVL===2?`Long, longer, longest. Which pencil is ${w}?`:`Which pencil is the ${w}?`),
+    opts:shuffle(ls.map((l,i)=>({html:pencilSvg(l,cols[i]),ok:i===ans,name:"p"+l}))),grid:"c1",learn:learnEN(null,`Long, longer, <b>longest</b>.`)};}
+const LRPOOL=["ball","apple","cat","dog","duck","car","kite","teddy","fish","cup","book","star"];
+function mLeftRight(){const [a,b,c]=sample(LRPOOL,3);
+  if(LVL<3){const left=rnd(2),row=LVL===1?[a,b]:[a,b,c],ans=left?row[0]:row[row.length-1];
+    return {key:"lr-"+row.join(),scene:`<div class="lrrow"><span class="lrl">LEFT</span>${row.map(x=>art(x,76)).join("")}<span class="lrr">RIGHT</span></div>`,q:`What is on the ${left?"LEFT":"RIGHT"}?`,speak:EN(`What is on the ${left?"left":"right"}?`),
+      opts:picOpt(row,ans,cap),grid:"c3",learn:learnEN(ans,`The <b>${ans}</b> is on the ${left?"left":"right"}.`)};}
+  const swap=rnd(2),x=swap?b:a,y=swap?a:b;
+  return {key:"lr3-"+a+b,scene:`<div class="lrrow">${art(a,80)}${art(b,80)}</div>`,q:`The ${x} is on the ___ of the ${y}.`,speak:EN(`The ${x} is on the blank of the ${y}.`),
+    opts:fixed(["left","right"],swap?"right":"left"),grid:"c2",learn:learnEN(null,`The ${x} is on the <b>${swap?"right":"left"}</b> of the ${y}.`)};}
+function mPattern(){const kinds=LVL===1?["AB"]:LVL===2?["AB","AAB","ABB"]:["ABC","AAB","ABB","ABBC"];const k=pick(kinds);
+  const useShape=rnd(2),pool=useShape?sample(["circle","square","triangle","star","heart"],3):sample(["apple","banana","ball","star","fish","flower"],3);
+  const unit=k.split("").map(ch=>pool[ch.charCodeAt(0)-65]),seq=[];while(seq.length<unit.length*2+2)seq.push(...unit);const show=seq.slice(0,unit.length*2+1),ans=seq[unit.length*2+1];
+  const draw=(x,s)=>useShape?shapeSvg(x,MCOL[["red","blue","green"][pool.indexOf(x)]],s):art(x,s);
+  return {key:"pt-"+k+pool.join(),scene:`<div class="patrow">${show.map(x=>draw(x,48)).join("")}<span class="pblank">?</span></div>`,q:"What comes next?",speak:EN("Look at the pattern. What comes next?"),
+    opts:shuffle(pool.slice(0,Math.min(pool.length,N()))).map(x=>({html:draw(x,64),ok:x===ans,name:x})),grid:"c3",learn:[null,`The pattern is <b>${k.split("").join(" ")}</b>.`,EN("Good. The pattern repeats.")]};}
+const MIX=[["red","yellow","orange"],["blue","yellow","green"],["red","blue","purple"],["red","white","pink"]];
+function mColours(){const [a,b,c]=next1("mix",LVL===3?MIX:MIX.slice(0,3));const all=["orange","green","purple","pink","brown"];
+  if(LVL===1&&rnd(2)){const ans=pick(["orange","green","purple"]);return {key:"colname-"+ans,prompt:blob(MCOL[ans],110),q:"What colour is this?",speak:EN("What colour is this?"),opts:wordOpts(ans,["orange","green","purple"].filter(x=>x!==ans)),grid:"c3",learn:learnEN(null,`It is <b>${ans}</b>.`)};}
+  const W=a==="red"&&b==="white"?"#fff":MCOL[b];
+  return {key:"mix-"+c,scene:`<div class="mixrow">${blob(MCOL[a],70)}<b>+</b>${blob(W,70)}<b>=</b><span class="pblank">?</span></div>`,q:`${cap(a)} and ${b} make which colour?`,speak:EN(`${a} and ${b} make which colour?`),
+    opts:shuffle([c].concat(sample(all.filter(x=>x!==c),N()-1))).map(x=>({html:blob(MCOL[x],60)+`<span class="lbl">${cap(x)}</span>`,ok:x===c,name:x})),grid:"c3",learn:learnEN(null,`${cap(a)} + ${b} = <b>${c}</b>`)};}
+const SHOBJ=[["clock","circle"],["sun","circle"],["roti","circle"],["book","rectangle"],["flag","rectangle"],["tv","rectangle"],["eggs","oval"],["kite","square"]].filter(x=>D[x[0]]);
+function m2D(){const set=LVL===1?["circle","square","triangle"]:LVL===2?["circle","square","triangle","rectangle","oval"]:SHAPES2;
+  if(LVL===3&&rnd(2)){const [o,s]=next1("sh2o",SHOBJ);return {key:"sho-"+o,prompt:art(o,130),q:`A ${o} looks like which shape?`,speak:EN(`A ${o} looks like which shape?`),opts:wordOpts(s,["circle","square","triangle","rectangle","oval"]),grid:"c2",learn:learnEN(o,`A ${o} looks like a <b>${s}</b>.`)};}
+  const s=next1("sh2"+LVL,set);
+  if(rnd(2))return {key:"sh2-"+s,prompt:shapeSvg(s,pick(COLS),130),q:"What is the name of this shape?",speak:EN("What is the name of this shape?"),opts:wordOpts(s,set),grid:"c3",learn:learnEN(null,`It is a <b>${s}</b>.`)};
+  return {key:"sh2b-"+s,q:`Find the ${s}.`,speak:EN(`Find the ${s}.`),opts:shuffle([s].concat(sample(set.filter(x=>x!==s),N()-1))).map(x=>({html:shapeSvg(x,pick(COLS),72),ok:x===s,name:x})),grid:"c3",learn:learnEN(null,`This is a <b>${s}</b>.`)};}
+const SOLIDS=["sphere","cube","cylinder","cone"],SOLOBJ={sphere:["ball","earth","moon"],cube:["giftbox"],cylinder:["drum"],cone:["icecream"]};
+function m3D(){const s=next1("sh3",SOLIDS);
+  if(LVL===3){const objs=[["ball","sphere"],["giftbox","cube"],["icecream","cone"]].filter(x=>D[x[0]]);const [o,ans]=pick(objs);return {key:"sh3o-"+o,prompt:art(o,130),q:`A ${o==="giftbox"?"gift box":o==="icecream"?"ice cream cone":o} looks like which shape?`,speak:EN(`This looks like which shape?`),
+    opts:shuffle(SOLIDS).map(x=>({html:solidSvg(x,70)+`<span class="lbl">${cap(x)}</span>`,ok:x===ans,name:x})),grid:"c2",learn:learnEN(null,`It looks like a <b>${ans}</b>.`)};}
+  if(LVL===2)return {key:"sh3n-"+s,prompt:solidSvg(s,130),q:"What is the name of this shape?",speak:EN("What is the name of this shape?"),opts:wordOpts(s,SOLIDS),grid:"c3",learn:learnEN(null,`It is a <b>${s}</b>.`)};
+  return {key:"sh3f-"+s,q:`Find the ${s}.`,speak:EN(`Find the ${s}.`),opts:shuffle([s].concat(sample(SOLIDS.filter(x=>x!==s),2))).map(x=>({html:solidSvg(x,80),ok:x===s,name:x})),grid:"c3",learn:learnEN(null,`This is a <b>${s}</b>. ${s==="sphere"?"A ball is a sphere.":s==="cube"?"A dice is a cube.":s==="cylinder"?"A drum is a cylinder.":"An ice cream cone is a cone."}`)};}
+
+/* ---------- Numbers ---------- */
+const CNTOBJ=["apple","star","ball","fish","duck","flower","banana","kite","cup","bee"];
+function mCount(){const hi=LV(10,15,20),lo=LV(1,5,11),n=lo+rnd(hi-lo+1),o=pick(CNTOBJ);
+  return {key:"cnt-"+n,scene:cntRow(o,n),q:`How many ${o}s?`,speak:EN(`Count the ${o}s. How many?`),opts:NUM(n,near(n,1,20,3)),grid:"c3",learn:[null,`There are <b>${n}</b> ${o}s.`,EN(`${n} ${o}s.`)]};}
+const NW=n=>NUMW[n]||(n<100?["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"][Math.floor(n/10)]+(n%10?"-"+NUMW[n%10]:""):"one hundred");
+function mNames(lo,hi){return()=>{const n=lo+rnd(hi-lo+1);
+  if(rnd(2))return {key:"nm-"+n,prompt:big(n),q:"Find the number name.",speak:EN(`Find the number name of ${n}.`),opts:wordOpts(NW(n),near(n,lo,hi,3).map(NW)),grid:"c2",learn:learnEN(null,`${n} = <b>${NW(n)}</b>`)};
+  return {key:"nmr-"+n,prompt:`<div class="namecard">${NW(n)}</div>`,q:"Which number is this?",speak:EN(`${NW(n)}. Which number is this?`),opts:NUM(n,near(n,lo,hi,3)),grid:"c3",learn:learnEN(null,`<b>${NW(n)}</b> = ${n}`)};};}
+function seqRow(arr,blankIdx){return `<div class="seqnum">${arr.map((x,i)=>i===blankIdx?`<span class="blank">?</span>`:`<span>${x}</span>`).join("")}</div>`;}
+function mBack(top){return()=>{const L4=4,st=LV(Math.min(top,20),top,top),s=L4+rnd(st-L4+1),arr=[s,s-1,s-2,s-3],bi=LVL===1?3:1+rnd(3);
+  return {key:"bk-"+s+bi,prompt:seqRow(arr,bi),q:"Count backwards. Which number is missing?",speak:EN(`Count backwards. ${arr.map((x,i)=>i===bi?"blank":x).join(", ")}.`),opts:NUM(arr[bi],near(arr[bi],0,top,3)),grid:"c3",learn:learnEN(null,`${arr.join(", ")} — counting <b>backwards</b>.`)};};}
+function mSeq(lo,hi){return()=>{const k=LV("after","before","between"),s=lo+1+rnd(hi-lo-1);
+  if(k==="after"||(LVL===3&&rnd(3)===0)){const arr=[s-1,s,s+1>hi?s:s+1].slice(0,3);const a=s+1<=hi?s+1:s-1;
+    return {key:"af-"+s,prompt:`<div class="seqnum"><span>${s}</span><span class="blank">?</span></div>`,q:`What comes AFTER ${s}?`,speak:EN(`What comes after ${s}?`),opts:NUM(s+1,near(s+1,lo,hi+1,3)),grid:"c3",learn:learnEN(null,`After ${s} comes <b>${s+1}</b>.`)};}
+  if(k==="before")return {key:"bf-"+s,prompt:`<div class="seqnum"><span class="blank">?</span><span>${s}</span></div>`,q:`What comes BEFORE ${s}?`,speak:EN(`What comes before ${s}?`),opts:NUM(s-1,near(s-1,lo-1,hi,3)),grid:"c3",learn:learnEN(null,`Before ${s} comes <b>${s-1}</b>.`)};
+  return {key:"bt-"+s,prompt:`<div class="seqnum"><span>${s-1}</span><span class="blank">?</span><span>${s+1}</span></div>`,q:`What comes BETWEEN ${s-1} and ${s+1}?`,speak:EN(`What comes between ${s-1} and ${s+1}?`),opts:NUM(s,near(s,lo,hi,3)),grid:"c3",learn:learnEN(null,`Between ${s-1} and ${s+1} comes <b>${s}</b>.`)};};}
+function mMissing(lo,hi){return()=>{const len=LV(4,5,6),s=lo+rnd(hi-lo-len+2),arr=Array.from({length:len},(_,i)=>s+i),bi=LVL===1?len-1:1+rnd(len-2);
+  return {key:"ms-"+s+bi,prompt:seqRow(arr,bi),q:"Which number is missing?",speak:EN(`${arr.map((x,i)=>i===bi?"blank":x).join(", ")}. Which number is missing?`),opts:NUM(arr[bi],near(arr[bi],lo,hi,3)),grid:"c3",learn:learnEN(null,arr.map((x,i)=>i===bi?`<b>${x}</b>`:x).join(", "))};};}
+function mBigSmallN(lo,hi){return()=>{const k=LV(2,3,4),nums=sample(Array.from({length:hi-lo+1},(_,i)=>lo+i),k),bigQ=rnd(2),ans=bigQ?Math.max(...nums):Math.min(...nums);
+  return {key:"bsn-"+nums.join(),q:`Which is the ${bigQ?"BIGGEST":"SMALLEST"} number?`,speak:EN(`Which is the ${bigQ?"biggest":"smallest"} number?`),opts:nums.map(n=>({html:String(n),txt:String(n),ok:n===ans,cls:"letter"})),grid:k===4?"c2":"c3",learn:learnEN(null,`<b>${ans}</b> is the ${bigQ?"biggest":"smallest"}.`)};};}
+function mGtLt(lo,hi){return()=>{let a=lo+rnd(hi-lo+1),b=lo+rnd(hi-lo+1);if(rnd(5)===0)b=a;if(LVL===1&&a===b)b=a<hi?a+1:a-1;
+  const ans=a>b?">":a<b?"<":"=";const nm={">":"greater than","<":"less than","=":"equal to"};
+  return {key:"gl-"+a+"-"+b,prompt:`<div class="seqnum"><span>${a}</span><span class="blank">?</span><span>${b}</span></div>`,q:`${a} is ___ ${b}`,speak:EN(`Is ${a} greater than, less than, or equal to ${b}?`),
+    opts:(LVL===1?[">","<"]:[">","<","="]).map(x=>({html:`${x}<span class="lbl">${nm[x]}</span>`,txt:x,ok:x===ans,cls:"letter sym"})),grid:LVL===1?"c2":"c3",learn:learnEN(null,`${a} <b>${ans}</b> ${b} — ${a} is ${nm[ans]} ${b}.`)};};}
+function mOrder(lo,hi){return()=>{const k=LV(3,4,4),inc=LVL===1?true:!!rnd(2),nums=sample(Array.from({length:hi-lo+1},(_,i)=>lo+i),k),good=[...nums].sort((x,y)=>inc?x-y:y-x);
+  const uniq=[good];let g=0;while(uniq.length<3&&g<50){g++;const r=g===1?[...good].reverse():shuffle([...good]);if(!uniq.some(u=>u.join()===r.join()))uniq.push(r);}
+  return {key:"or-"+nums.join()+inc,q:`Which row is in ${inc?"INCREASING (small to big)":"DECREASING (big to small)"} order?`,speak:EN(`Which row is in ${inc?"increasing order, small to big":"decreasing order, big to small"}?`),
+    opts:shuffle(uniq).map(r=>({html:L(r.join(", ")),txt:r.join(","),ok:r.join()===good.join(),cls:"word1"})),grid:"c1",learn:learnEN(null,`<b>${good.join(", ")}</b>`)};};}
+function mTens(lo,hi){return()=>{const n=Math.max(lo,10)+rnd(hi-Math.max(lo,10)+1),t=Math.floor(n/10),o=n%10;
+  if(LVL===1)return {key:"to-"+n,scene:tensSvg(t,o),q:"Count the tens and ones. Which number is it?",speak:EN("Count the tens and the ones. Which number is it?"),opts:NUM(n,[n+10,n-10,n+1,n-1].filter(x=>x>=1&&x<=100)),grid:"c3",learn:learnEN(null,`${t} tens and ${o} ones = <b>${n}</b>`)};
+  const f=(a,b)=>`${a} tens ${b} ones`,w=[...new Set([f(o,t),f(t,(o+1)%10),f(t+1>9?t-1:t+1,o),f(t,(o+9)%10),f(t>1?t-1:t+2,(o+2)%10)])].filter(x=>x!==f(t,o));
+  return {key:"to2-"+n,prompt:big(n),q:`${n} = ? tens and ? ones`,speak:EN(`How many tens and ones make ${n}?`),opts:wordOpts(f(t,o),w,LVL===2?3:4),grid:"c1",learn:learnEN(null,`${n} = <b>${t} tens and ${o} ones</b>`)};};}
+const RACERS=["cat","dog","duck","frog","lion","elephant","monkey","cow","goat","sheep"].filter(x=>D[x]);
+const ORD=["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"];
+function mOrdinal(){const n=LV(3,5,7),row=sample(RACERS,n),i=rnd(n),ask=rnd(2);
+  const sc=`<div class="race"><span class="flagend">🏁</span>${row.map((x,k)=>`<span class="rc">${art(x,52)}<i>${k+1}</i></span>`).join("")}</div>`;
+  if(ask||LVL===1)return {key:"ord-"+row.join()+i,scene:sc,q:`Who is ${ORD[i].toUpperCase()} in the race?`,speak:EN(`Who is ${ORD[i]} in the race?`),opts:picOpt(sample(row.filter(x=>x!==row[i]),Math.min(N()-1,n-1)).concat([row[i]]),row[i],cap),grid:"c3",learn:learnEN(row[i],`The ${row[i]} is <b>${ORD[i]}</b>.`)};
+  return {key:"ord2-"+row.join()+i,scene:sc,q:`The ${row[i]} is ___ in the race.`,speak:EN(`The ${row[i]} is blank in the race.`),opts:wordOpts(ORD[i],ORD.slice(0,n)),grid:"c2",learn:learnEN(row[i],`The ${row[i]} is <b>${ORD[i]}</b>.`)};}
+function mGroup(){const g=LVL===1?2:pick([2,5]),k=LV(2+rnd(3),2+rnd(4),3+rnd(4)),o=pick(CNTOBJ),left=LVL===3&&rnd(2)?1+rnd(g-1):0;
+  const sc=`<div class="grps">${Array.from({length:k},()=>`<span class="grp">${Array.from({length:g},()=>art(o,34)).join("")}</span>`).join("")}${left?`<span class="grp left">${Array.from({length:left},()=>art(o,34)).join("")}</span>`:""}</div>`;
+  if(LVL<3||!left)return {key:"gp-"+g+k,scene:sc,q:`Groups of ${g}. How many groups?`,speak:EN(`These are groups of ${g}. How many groups?`),opts:NUM(k,near(k,1,9,3)),grid:"c3",learn:learnEN(null,`${k} groups of ${g} = <b>${k*g}</b> ${o}s`)};
+  return {key:"gpl-"+g+k+left,scene:sc,q:`Groups of ${g}. How many are left over?`,speak:EN(`Groups of ${g}. How many are left over?`),opts:NUM(left,[0,1,2,3,4].filter(x=>x!==left)),grid:"c3",learn:learnEN(null,`${k} groups of ${g}, and <b>${left}</b> left over.`)};}
+function mSkip(){const step=LV(2,pick([2,5]),pick([2,5,10])),start=step*(1+rnd(step===10?5:step===5?10:20)),len=4,arr=Array.from({length:len},(_,i)=>start+i*step).filter(x=>x<=100);
+  while(arr.length<len)arr.unshift(arr[0]-step);const bi=LVL===1?len-1:rnd(len);
+  return {key:"sk-"+step+arr[0]+bi,prompt:seqRow(arr,bi),q:`Skip counting by ${step}s. Which number is missing?`,speak:EN(`Count in ${step}s. ${arr.map((x,i)=>i===bi?"blank":x).join(", ")}.`),opts:NUM(arr[bi],[arr[bi]+1,arr[bi]-1,arr[bi]+step,arr[bi]-step].filter(x=>x>0)),grid:"c3",learn:learnEN(null,arr.map((x,i)=>i===bi?`<b>${x}</b>`:x).join(", "))};}
+const GOBJ=["apple","banana","ball","kite","fish","flower"];
+function mGraph(){const it=sample(GOBJ,LV(2,3,4)),cnt=it.map(()=>1+rnd(LV(5,6,8)));while(new Set(cnt).size<cnt.length)cnt[rnd(cnt.length)]=1+rnd(LV(5,6,8));
+  const sc=`<div class="pgraph">${it.map((o,i)=>`<div class="pgr"><span class="pgl">${art(o,34)}</span>${Array.from({length:cnt[i]},()=>art(o,30)).join("")}</div>`).join("")}</div>`;
+  const kind=LVL===1?pick(["most","least"]):pick(["most","least","count"]);
+  if(kind==="count"){const i=rnd(it.length);return {key:"pg-c"+it.join()+cnt.join(),scene:sc,q:`How many ${it[i]}s are there?`,speak:EN(`Look at the picture graph. How many ${it[i]}s are there?`),opts:NUM(cnt[i],near(cnt[i],1,9,3)),grid:"c3",learn:learnEN(it[i],`There are <b>${cnt[i]}</b> ${it[i]}s.`)};}
+  const ans=it[kind==="most"?cnt.indexOf(Math.max(...cnt)):cnt.indexOf(Math.min(...cnt))];
+  return {key:"pg-"+kind+it.join()+cnt.join(),scene:sc,q:`Which fruit or thing is ${kind==="most"?"MOST":"LEAST"}?`,speak:EN(`Look at the picture graph. Which one is ${kind==="most"?"the most":"the least"}?`),opts:picOpt(it,ans,cap),grid:it.length>3?"c2":"c3",learn:learnEN(ans,`The <b>${ans}s</b> are the ${kind}.`)};}
+const HEROES=["Veera","Mira","Leo","Nila","Tiku","Gaja"];
+function mAdd(){const hi=LV(5,9,10),a=1+rnd(hi-1),b=1+rnd(Math.max(1,hi-a)),o=pick(CNTOBJ),s=a+b;
+  if(LVL===3&&rnd(2)){const h=pick(HEROES);return {key:"adw-"+a+b+o,q:`${h} has ${a} ${o}s. ${h} gets ${b} more. How many ${o}s now?`,speak:EN(`${h} has ${a} ${o}s. ${h} gets ${b} more. How many ${o}s now?`),opts:NUM(s,near(s,1,20,3)),grid:"c2",learn:learnEN(o,`${a} + ${b} = <b>${s}</b>`)};}
+  return {key:"ad-"+a+"+"+b,scene:`<div class="mixrow">${cntRow(o,a,"sm")}<b>+</b>${cntRow(o,b,"sm")}</div>`,prompt:`<div class="seqnum"><span>${a}</span><span>+</span><span>${b}</span><span>=</span><span class="blank">?</span></div>`,q:`${a} + ${b} = ?`,speak:EN(`${a} plus ${b} equals?`),opts:NUM(s,near(s,1,20,3)),grid:"c3",learn:learnEN(null,`${a} + ${b} = <b>${s}</b>`)};}
+function mSub(){const hi=LV(5,9,10),a=2+rnd(hi-1),b=1+rnd(a-1),o=pick(CNTOBJ),d=a-b;
+  if(LVL===3&&rnd(2)){const h=pick(HEROES);return {key:"sbw-"+a+b+o,q:`${h} has ${a} ${o}s. ${h} gives away ${b}. How many are left?`,speak:EN(`${h} has ${a} ${o}s. ${h} gives away ${b}. How many are left?`),opts:NUM(d,near(d,0,20,3)),grid:"c2",learn:learnEN(o,`${a} − ${b} = <b>${d}</b>`)};}
+  const pics=Array.from({length:a},(_,i)=>`<span class="${i>=a-b?"crossed":""}">${art(o,40)}</span>`).join("");
+  return {key:"sb-"+a+"-"+b,scene:`<div class="cnt">${pics}</div>`,prompt:`<div class="seqnum"><span>${a}</span><span>−</span><span>${b}</span><span>=</span><span class="blank">?</span></div>`,q:`${a} − ${b} = ?`,speak:EN(`${a} minus ${b} equals?`),opts:NUM(d,near(d,0,20,3)),grid:"c3",learn:learnEN(null,`${a} − ${b} = <b>${d}</b>`)};}
+const MDAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function mDays(){const i=rnd(7);
+  if(LVL===1)return {key:"dy-"+i,q:`Which day comes after ${MDAYS[i]}?`,speak:EN(`Which day comes after ${MDAYS[i]}?`),opts:wordOpts(MDAYS[(i+1)%7],[MDAYS[(i+2)%7],MDAYS[(i+6)%7],MDAYS[(i+3)%7]]),grid:"c1",learn:learnEN(null,`After ${MDAYS[i]} comes <b>${MDAYS[(i+1)%7]}</b>.`)};
+  const k=LVL===2?pick(["before","count"]):pick(["before","between","weekend"]);
+  if(k==="count")return {key:"dyc",q:"How many days are there in a week?",speak:EN("How many days are there in a week?"),opts:NUM(7,[5,6,8,10]),grid:"c3",learn:learnEN("calendar","There are <b>7</b> days in a week.")};
+  if(k==="weekend")return {key:"dyw",q:"Which day is a holiday for most schools?",speak:EN("Which day is a holiday for most schools?"),opts:wordOpts("Sunday",["Monday","Wednesday","Thursday"]),grid:"c1",learn:learnEN("calendar","<b>Sunday</b> is a holiday.")};
+  if(k==="between")return {key:"dyb-"+i,q:`Which day comes between ${MDAYS[i]} and ${MDAYS[(i+2)%7]}?`,speak:EN(`Which day comes between ${MDAYS[i]} and ${MDAYS[(i+2)%7]}?`),opts:wordOpts(MDAYS[(i+1)%7],[MDAYS[(i+3)%7],MDAYS[(i+5)%7],MDAYS[(i+4)%7]]),grid:"c1",learn:learnEN(null,`${MDAYS[i]}, <b>${MDAYS[(i+1)%7]}</b>, ${MDAYS[(i+2)%7]}`)};
+  return {key:"dyf-"+i,q:`Which day comes before ${MDAYS[i]}?`,speak:EN(`Which day comes before ${MDAYS[i]}?`),opts:wordOpts(MDAYS[(i+6)%7],[MDAYS[(i+1)%7],MDAYS[(i+2)%7],MDAYS[(i+4)%7]]),grid:"c1",learn:learnEN(null,`Before ${MDAYS[i]} comes <b>${MDAYS[(i+6)%7]}</b>.`)};}
+function mMonths(){const i=rnd(12);
+  if(LVL===3&&rnd(2)){const k=pick(["count","first","last"]);if(k==="count")return {key:"mnc",q:"How many months are there in a year?",speak:EN("How many months are there in a year?"),opts:NUM(12,[10,7,11,30]),grid:"c3",learn:learnEN("calendar","There are <b>12</b> months in a year.")};
+    return {key:"mn-"+k,q:`Which is the ${k} month of the year?`,speak:EN(`Which is the ${k} month of the year?`),opts:wordOpts(k==="first"?"January":"December",["March","June","October","November","February"]),grid:"c1",learn:learnEN("calendar",`<b>${k==="first"?"January":"December"}</b> is the ${k} month.`)};}
+  const before=LVL>=2&&rnd(2),ans=MONTHS[(i+(before?11:1))%12];
+  return {key:"mn-"+i+before,q:`Which month comes ${before?"before":"after"} ${MONTHS[i]}?`,speak:EN(`Which month comes ${before?"before":"after"} ${MONTHS[i]}?`),opts:wordOpts(ans,[MONTHS[(i+2)%12],MONTHS[(i+5)%12],MONTHS[(i+(before?1:11))%12]]),grid:"c1",learn:learnEN("calendar",`${before?`<b>${ans}</b>, ${MONTHS[i]}`:`${MONTHS[i]}, <b>${ans}</b>`}`)};}
+const DAYTIME={7:"I wake up",8:"I go to school",1:"I eat lunch",9:"I go to sleep"};
+function mClock(){const h=1+rnd(12);
+  if(LVL===3&&rnd(2)){const k=pick(Object.keys(DAYTIME)).valueOf(),hh=+k;return {key:"clk3-"+hh,prompt:clockSvg(hh,140),q:`${DAYTIME[hh]} at this time. What time is it?`,speak:EN(`${DAYTIME[hh]} at this time. What time is it?`),opts:wordOpts(`${hh} o'clock`,[hh%12+1,(hh+5)%12+1,(hh+8)%12+1].map(x=>`${x} o'clock`)),grid:"c2",learn:learnEN(null,`It is <b>${hh} o'clock</b>.`)};}
+  if(LVL===1||rnd(2))return {key:"clk-"+h,prompt:clockSvg(h,150),q:"What time is it?",speak:EN("The long hand is on 12. What time is it?"),opts:wordOpts(`${h} o'clock`,[h%12+1,(h+5)%12+1,(h+9)%12+1].map(x=>`${x} o'clock`)),grid:"c2",learn:learnEN(null,`The short hand is on ${h}. It is <b>${h} o'clock</b>.`)};
+  return {key:"clkb-"+h,q:`Find the clock that shows ${h} o'clock.`,speak:EN(`Find the clock that shows ${h} o'clock.`),opts:shuffle([h,h%12+1,(h+5)%12+1].slice(0,N()===4?3:3)).map(x=>({html:clockSvg(x,90),ok:x===h,name:"c"+x})),grid:"c3",learn:learnEN(null,`<b>${h} o'clock</b>`)};}
+
+/* ---------- the Maths section ---------- */
+const MATH_UNITS=[
+  ["Pre-Math","sort","Sorting","Pages 2–3",mSort,"I"],
+  ["Pre-Math","bigsmall","Big, Bigger, Biggest","Pages 4–6",mBigSmall,"I"],
+  ["Pre-Math","tall","Tall, Taller, Tallest","Pages 7–9",mTall,"II"],
+  ["Pre-Math","long","Long, Longer, Longest","Pages 10–12",mLong,"III"],
+  ["Pre-Math","leftright","Left and Right","Pages 13–16",mLeftRight,"IV"],
+  ["Patterns, Colours and Shapes","pattern","Patterns","Pages 17–20",mPattern,"I"],
+  ["Patterns, Colours and Shapes","colours","Secondary Colours","Pages 21–22",mColours,"I"],
+  ["Patterns, Colours and Shapes","shape2d","2D Shapes","Pages 23–32",m2D,"I"],
+  ["Patterns, Colours and Shapes","shape3d","3D Shapes: Sphere, Cube, Cylinder, Cone","Pages 23–32",m3D,"II"],
+  ["Numbers 1 to 20","count20","Count 1 to 20","Page 33",mCount,"I"],
+  ["Numbers 1 to 20","names20","Number Names 1 to 20","Pages 35–36",mNames(1,20),"I"],
+  ["Numbers 1 to 20","back20","Backward Counting 20 to 1","Page 37",mBack(20),"I"],
+  ["Numbers 1 to 50","seq50","Missing Numbers 1 to 50","Pages 38–40",mMissing(1,50),"II"],
+  ["Numbers 1 to 50","big50","Biggest and Smallest 1 to 50","Page 41",mBigSmallN(1,50),"II"],
+  ["Numbers 1 to 50","gtlt50","Greater, Less, Equal 1 to 50","Pages 42–46",mGtLt(1,50),"II"],
+  ["Numbers 1 to 50","order50","Increasing and Decreasing Order 1 to 50","Pages 47–50",mOrder(1,50),"II"],
+  ["Numbers 1 to 50","back50","Backward Counting 50 to 1","Page 51",mBack(50),"II"],
+  ["Numbers 1 to 50","tens50","Tens and Ones 1 to 50","Page 52",mTens(10,50),"II"],
+  ["Numbers 1 to 50","names50","Number Names 21 to 50","Pages 53–57",mNames(21,50),"II"],
+  ["Numbers 51 to 100","bab100","Before, After and Between","Pages 58–68",mSeq(1,100),"III"],
+  ["Numbers 51 to 100","miss100","Missing Numbers 1 to 100","Page 71",mMissing(51,100),"IV"],
+  ["Numbers 51 to 100","big100","Biggest and Smallest 1 to 100","Page 72",mBigSmallN(1,100),"IV"],
+  ["Numbers 51 to 100","gtlt100","Greater, Less, Equal 1 to 100","Pages 73–75",mGtLt(1,100),"V"],
+  ["Numbers 51 to 100","order100","Increasing and Decreasing Order 1 to 100","Pages 76–79",mOrder(1,100),"V"],
+  ["Numbers 51 to 100","tens100","Tens and Ones 1 to 100","Pages 80–83",mTens(10,99),"IV"],
+  ["Counting Fun","ordinal","Ordinal Numbers 1 to 10","Pages 84–89",mOrdinal,"V"],
+  ["Counting Fun","group","Grouping in 2s and 5s","Pages 90, 94",mGroup,"III"],
+  ["Counting Fun","skip","Skip Counting by 2s, 5s, 10s","Pages 91–99",mSkip,"III"],
+  ["Counting Fun","graph","Picture Graph","Pages 100–102",mGraph,"III"],
+  ["Adding and Taking Away","add","Addition","Pages 103–113",mAdd,"V"],
+  ["Adding and Taking Away","sub","Subtraction","Pages 114–124",mSub,"VI"],
+  ["Calendar and Time","days","Days of the Week","Pages 125–127",mDays,"VI"],
+  ["Calendar and Time","months","Months of the Year","Pages 128–130",mMonths,"VI"],
+  ["Calendar and Time","clock","Clock: O'clock","Pages 131–133",mClock,"VI"]];
+const MART={sort:"star",bigsmall:"elephant",tall:"tree",long:"pen",leftright:"hand",pattern:"flower",colours:"rainbow",shape2d:"kite",shape3d:"ball",count20:"apple",names20:"book",back20:"rocket",seq50:"ladder",big50:"elephant",gtlt50:"fish",order50:"ladder",back50:"rocket",tens50:"pen",names50:"book",bab100:"train",miss100:"ladder",big100:"lion",gtlt100:"fish",order100:"train",tens100:"pen",ordinal:"flag",group:"eggs",skip:"frog",graph:"banana",add:"apple",sub:"cake",days:"calendar",months:"calendar",clock:"clock"};
+(function addMaths(){
+  const at=Math.max(0,SUBJECTS.findIndex(s=>s.id==="ga"))+1;
+  SUBJECTS.splice(at,0,{id:"m",name:"Maths",lang:"en",color:"#1c7ed6",art:"six",book:"Numeracy Skill Book · Level IV · same order as the book",
+    units:MATH_UNITS.map(([g,id,t,ref,gen,unit])=>({group:g,id,t,ref:`${ref} · Unit ${unit}`,art:MART[id]||"six",gen,bookUnit:unit}))});
+})();
+
+/* ---------- month path ---------- */
+const MPLAN={/* month: [maths book unit, general awareness ideas, festival] */
+  0:["IV",[["x","country"],["c12","indians"]],"Pongal and Republic Day",[["x","fest"]]],
+  1:["V",[["ga","water"],["ga","pollution"]],"",[]],
+  2:["VI",[["ga","butterfly"],["ga","needs"]],"",[]],
+  3:["VI",[["ga","habits"],["ga","safe"]],"Tamil New Year",[["x","fest"]]],
+  4:["VI",[["ga","plants"],["ga","edible"]],"",[]],
+  5:["I",[["ga","myself"],["ga","body"]],"",[]],
+  6:["I",[["ga","family"],["ga","home"]],"",[]],
+  7:["II",[["ga","neighbour"],["ga","helpers"]],"Independence Day",[["c12","indians"]]],
+  8:["II",[["ga","safe"],["ga","habhealth"]],"",[]],
+  9:["III",[["ga","animals"],["ga","diet"]],"Gandhi Jayanthi and Navaratri",[["x","fest"]]],
+  10:["III",[["ga","living"],["ga","plants"]],"Diwali and Children's Day",[["x","fest"]]],
+  11:["IV",[["ga","space"],["ga","earth"]],"Christmas",[["c12","celebrate"]]]};
+const ROMAN=["I","II","III","IV","V","VI"];
+function bookUnitNow(){const o=store.mUnit;return o&&ROMAN.includes(o)?o:MPLAN[new Date().getMonth()][0];}
+function monthPath(){const m=new Date().getMonth(),plan=MPLAN[m],u=bookUnitNow(),MS=SUBJECTS.find(s=>s.id==="m");
+  const items=[];if(MS)MS.units.filter(x=>x.bookUnit===u).forEach(x=>items.push([MS,x]));
+  plan[1].concat(plan[3]).forEach(([sid,uid])=>{const s=SUBJECTS.find(z=>z.id===sid),x=s&&s.units.find(z=>z.id===uid);if(x&&!items.some(i=>i[1]===x))items.push([s,x]);});
+  const box=el("div","mpath");box.appendChild(el("div","mphead",`<b>This month · ${MONTHS[m]}</b><span>Maths book Unit ${u}${plan[2]?` · Festival: ${plan[2]}`:""}</span>`));
+  const row=el("div","mprow");items.forEach(([s,x])=>{const b=el("button","btn mpchip",`${art(x.art,34)}<span>${x.t}</span>`);b.style.setProperty("--c",s.color);
+    b.addEventListener("click",()=>{SUB=s;levelPick(s,x);});row.appendChild(b);});
+  box.appendChild(row);return box;}
+
+/* ---------- direct links: ?go=subject.lesson opens that lesson ---------- */
+function openFromLink(){try{const g=new URLSearchParams(location.search).get("go");if(!g)return;const [sid,uid]=g.split(".");
+  const s=SUBJECTS.find(z=>z.id===sid);if(!s)return;store.tab=s.id;save();if(!uid){home();return;}const u=s.units.find(z=>z.id===uid);if(u&&!unitLocked(s,u))setTimeout(()=>levelPick(s,u),300);}catch(e){}}
 
 /* ===================== v5.2 =====================
    Sound blending, jigsaw, shadow match, shop game, About me,
@@ -3447,12 +3732,16 @@ function openParents(focusMe){
    <label>Tamil reading level · தமிழ் படிக்கும் நிலை</label>
    <select id="pTa">${TA_STAGES.map((t,i)=>`<option value="${i+1}" ${taStage()===i+1?"selected":""}>${i+1}. ${t[0]}</option>`).join("")}</select>
    <div class="note">Tamil questions use only letters up to this level. Raise it when he learns the next row, and the lessons follow by themselves.</div>
+   <label>Maths book unit now</label>
+   <select id="pMu"><option value="">Follow the month (now Unit ${MPLAN[new Date().getMonth()][0]})</option>${ROMAN.map(r=>`<option value="${r}" ${store.mUnit===r?"selected":""}>Unit ${r}</option>`).join("")}</select>
+   <div class="note">"This month" on the home screen shows the maths lessons of this unit. Change it if his class is on another unit.</div>
    <label id="pMeL">About Me details (kept only on this phone or computer)</label>
    <div class="pme">${[["child","Child's name"],["father","Father's name"],["mother","Mother's name"],["cls","Class (for example UKG)"],["colour","Favourite colour"]].map(([k,l])=>`<input type="text" id="pm_${k}" maxlength="30" placeholder="${l}" aria-label="${l}" value="${esc(me()[k]||"")}">`).join("")}</div>
    <div class="row"><button class="btn ghost" id="pMeS">Save details</button><span class="note" id="pMeOk"></span></div>
    <div class="note">Everything here stays on this phone or computer. Nothing is sent anywhere. Counting started with version 5.0.</div>
    <div class="row"><button class="btn next" id="pC">Done</button></div></div>`;
   document.body.appendChild(M);
+  M.querySelector("#pMu").onchange=e=>{store.mUnit=e.target.value||null;save();};
   M.querySelector("#pTa").onchange=e=>{store.taStage=+e.target.value;save();SUBJECTS.forEach(s=>s.units.forEach(u=>u._ok&&(u._ok={})));};
   M.querySelector("#pMeS").onclick=()=>{const m={};["child","father","mother","cls","colour"].forEach(k=>{const v=M.querySelector("#pm_"+k).value.replace(/\s+/g," ").trim().slice(0,30);if(v)m[k]=v;});store.me=m;save();M.querySelector("#pMeOk").textContent="Saved";};
   if(focusMe)setTimeout(()=>{const l=M.querySelector("#pMeL");if(l)l.scrollIntoView({block:"start"});},50);
@@ -3469,6 +3758,7 @@ function funRow(){const T=v5t(),r=el("div","funrow");
   return r;}
 
 boot();
+openFromLink();
 
 })();
 </script>
