@@ -4609,7 +4609,7 @@ const V3_WASTE=[
   const JM1="NCERT · Joyful Mathematics (Class 1)",JM2="NCERT · Joyful Mathematics (Class 2)",MM3="NCERT · Maths Mela (Class 3)";
   const MR1="NCERT · Mridang (Class 1 English)",MR2="NCERT · Mridang (Class 2 English)",SN3="NCERT · Santoor (Class 3 English)",OW3="NCERT · Our Wondrous World (Class 3 EVS)";
   const G1="Class 1 grammar practice",G2="Class 2 grammar practice",EV2="EVS from CBSE schools (Class 1–2)";
-  const U=(group,id,t,art,ref,gen)=>({group,id,t,art,ref,gen});
+  const U=(group,id,t,art,ref,gen)=>{const m=t.match(/^(\d+(?:–\d+)?)\. /);if(m){t=t.slice(m[0].length);if(!/^Ch /.test(ref))ref=`Ch ${m[1]} · ${ref}`;}return {group,id,t,art,ref,gen};};
   const C1={id:"c1",name:"Class 1",lang:"en",color:"#f08c00",art:"kite",book:"Class 1 from NCERT Joyful Mathematics 1 and Mridang 1, chapter by chapter. Our own questions.",units:[
     U(JM1,"c1m1","1. Finding the Furry Cat: Where Is It?","cat","Ch 1 · on, under, near, far",ZMIX(zPos,mBigSmall,mSort)),
     U(JM1,"c1m2","2. What Is Long? What Is Round?","ball","Ch 2 · shapes",ZSHAPE("mix")),
