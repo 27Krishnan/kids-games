@@ -715,6 +715,18 @@ svg.tens{max-width:100%}
 @media (hover:hover){.unit:hover{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.scl,.sbird,.tw{animation:none!important}}
 @media (max-width:899px),(max-aspect-ratio:1/1){.pal{width:27%}#sideL.haspal .char{left:38%}#sideR.haspal .char{left:62%}}
+/* v5.8 class 1-3 */
+.zpos{display:flex;align-items:flex-end;justify-content:center;margin:4px auto}
+.zpos.col{flex-direction:column;align-items:center}
+.zpos.stack{position:relative;display:inline-flex}.zpos.stack .zin{position:absolute;left:50%;top:38%;transform:translateX(-50%)}
+.zshadow svg{filter:brightness(0) opacity(.85)}
+.znl{display:flex;gap:6px;justify-content:center;align-items:center;margin:8px auto;flex-wrap:wrap;position:relative}
+.znl span{min-width:58px;padding:8px 6px;border-radius:12px;background:#fff;border:3px solid #4dabf7;font-weight:900;font-size:22px;text-align:center}
+.znl span.blank{background:#fff3bf;border-color:#f59f00}
+.ztable{margin:6px auto;border-collapse:collapse;font-weight:800;font-size:17px;background:#fff;border-radius:12px;overflow:hidden}
+.ztable th{background:#e7f5ff;color:#1c7ed6;padding:6px 14px}.ztable td{padding:5px 14px;border-top:2px solid #f1f3f5}
+.ztable td svg{vertical-align:middle}
+.zgroups{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.zgroups .cnt{border:3px dashed #74c0fc;border-radius:14px;padding:4px}
 
 </style>
 </head>
@@ -2505,7 +2517,7 @@ const arrowR=`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-
 const arrowL=`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#3a2e4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- saved progress & settings ---------- */
-const VERSION="v5.7.1 · 24 Dec 2026";
+const VERSION="v5.8 · 24 Dec 2026";
 const KEY="kidsgames_level4_v4";
 let store={stars:0,best:{},tab:"en",voiceEn:"",voiceTa:"",rate:0.72,rateV:43,sound:true,prizes:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s);}catch(e){}
@@ -3318,18 +3330,18 @@ const MART={bigsmall1:"elephant",tallshort:"tree",longshort:"pen",write20:"pen",
 
 /* ---------- month path ---------- */
 const MPLAN={/* month: [maths book unit, general awareness ideas, festival] */
-  0:["IV",[["x","country"],["c12","indians"]],"Pongal and Republic Day",[["x","fest"]]],
+  0:["IV",[["x","country"],["c2","indians"]],"Pongal and Republic Day",[["x","fest"]]],
   1:["V",[["ga","water"],["ga","pollution"]],"",[]],
   2:["VI",[["ga","butterfly"],["ga","needs"]],"",[]],
   3:["VI",[["ga","habits"],["ga","safe"]],"Tamil New Year",[["x","fest"]]],
   4:["VI",[["ga","plants"],["ga","edible"]],"",[]],
   5:["I",[["ga","myself"],["ga","body"]],"",[]],
   6:["I",[["ga","family"],["ga","home"]],"",[]],
-  7:["II",[["ga","neighbour"],["ga","roles"]],"Independence Day",[["c12","indians"]]],
+  7:["II",[["ga","neighbour"],["ga","roles"]],"Independence Day",[["c2","indians"]]],
   8:["II",[["ga","safe"],["ga","habhealth"]],"",[]],
   9:["III",[["ga","animals"],["ga","diet"]],"Gandhi Jayanthi and Navaratri",[["x","fest"]]],
   10:["III",[["ga","living"],["ga","plants"]],"Diwali and Children's Day",[["x","fest"]]],
-  11:["IV",[["ga","space"],["ga","earth"]],"Christmas",[["c12","celebrate"]]]};
+  11:["IV",[["ga","space"],["ga","earth"]],"Christmas",[["c2","celebrate"]]]};
 const ROMAN=["I","II","III","IV","V","VI"];
 function bookUnitNow(){const o=store.mUnit;return o&&ROMAN.includes(o)?o:MPLAN[new Date().getMonth()][0];}
 function monthPath(){const m=new Date().getMonth(),plan=MPLAN[m],u=bookUnitNow(),MS=SUBJECTS.find(s=>s.id==="m");
@@ -4103,6 +4115,593 @@ function lTale(){const [t,txt,qs,pic]=next1("tale",E7_TALES),[q,a,w]=LVL===1?qs[
   const C=SUBJECTS.find(s=>s.id==="lc");if(C){
     if(typeof RHYMEQ!=="undefined")RHYMEQ.push(["Bubble, Bubble","What do we blow in this rhyme?","bubbles",["kites","balloons only","whistles"],"cloud"]);
     const at=C.units.findIndex(u=>u.id==="story");C.units.splice(at+1,0,{id:"tales",t:"Listen to the Story",art:"book",ref:"Jack and the Beanstalk, The Milkmaid, The Two Goats, The Ant and the Dove, The Capseller, The Town Mouse",gen:lTale});}
+})();
+
+/* ===================== v5.8: Class 1, 2, 3 maths (NCERT Joyful Mathematics 1 and 2, Maths Mela 3) =====================
+   Chapter names come from NCERT's own book pages (ciet.ncert.gov.in) and the Delhi Directorate of Education
+   syllabus 2026-27 (edustud.nic.in). Every question here is written by us. */
+const ZMIX=(...gs)=>()=>pick(gs)();
+function ZN(key,mk){return()=>{const r=mk(),isN=typeof r.a==="number";
+  const lo=r.lo==null?0:r.lo,hi=Math.max(r.hi==null?9999:r.hi,lo+7,r.a+3),w=isN?(r.w&&r.w.length>=3?r.w:near(r.a,lo,hi,4)):r.w.map(String);
+  return {key:key+"-"+r.k,q:r.q,speak:EN(r.say||r.q),prompt:r.prompt,scene:r.scene,art:r.art&&D[r.art]?r.art:null,
+    opts:isN?NUM(r.a,w):wordOpts(String(r.a),w),grid:r.grid||(isN?"c3":(String(r.a).length>16?"c1":"c2")),
+    learn:learnEN(r.pic&&D[r.pic]?r.pic:null,r.learn||`<b>${r.a}</b>`)};};}
+const zEq=(a,op,b)=>`<div class="seqnum"><span>${a}</span><span>${op}</span><span>${b}</span><span>=</span><span class="blank">?</span></div>`;
+const zPl=o=>o==="fish"?"fish":o==="bee"?"bees":o+"s";
+
+/* ---------- adding and taking away, any range ---------- */
+function ZAS(op,amin,smax){return ZN("as"+op+amin+smax,()=>{
+  const h=pick(HEROES),o=pick(CNTOBJ);
+  if(op==="+"){const a=amin+rnd(Math.max(1,smax-2*amin+1)),b=amin+rnd(Math.max(1,smax-a-amin+1)),s=a+b;
+    const wp=LVL===3||rnd(3)===0,q=wp?pick([`${h} has ${a} ${zPl(o)}. ${h} gets ${b} more. How many ${zPl(o)} now?`,`There are ${a} ${zPl(o)} in one box and ${b} in another. How many in all?`]):`${a} + ${b} = ?`;
+    return {k:a+"+"+b+wp,q,say:wp?q:`${a} plus ${b} equals?`,prompt:wp?null:zEq(a,"+",b),a:s,lo:0,hi:smax+9,learn:`${a} + ${b} = <b>${s}</b>`};}
+  const a=Math.min(smax,2*amin+rnd(Math.max(1,smax-2*amin+1))),b=amin+rnd(Math.max(1,a-2*amin+1)),d=a-b;
+  const wp=LVL===3||rnd(3)===0,q=wp?pick([`${h} has ${a} ${zPl(o)}. ${h} gives away ${b}. How many are left?`,`${a} ${zPl(o)} were in a basket. ${b} were taken out. How many are still there?`]):`${a} − ${b} = ?`;
+  return {k:a+"-"+b+wp,q,say:wp?q:`${a} minus ${b} equals?`,prompt:wp?null:zEq(a,"−",b),a:d,lo:0,hi:smax,learn:`${a} − ${b} = <b>${d}</b>`};});}
+
+/* ---------- where is it? (on, under, next to, inside, near, far) ---------- */
+const ZPOSOBJ=["cat","ball","dog","teddy","book","duck"],ZPOSREF=[["table","table"],["chair","chair"],["bed","bed"],["box","box"]];
+function zPosScene(o,ref,p){const O=art(o,52),R=art(ref,92);
+  if(p==="on")return `<div class="zpos col">${O}<div style="margin-top:-14px">${R}</div></div>`;
+  if(p==="under")return `<div class="zpos col"><div>${R}</div><div style="margin-top:-30px">${O}</div></div>`;
+  if(p==="inside")return `<div class="zpos stack"><div>${R}</div><div class="zin">${art(o,40)}</div></div>`;
+  if(p==="far")return `<div class="zpos row" style="gap:120px">${R}${O}</div>`;
+  return `<div class="zpos row" style="gap:6px">${R}${O}</div>`;}
+const zPos=ZN("pos",()=>{const o=pick(ZPOSOBJ),[ref,rn]=pick(ZPOSREF),ps=LV(["on","under"],["on","under","next to"],["on","under","next to","inside","far from"]);
+  let p=pick(ps);if(p==="inside"&&ref!=="box")p="on";const key=p==="next to"?"near":p==="far from"?"far":p;
+  return {k:o+ref+p,q:`Where is the ${o}?`,scene:zPosScene(o,ref,key),a:`${p} the ${rn}`,w:["on","under","next to","inside","far from"].filter(x=>x!==p).map(x=>`${x} the ${rn}`),grid:"c1",learn:`The ${o} is <b>${p}</b> the ${rn}.`};});
+
+/* ---------- shapes: 2D, 3D, faces ---------- */
+const Z2D=[["circle",0,0],["triangle",3,3],["square",4,4],["rectangle",4,4]],Z3D={sphere:{roll:1,slide:0,flat:0,corners:0},cube:{roll:0,slide:1,flat:6,corners:8},cylinder:{roll:1,slide:1,flat:2,corners:0},cone:{roll:1,slide:1,flat:1,corners:1}};
+const zShOpt=(names,ans,f)=>shuffle(names).map(n=>({html:f(n,80)+`<span class="lbl">${cap(n)}</span>`,ok:n===ans,name:n}));
+function ZSHAPE(mode){return()=>{const m=mode==="mix"?pick(["2d","3d","face"]):mode;
+  if(m==="2d"){const k=LV(pick(["name","corners0"]),pick(["sides","corners","name"]),pick(["sides","corners","same"]));
+    if(k==="name"||k==="corners0"){const s=k==="corners0"?Z2D[0]:pick(Z2D),q=k==="corners0"?"Which shape has no corners?":`Which one is a ${s[0]}?`;
+      return {key:"z2-"+k+s[0],q,speak:EN(q),opts:zShOpt(sample(Z2D.map(x=>x[0]).filter(x=>x!==s[0]),N()-1).concat([s[0]]),s[0],(n,z)=>shapeSvg(n,null,z)),grid:N()===4?"c2":"c3",learn:learnEN(null,`This is a <b>${s[0]}</b>.`)};}
+    if(k==="same")return {key:"z2same",q:"A square and a rectangle both have how many corners?",speak:EN("A square and a rectangle both have how many corners?"),opts:NUM(4,[3,5,6,0]),grid:"c3",learn:learnEN(null,"Both have <b>4</b> corners and 4 sides.")};
+    const s=pick(Z2D.slice(1)),n=k==="sides"?s[1]:s[2];
+    return {key:"z2-"+k+s[0],prompt:shapeSvg(s[0],null,110),q:`How many ${k} does a ${s[0]} have?`,speak:EN(`How many ${k} does a ${s[0]} have?`),opts:NUM(n,[0,2,3,4,5,6].filter(x=>x!==n)),grid:"c3",learn:learnEN(null,`A ${s[0]} has <b>${n}</b> ${k}.`)};}
+  if(m==="3d"){const names=Object.keys(Z3D),k=LV(pick(["name","roll"]),pick(["roll","slide","name"]),pick(["flat","corners","roll","both"]));
+    if(k==="name"){const s=pick(names);return {key:"z3n"+s,q:`Which one is a ${s}?`,speak:EN(`Which one is a ${s}?`),opts:zShOpt(sample(names.filter(x=>x!==s),N()-1).concat([s]),s,solidSvg),grid:N()===4?"c2":"c3",learn:learnEN(null,`This is a <b>${s}</b>.`)};}
+    if(k==="roll"||k==="slide"){const yes=names.filter(n=>Z3D[n][k]),no=names.filter(n=>!Z3D[n][k]),ans=k==="roll"?"sphere":"cube",ws=k==="roll"?["cube"]:["sphere"];
+      const q=k==="roll"?"Which shape can ROLL but cannot slide?":"Which shape can SLIDE but cannot roll?";
+      return {key:"z3"+k,q,speak:EN(q),opts:zShOpt(sample(names.filter(x=>x!==ans),N()-1).concat([ans]),ans,solidSvg),grid:N()===4?"c2":"c3",learn:learnEN(null,`A <b>${ans}</b> ${k==="roll"?"rolls because it is round all over":"slides because all its faces are flat"}.`)};}
+    if(k==="both")return {key:"z3both",q:"Which shape can both roll AND slide?",speak:EN("Which shape can both roll and slide?"),opts:zShOpt(["cylinder","sphere","cube"],"cylinder",solidSvg),grid:"c3",learn:learnEN(null,"A <b>cylinder</b> rolls on its curved side and slides on its flat face.")};
+    const s=pick(["cube","cylinder","cone","sphere"]),n=Z3D[s][k==="flat"?"flat":"corners"];
+    return {key:"z3"+k+s,prompt:solidSvg(s,110),q:`How many ${k==="flat"?"flat faces":"corners"} does a ${s} have?`,speak:EN(`How many ${k==="flat"?"flat faces":"corners"} does a ${s} have?`),opts:NUM(n,[0,1,2,4,6,8].filter(x=>x!==n)),grid:"c3",learn:learnEN(null,`A ${s} has <b>${n}</b> ${k==="flat"?"flat faces":"corners"}.`)};}
+  const F=[["cube","square"],["cylinder","circle"],["cone","circle"]],[s,f]=pick(F);
+  return {key:"zf"+s,prompt:solidSvg(s,110),q:`Trace the flat face of a ${s}. What shape do you get?`,speak:EN(`If you trace the flat face of a ${s}, what shape do you get?`),opts:zShOpt(["circle","square","triangle"].concat(N()===4?["rectangle"]:[]),f,(n,z)=>shapeSvg(n,null,z)),grid:N()===4?"c2":"c3",learn:learnEN(null,`The flat face of a ${s} is a <b>${f}</b>.`)};};}
+
+/* ---------- lines and shadows ---------- */
+function zLineSvg(k,sz){sz=sz||90;const st=`fill="none" stroke="#e8590c" stroke-width="7" stroke-linecap="round"`;
+  const p=k==="sleeping"?`<path d="M14 60 H106" ${st}/>`:k==="standing"?`<path d="M60 14 V106" ${st}/>`:k==="slanting"?`<path d="M20 100 L100 20" ${st}/>`:`<path d="M14 80 Q40 10 60 60 T106 40" ${st}/>`;
+  return `<svg class="art" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true">${p}</svg>`;}
+const ZLINEN={sleeping:"sleeping (horizontal) line",standing:"standing (vertical) line",slanting:"slanting line",curved:"curved line"};
+const zLines=()=>{const ks=Object.keys(ZLINEN),ans=LVL===1?"curved":pick(ks);
+  const q=ans==="curved"?"Which one is a CURVED line?":`Which one is a ${ZLINEN[ans].toUpperCase()}?`;
+  const names=[ans].concat(sample(ks.filter(x=>x!==ans),N()-1));
+  return {key:"zl"+ans+LVL,q,speak:EN(q),opts:shuffle(names).map(n=>({html:zLineSvg(n),ok:n===ans,name:n})),grid:names.length===4?"c2":"c3",learn:learnEN(null,`This is a <b>${ZLINEN[ans]}</b>.`)};};
+const ZSHADOW=["cat","elephant","rabbit","bicycle","tree","umbrella","aeroplane","duck","giraffe","kite","bird","house","car","fish","butterfly","teddy"].filter(x=>D[x]);
+const zShadow=()=>{const s=next1("zsh",ZSHADOW),w=sample(ZSHADOW.filter(x=>x!==s),N()-1);
+  return {key:"zsh"+s,prompt:`<span class="zshadow">${art(s,130)}</span>`,q:"Whose shadow is this?",speak:EN("Look at the shadow. Whose shadow is this?"),opts:picOpt([s].concat(w),s,cap),grid:N()===4?"c2":"c3",learn:learnEN(s,`It is the shadow of a <b>${s}</b>.`)};};
+
+/* ---------- money ---------- */
+function zCoin(v){const c=v===10?"#d4b25f":"#ced4da";
+  return `<svg class="art" width="56" height="56" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="${c}" stroke="#495057" stroke-width="6"/><circle cx="60" cy="60" r="40" fill="none" stroke="#868e96" stroke-width="3"/><text x="60" y="76" font-size="44" font-weight="900" text-anchor="middle" fill="#343a40">₹${v}</text></svg>`;}
+function zNote(v){const c={10:"#d9a06b",20:"#c5e17a",50:"#7ed6df",100:"#b197fc",200:"#ffd43b",500:"#adb5bd"}[v]||"#b2f2bb";
+  return `<svg class="art" width="96" height="52" viewBox="0 0 180 96" aria-hidden="true"><rect x="4" y="4" width="172" height="88" rx="8" fill="${c}" stroke="#495057" stroke-width="5"/><circle cx="130" cy="48" r="26" fill="#fff" opacity=".6"/><text x="56" y="62" font-size="38" font-weight="900" text-anchor="middle" fill="#343a40">₹${v}</text></svg>`;}
+const zCash=v=>v<10?zCoin(v):zNote(v);
+const ZBUY=[["pencil","pen"],["ball","ball"],["kite","kite"],["ice cream","icecream"],["lollipop","lollipop"],["book","book"],["toy car","toycar"],["teddy bear","teddy"],["cup","cup"]];
+function ZMONEY(max){return ZN("money"+max,()=>{const kinds=max<=20?[1,2,5,10]:[1,2,5,10,20,50];
+  if(LVL===3||rnd(3)===0){const have=max<=20?pick([10,20]):pick([20,50,100]),[it,pic]=pick(ZBUY),cost=1+rnd(have-1),left=have-cost;
+    const q=`You have ₹${have}. A ${it} costs ₹${cost}. How much money is left?`;return {k:"chg"+have+cost,q,a:left,lo:0,hi:have,pic,learn:`₹${have} − ₹${cost} = <b>₹${left}</b>`};}
+  let cs=[];const n=LV(2,3,4);let g=0;while(cs.length<n&&g<50){g++;const v=pick(kinds);if(cs.reduce((a,b)=>a+b,0)+v<=max)cs.push(v);}
+  cs.sort((a,b)=>b-a);const t=cs.reduce((a,b)=>a+b,0);
+  return {k:"sum"+cs.join(),q:"How much money is here?",scene:`<div class="cnt">${cs.map(zCash).join("")}</div>`,a:t,w:near(t,1,max+10,4),learn:`${cs.map(v=>"₹"+v).join(" + ")} = <b>₹${t}</b>`};});}
+
+/* ---------- groups, tables and sharing ---------- */
+function ZTIMES(tables){return ZN("tm"+tables.join(),()=>{const t=pick(tables),k=LV(2+rnd(3),2+rnd(4),2+rnd(9)),o=pick(CNTOBJ),p=t*k;
+  if(LVL===1)return {k:"g"+t+k+o,q:`${k} groups of ${t} ${zPl(o)}. How many in all?`,scene:`<div class="zgroups">${Array.from({length:k},()=>cntRow(o,t,"sm")).join("")}</div>`,a:p,lo:1,hi:p+10,learn:`${Array(k).fill(t).join(" + ")} = <b>${p}</b>`};
+  if(LVL===2)return {k:"r"+t+k,q:`${Array(k).fill(t).join(" + ")} = ?`,a:p,lo:1,hi:p+12,learn:`${k} times ${t} is <b>${p}</b>.`};
+  return {k:"x"+t+k,q:`${k} × ${t} = ?`,say:`${k} times ${t} equals?`,prompt:zEq(k,"×",t),a:p,w:[p+t,p-t,p+1,p-1,k+t].filter(x=>x>0&&x!==p),learn:`${k} × ${t} = <b>${p}</b>`};});}
+function ZSHARE(maxEach){return ZN("sh"+maxEach,()=>{const f=LV(2,pick([2,3]),pick([2,3,4,5])),e=1+rnd(maxEach),tot=f*e,[it,pic]=pick([["laddoos","cake"],["apples","apple"],["pencils","pen"],["balloons","ball"],["sweets","lollipop"]]);
+  const q=`${tot} ${it} are shared equally by ${f} children. How many does each child get?`;
+  return {k:tot+"/"+f,q,a:e,lo:1,hi:tot,pic,scene:LVL===1?cntRow(pic,tot,"sm"):null,learn:`${tot} shared by ${f} = <b>${e}</b> each.`};});}
+
+/* ---------- numbers ---------- */
+const ZMAKE10=ZN("mk10",()=>{const t=LV(10,10,pick([10,20])),a=1+rnd(t-1),b=t-a;
+  return {k:t+"-"+a,q:`${a} and how many make ${t}?`,scene:t===10&&LVL===1?`<div class="cnt">${Array.from({length:10},(_,i)=>`<span class="${i>=a?"crossed":""}">${art("star",34)}</span>`).join("")}</div>`:null,a:b,lo:0,hi:t,learn:`${a} + <b>${b}</b> = ${t}`};});
+function ZCOUNT(lo,hi){return ZN("cnt"+lo+hi,()=>{const o=pick(CNTOBJ);
+  if(LVL>=2&&rnd(2)){let a=lo+rnd(hi-lo+1),b=lo+rnd(hi-lo+1);if(a===b)b=a<hi?a+1:a-1;const o2=pick(CNTOBJ.filter(x=>x!==o)),more=rnd(2);
+    return {k:"cmp"+a+b+more,q:`Which group has ${more?"MORE":"FEWER"}?`,scene:`<div class="mixrow">${cntRow(o,a,"sm")}<b>|</b>${cntRow(o2,b,"sm")}</div>`,a:cap(zPl((more?a>b:a<b)?o:o2)),w:[cap(zPl(o)),cap(zPl(o2)),"Both are the same"],grid:"c1",learn:`${a} ${zPl(o)} and ${b} ${zPl(o2)}.`};}
+  const n=lo+rnd(hi-lo+1);return {k:"n"+n+o,q:`How many ${zPl(o)}?`,scene:cntRow(o,n),a:n,lo:Math.max(0,lo-1),hi:hi+2,learn:`There are <b>${n}</b> ${zPl(o)}.`};});}
+function ZPV(lo,hi){return ZN("pv"+lo+hi,()=>{const n=lo+rnd(hi-lo+1),h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10,places=n>=100?["hundreds","tens","ones"]:["tens","ones"],p=pick(places),d=p==="hundreds"?h:p==="tens"?t:o;
+  if(LVL===3&&n>=100&&rnd(2))return {k:"exp"+n,q:`${h} hundreds, ${t} tens and ${o} ones make which number?`,a:n,w:[h*100+o*10+t,h*100+t*10+o+10,h*10+t,n+100,n-10].filter(x=>x!==n&&x>0),learn:`${h*100} + ${t*10} + ${o} = <b>${n}</b>`};
+  return {k:p+n,prompt:big(n),q:`In ${n}, what is the ${p} digit?`,a:d,w:[0,1,2,3,4,5,6,7,8,9].filter(x=>x!==d),learn:`In ${n} there ${d===1?"is":"are"} <b>${d}</b> ${p}.`};});}
+function ZLINE(lo,hi,step){return ZN("nl"+lo+hi+step,()=>{const s=LV(step,step,pick([step,step*2,step*5].filter(x=>x<=(hi-lo)/4))),a=lo+s*rnd(Math.max(1,Math.floor((hi-lo)/s)-4)),arr=Array.from({length:5},(_,i)=>a+i*s),bi=1+rnd(3),ans=arr[bi];
+  const tl=`<div class="znl">${arr.map((v,i)=>`<span class="${i===bi?"blank":""}">${i===bi?"?":v}</span>`).join("")}</div>`;
+  return {k:arr.join(),q:"Which number is missing on the number line?",prompt:tl,a:ans,w:[ans+s,ans-s,ans+1,ans-1,ans+10].filter(x=>x!==ans&&x>=0),learn:`${arr.join(", ")}: the missing number is <b>${ans}</b>.`};});}
+function ZDIGITS(){return ZN("dg",()=>{const d=sample([1,2,3,4,5,6,7,8,9],LV(2,2,3)),big1=rnd(2),s=[...d].sort((a,b)=>big1?b-a:a-b),n=s[0]*10+s[1];
+  return {k:d.join()+big1,q:`Use the digits ${d.join(", ")}, each only once. Which is the ${big1?"GREATEST":"SMALLEST"} 2-digit number?`,a:n,w:[s[1]*10+s[0],n+10,n-1,n+9,n+1].filter(x=>x>9&&x<100&&x!==n),learn:`The ${big1?"greatest":"smallest"} is <b>${n}</b>.`};});}
+function zTally(n){let s="",x=6;for(let g=0;g<Math.ceil(n/5);g++){const c=Math.min(5,n-g*5);for(let i=0;i<Math.min(4,c);i++)s+=`<path d="M${x+i*12} 10 V70" stroke="#343a40" stroke-width="6" stroke-linecap="round"/>`;if(c===5)s+=`<path d="M${x-6} 62 L${x+44} 18" stroke="#e03131" stroke-width="6" stroke-linecap="round"/>`;x+=66;}
+  return `<svg class="art" width="${Math.max(70,x)}" height="80" viewBox="0 0 ${Math.max(70,x)} 80" aria-hidden="true">${s}</svg>`;}
+const zTallyQ=ZN("tal",()=>{const n=LV(1+rnd(5),3+rnd(8),6+rnd(15));return {k:n,q:"What number do these tally marks show?",prompt:zTally(n),a:n,lo:1,hi:25,learn:`Each group of 5 has 4 lines and 1 line across. This shows <b>${n}</b>.`};});
+const ZNAMES=["MIRA","LEO","NILA","TIKU","GAJA","ANU","RAVI","PRIYA","ARJUN","MEENA","KAVYA","SURESH"];
+const zNameQ=ZN("nm",()=>{const n=pick(ZNAMES),k=LVL===3&&rnd(2)?"vowels":"letters",c=k==="letters"?n.length:[...n].filter(x=>"AEIOU".includes(x)).length;
+  return {k:n+k,prompt:big(n),q:k==="letters"?`How many letters are in the name ${n}?`:`How many vowels (a, e, i, o, u) are in ${n}?`,a:c,lo:0,hi:10,learn:`${n} has <b>${c}</b> ${k}.`};});
+function ZTABLE(){return ZN("dt",()=>{const it=sample(GOBJ,LV(3,3,4)),cnt=it.map(()=>2+rnd(9));while(new Set(cnt).size<cnt.length)cnt[rnd(cnt.length)]=2+rnd(9);
+  const tb=`<table class="ztable"><tr><th>Favourite</th><th>Children</th></tr>${it.map((o,i)=>`<tr><td>${art(o,26)} ${cap(o)}</td><td>${cnt[i]}</td></tr>`).join("")}</table>`;
+  const k=LV("most","least",pick(["most","diff","total"]));
+  if(k==="diff"){const a=cnt.indexOf(Math.max(...cnt)),b=cnt.indexOf(Math.min(...cnt)),d=cnt[a]-cnt[b];return {k:"d"+cnt.join(),q:`How many more children like ${it[a]} than ${it[b]}?`,prompt:tb,a:d,lo:0,hi:12,learn:`${cnt[a]} − ${cnt[b]} = <b>${d}</b>`};}
+  if(k==="total"){const t=cnt.reduce((a,b)=>a+b,0);return {k:"t"+cnt.join(),q:"How many children answered in all?",prompt:tb,a:t,lo:5,hi:50,learn:`${cnt.join(" + ")} = <b>${t}</b>`};}
+  const i=k==="most"?cnt.indexOf(Math.max(...cnt)):cnt.indexOf(Math.min(...cnt));
+  return {k:k+cnt.join(),q:`Which one did the ${k==="most"?"MOST":"FEWEST"} children choose?`,prompt:tb,a:cap(it[i]),w:it.filter((_,j)=>j!==i).map(cap),grid:"c2",learn:`<b>${cap(it[i])}</b>: ${cnt[i]} children.`};});}
+
+/* ---------- fractions, clocks, symmetry ---------- */
+function zFracSvg(parts,shaded,kind){const c="#ffd43b",o="#fff",st=`stroke="#343a40" stroke-width="4"`;let s="";
+  if(kind==="rect"){for(let i=0;i<parts;i++)s+=`<rect x="${10+i*100/parts}" y="30" width="${100/parts}" height="60" fill="${i<shaded?c:o}" ${st}/>`;}
+  else{if(parts===2)s=`<path d="M60 10 A50 50 0 0 1 60 110 Z" fill="${shaded>=1?c:o}" ${st}/><path d="M60 110 A50 50 0 0 1 60 10 Z" fill="${shaded>=2?c:o}" ${st}/>`;
+    else{const q=[[60,10,110,60],[110,60,60,110],[60,110,10,60],[10,60,60,10]];s=q.map((p,i)=>`<path d="M60 60 L${p[0]} ${p[1]} A50 50 0 0 1 ${p[2]} ${p[3]} Z" fill="${i<shaded?c:o}" ${st}/>`).join("");}}
+  return `<svg class="art" width="130" height="130" viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;}
+const ZFN={"2-1":"one half","4-1":"one quarter","4-2":"one half","4-3":"three quarters","2-2":"the whole","4-4":"the whole"};
+function ZFRAC(){return ZN("fr",()=>{if(LVL>=2&&rnd(2)){const n=pick([2,4]),w=n*(1+rnd(LV(5,5,10))),a=w/n,q=`What is ${n===2?"half":"a quarter"} of ${w}?`;return {k:"of"+n+w,q,a,lo:1,hi:w,learn:`${w} ÷ ${n} = <b>${a}</b>`};}
+  const parts=LVL===1?2:pick([2,4]),sh=1+rnd(parts),kind=pick(["circle","rect"]),ans=ZFN[parts+"-"+sh];
+  return {k:parts+"-"+sh+kind,q:"What part is coloured?",prompt:zFracSvg(parts,sh,kind),a:ans,w:["one half","one quarter","three quarters","the whole"].filter(x=>x!==ans),grid:"c2",learn:`<b>${cap(ans)}</b> is coloured.`};});}
+function zClock2(h,m){const ma=m*6*Math.PI/180,ha=((h%12)+m/60)*30*Math.PI/180;let t="";
+  for(let i=1;i<=12;i++){const b=i*30*Math.PI/180;t+=`<text x="${60+44*Math.sin(b)}" y="${60-44*Math.cos(b)+5}" font-size="13" font-weight="800" text-anchor="middle" fill="#2b2340">${i}</text>`;}
+  return `<svg class="art" width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#e8590c" stroke-width="6"/>${t}<line x1="60" y1="60" x2="${60+38*Math.sin(ma)}" y2="${60-38*Math.cos(ma)}" stroke="#4dabf7" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="60" x2="${60+24*Math.sin(ha)}" y2="${60-24*Math.cos(ha)}" stroke="#e03131" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#2b2340"/></svg>`;}
+const zTimeName=(h,m)=>m===0?`${h} o'clock`:m===30?`half past ${h}`:m===15?`quarter past ${h}`:`quarter to ${h%12+1}`;
+function ZCLOCK(){return ZN("ck",()=>{
+  if(rnd(3)===0){const f=pick([["How many minutes are there in one hour?",60,[30,100,24,12]],["How many hours are there in one day?",24,[12,60,7,30]],["How many days are there in a week?",7,[5,6,10,12]],["How many months are there in a year?",12,[10,7,24,30]],["How many seconds are there in one minute?",60,[100,30,24,10]]].slice(0,LV(3,4,5)));
+    return {k:f[0],q:f[0],a:f[1],w:f[2],learn:`<b>${f[1]}</b>`};}
+  const h=1+rnd(12),ms=LV([0],[0,30],[0,15,30,45]),m=pick(ms),a=zTimeName(h,m),wr=[zTimeName(h%12+1,m),zTimeName(h,(m+30)%60),zTimeName((h+5)%12+1,m),zTimeName(h,(m+15)%60)].filter(x=>x!==a);
+  return {k:h+":"+m,q:"What time is it?",say:"Look at the clock. What time is it?",prompt:zClock2(h,m),a,w:wr,grid:"c2",learn:`The time is <b>${a}</b>.`};});}
+const zSym=ZN("sym",()=>{const yes=["A","H","M","O","T","U","V","W","X","Y"],no=["F","G","J","L","N","P","R","S","Z"],a=pick(yes);
+  return {k:a,q:"Fold it in the middle. Which letter has two matching halves (a line of symmetry)?",a,w:sample(no,4),learn:`<b>${a}</b> looks the same on both sides of the fold.`};});
+
+/* ---------- fact rows for measurement, time and seasons ---------- */
+const Z_MEAS1=[
+ [1,"Which one is HEAVIER?","@elephant:Elephant",["@ant:Ant","@feather:Feather","@bee:Bee"],null,"An <b>elephant</b> is very heavy."],
+ [1,"Which one is LIGHTER?","@feather:Feather",["@elephant:Elephant","@cow:Cow","@table:Table"],null,"A <b>feather</b> is very light."],
+ [1,"Which one is heavier?","@cow:Cow",["@hen:Hen","@lemon:Lemon","@pen:Pen"],null,"A <b>cow</b> is heavier than a hen."],
+ [1,"Which is FAR from your home: your bedroom or the moon?","the moon",["my bedroom"],"moon","The <b>moon</b> is very far away."],
+ [2,"We measured a table with hand spans. Ravi got 8 spans and Anu got 6. Why?","Ravi has smaller hands",["the table grew","Anu cannot count","Ravi has bigger hands"],"hand","Smaller hands need <b>more spans</b> to cover the same table."],
+ [2,"Which is longer, a pencil or a train?","a train",["a pencil"],"train","A <b>train</b> is much longer."],
+ [2,"Which one holds MORE water?","a bucket",["a cup","a spoon","a bottle cap"],"cup","A <b>bucket</b> holds more water than a cup."],
+ [2,"On a see-saw, the heavier child goes ...","down",["up","away","to sleep"],null,"The heavier side goes <b>down</b>."],
+ [3,"Which tool shows which of two things is heavier?","a balance",["a clock","a ruler","a calendar"],null,"A <b>balance</b> tips down on the heavier side."],
+ [3,"Two cups fill one jug. How many cups fill two jugs?","four",["two","three","six"],"cup","2 + 2 = <b>4</b> cups."]];
+const Z_UNITS=[
+ [1,"Which unit do we use to measure the length of a pencil?","centimetres",["kilograms","litres","hours"],"pen","Short lengths are measured in <b>centimetres</b> (cm)."],
+ [1,"Which unit do we use to measure how much water is in a bottle?","litres",["metres","kilograms","minutes"],"tap","We measure water in <b>litres</b> (L)."],
+ [1,"Which unit do we use to weigh rice?","kilograms",["litres","centimetres","days"],"rice","We weigh rice in <b>kilograms</b> (kg)."],
+ [1,"Which unit do we use for the length of a classroom?","metres",["grams","millilitres","seconds"],"school","Long lengths are measured in <b>metres</b> (m)."],
+ [2,"1 metre = how many centimetres?","100",["10","1000","60"],null,"1 metre = <b>100</b> centimetres."],
+ [2,"1 kilogram = how many grams?","1000",["100","10","60"],null,"1 kilogram = <b>1000</b> grams."],
+ [2,"1 litre = how many millilitres?","1000",["100","10","12"],null,"1 litre = <b>1000</b> millilitres."],
+ [2,"Which is heavier: 1 kg of cotton or 1 kg of stones?","both weigh the same",["the stones","the cotton"],"wool","They <b>both weigh 1 kg</b>."],
+ [3,"A spoon of medicine is measured in ...","millilitres",["kilograms","metres","litres"],"medicine","Small amounts of liquid are measured in <b>millilitres</b> (mL)."],
+ [3,"Half a kilogram = how many grams?","500",["50","250","100"],null,"Half of 1000 grams is <b>500</b> grams."],
+ [3,"A ribbon is 2 metres long. How many centimetres is that?","200",["20","2000","102"],null,"2 × 100 = <b>200</b> cm."]];
+const Z_DAY=[
+ [1,"When do we eat breakfast?","in the morning",["at night","at midnight"],"roti","We eat breakfast <b>in the morning</b>."],
+ [1,"When do we see the moon and stars?","at night",["in the morning","at noon"],"moon","We see the moon <b>at night</b>."],
+ [1,"What do we do first?","brush our teeth",["go to bed","eat dinner"],"toothbrush","First we wake up and <b>brush our teeth</b>."],
+ [2,"Which takes LONGER?","a school day",["blinking an eye","clapping once"],"school","A school day takes many hours."],
+ [2,"Which takes LESS time?","drinking a glass of water",["sleeping at night","a train journey"],"cup","Drinking water takes a very short time."],
+ [3,"What do we do last at night?","go to sleep",["eat lunch","go to school"],"bed","We <b>go to sleep</b> last."]];
+const Z_SEASON=[
+ [1,"In which season do we wear sweaters?","winter",["summer","rainy"],"sweater","We wear sweaters in <b>winter</b>."],
+ [1,"In which season do we carry an umbrella and wear a raincoat?","rainy season",["summer","winter"],"umbrella","We need umbrellas in the <b>rainy season</b>."],
+ [1,"In which season is it very hot?","summer",["winter","rainy season"],"sun","<b>Summer</b> is the hot season."],
+ [2,"Mango season in India is ...","summer",["winter","rainy season"],"pot","Mangoes come in <b>summer</b>."],
+ [2,"Which direction does the sun rise in?","east",["west","north","south"],"sun","The sun rises in the <b>east</b>."],
+ [2,"Which direction does the sun set in?","west",["east","north","south"],"sun","The sun sets in the <b>west</b>."],
+ [3,"If you face the rising sun, what is behind you?","west",["east","north","south"],"sun","East is in front, so <b>west</b> is behind."],
+ [3,"Leaves fall from many trees in ...","autumn",["summer","rainy season"],"leaf","Many trees lose their leaves in <b>autumn</b>."]];
+const Z_PATNUM=ZN("pn",()=>{const st=LV(pick([1,2]),pick([2,3,5]),pick([3,4,5,10,25])),a=st*(1+rnd(5)),arr=[a,a+st,a+2*st,a+3*st],ans=a+4*st;
+  return {k:arr.join(),q:`What comes next? ${arr.join(", ")}, ?`,a:ans,w:[ans+1,ans-1,ans+st,a+3*st+1].filter(x=>x!==ans),learn:`Add ${st} each time: <b>${ans}</b>`};});
+
+/* ===================== v5.8: Class 1, 2, 3 English and Class 3 EVS, and the three Class sections =====================
+   English: NCERT Mridang 1 and 2, Santoor 3 (chapter names from ciet.ncert.gov.in and edustud.nic.in 2026-27).
+   EVS: NCERT Our Wondrous World, Class 3. All questions are written by us, not copied from the books. */
+
+/* ---------- Class 1 English (Mridang 1) ---------- */
+const E1_GREET=[
+ [1,"What do we say when we meet someone in the morning?","Good morning",["Good night","Goodbye","Sorry"],"sun","We say <b>Good morning</b>."],
+ [1,"What do we say before going to bed?","Good night",["Good morning","Hello","Thank you"],"moon","We say <b>Good night</b>."],
+ [1,"Someone gives you a gift. What do you say?","Thank you",["Sorry","Goodbye","Good night"],"giftbox","We say <b>Thank you</b>."],
+ [1,"You bump into a friend by mistake. What do you say?","Sorry",["Thank you","Hello","Good night"],"sad","We say <b>Sorry</b>."],
+ [2,"What do we say when we ask for something nicely?","Please",["Go away","Give it","Sorry"],"hand","We say <b>Please</b>."],
+ [2,"What do we say when we meet someone after lunch?","Good afternoon",["Good night","Good morning","Goodbye"],"sun","After 12 noon we say <b>Good afternoon</b>."],
+ [2,"What do we say when we leave?","Goodbye",["Hello","Please","Good morning"],"hand","We say <b>Goodbye</b> or See you."],
+ [3,"How can we greet our elders in India?","Namaste with folded hands",["Shouting loudly","Turning away","Pushing them"],"hand","We fold our hands and say <b>Namaste</b> or Vanakkam."],
+ [3,"Your teacher says 'Good morning, children'. You reply ...","Good morning, teacher",["Good night, teacher","Sorry, teacher","Bye, teacher"],"school","We reply <b>Good morning, teacher</b>."]];
+const E1_PIC=[
+ [1,"Which animal says 'moo'?","@cow:Cow",["@dog:Dog","@cat:Cat","@duck:Duck"],null,"A <b>cow</b> says moo."],
+ [1,"Which animal says 'quack'?","@duck:Duck",["@hen:Hen","@cow:Cow","@lion:Lion"],null,"A <b>duck</b> says quack."],
+ [1,"Which one can fly?","@bird:Bird",["@cat:Cat","@cow:Cow","@fish:Fish"],null,"A <b>bird</b> can fly."],
+ [1,"Which one lives in water?","@fish:Fish",["@dog:Dog","@monkey:Monkey","@goat:Goat"],null,"A <b>fish</b> lives in water."],
+ [2,"Which one do we use to see the time?","@clock:Clock",["@ball:Ball","@cup:Cup","@kite:Kite"],null,"A <b>clock</b> shows the time."],
+ [2,"In a park picture, children play on a ...","@slide:Slide",["@bed:Bed","@tv:TV","@plate:Plate"],null,"Children play on a <b>slide</b>."],
+ [3,"Which animal has a long trunk?","@elephant:Elephant",["@tiger:Tiger","@zebra:Zebra","@camel:Camel"],null,"An <b>elephant</b> has a long trunk."],
+ [3,"Which animal has a hump on its back?","@camel:Camel",["@cow:Cow","@lion:Lion","@pig:Pig"],null,"A <b>camel</b> has a hump."]];
+const E1_FARM=[
+ [1,"Which farm animal gives us milk?","@cow:Cow",["@hen:Hen","@dog:Dog","@duck:Duck"],null,"A <b>cow</b> gives us milk."],
+ [1,"Which farm bird gives us eggs?","@hen:Hen",["@cow:Cow","@goat:Goat","@pig:Pig"],null,"A <b>hen</b> lays eggs."],
+ [1,"Which animal gives us wool?","@sheep:Sheep",["@hen:Hen","@cat:Cat","@duck:Duck"],null,"A <b>sheep</b> gives us wool."],
+ [2,"A baby cow is called a ...","calf",["kid","chick","puppy"],"calf","A baby cow is a <b>calf</b>."],
+ [2,"A baby hen is called a ...","chick",["calf","kitten","lamb"],"chick","A baby hen is a <b>chick</b>."],
+ [2,"A goat says ...","maa maa",["moo","cluck","oink"],"goat","A goat says <b>maa maa</b>."],
+ [3,"Who grows crops on a farm?","a farmer",["a pilot","a tailor","a dentist"],"wheat","A <b>farmer</b> grows crops."],
+ [3,"A baby sheep is called a ...","lamb",["calf","chick","cub"],"sheep","A baby sheep is a <b>lamb</b>."],
+ [3,"Which grain grows on a farm and is made into roti?","wheat",["stones","plastic","sand"],"wheat","Roti is made from <b>wheat</b> flour."]];
+const E1_FRUIT=[
+ [1,"Which one is a banana?","@banana:Banana",["@apple:Apple","@lemon:Lemon","@carrot:Carrot"],null,"This is a <b>banana</b>."],
+ [1,"Which one is a carrot?","@carrot:Carrot",["@banana:Banana","@apple:Apple","@peas:Peas"],null,"This is a <b>carrot</b>."],
+ [1,"What colour is a ripe banana?","yellow",["blue","black","purple"],"banana","A ripe banana is <b>yellow</b>."],
+ [2,"Which one is a vegetable?","@cauli:Cauliflower",["@apple:Apple","@banana:Banana","@lemon:Lemon"],null,"A <b>cauliflower</b> is a vegetable."],
+ [2,"Which one is a fruit?","@apple:Apple",["@carrot:Carrot","@spinach:Spinach","@peas:Peas"],null,"An <b>apple</b> is a fruit."],
+ [2,"A lemon tastes ...","sour",["sweet","salty","bitter"],"lemon","A lemon tastes <b>sour</b>."],
+ [3,"Which is a green leafy vegetable?","@spinach:Spinach",["@carrot:Carrot","@apple:Apple","@banana:Banana"],null,"<b>Spinach</b> is a leafy vegetable."],
+ [3,"Peas grow inside a ...","pod",["shell","box","nest"],"peas","Peas grow inside a <b>pod</b>."]];
+const E1_FOOD=[
+ [1,"Which meal do we eat in the morning?","breakfast",["dinner","supper"],"roti","We eat <b>breakfast</b> in the morning."],
+ [1,"Which meal do we eat at night?","dinner",["breakfast","lunch"],"moon","We eat <b>dinner</b> at night."],
+ [1,"Which food is healthy?","@banana:Banana",["@chips:Chips","@lollipop:Lollipop","@icecream:Ice cream"],null,"Fruits like a <b>banana</b> are healthy."],
+ [2,"What should we do before eating?","wash our hands",["play in mud","watch TV","run around"],"soap","We <b>wash our hands</b> before eating."],
+ [2,"Idli and dosa are made from ...","rice and urad dal",["sugar","milk","fruit"],"rice","Idli and dosa are made from <b>rice and urad dal</b>."],
+ [2,"Which drink helps us grow strong bones?","milk",["cola","coffee","tea"],"milk","<b>Milk</b> helps our bones grow."],
+ [3,"Why should we not waste food?","many people do not have enough food",["food grows back at once","it is fun","food is free"],"plate","Many people do <b>not have enough food</b>, so we take only what we can eat."],
+ [3,"Which is a junk food we should eat only sometimes?","chips",["dal","spinach","apple"],"chips","<b>Chips</b> are junk food."]];
+const E1_SEASON=[
+ [1,"How many main seasons are in the book's story?","four",["two","six","ten"],"sun","There are <b>four</b> seasons: summer, rainy, autumn and winter."],
+ [1,"We fly kites on windy days and eat mangoes in ...","summer",["winter"],"kite","Mangoes come in <b>summer</b>."],
+ [1,"We use an umbrella in the ...","rainy season",["summer","winter"],"umbrella","We need umbrellas in the <b>rainy season</b>."],
+ [2,"We drink hot soup and wear woollens in ...","winter",["summer","rainy season"],"sweater","It is cold in <b>winter</b>."],
+ [2,"Dry leaves fall from trees in ...","autumn",["summer","rainy season"],"leaf","Leaves fall in <b>autumn</b>."],
+ [3,"Which season comes after summer in India?","rainy season",["winter","autumn"],"rain","After summer the <b>rainy season</b> (monsoon) comes."],
+ [3,"In which season do frogs croak in ponds?","rainy season",["winter","summer"],"frog","Frogs croak happily in the <b>rainy season</b>."]];
+const E1_RAINBOW=[
+ [1,"When can we see a rainbow?","when the sun shines after rain",["at midnight","inside a cupboard"],"rainbow","We see a rainbow when the <b>sun shines after rain</b>."],
+ [1,"How many colours are in a rainbow?","seven",["three","five","ten"],"rainbow","A rainbow has <b>seven</b> colours."],
+ [2,"Which colour is at the top of a rainbow?","red",["violet","green","black"],"rainbow","<b>Red</b> is at the top."],
+ [2,"Which colour is NOT in a rainbow?","black",["red","green","blue"],"rainbow","There is <b>no black</b> in a rainbow."],
+ [2,"Mix yellow and blue. You get ...","green",["red","pink","black"],null,"Yellow + blue = <b>green</b>."],
+ [3,"Which colour comes just after yellow in a rainbow?","green",["red","violet","orange"],"rainbow","Red, orange, yellow, <b>green</b>, blue, indigo, violet."],
+ [3,"Mix red and yellow. You get ...","orange",["purple","green","blue"],null,"Red + yellow = <b>orange</b>."]];
+const E1_AAN=[
+ [1,"Choose: ___ apple","an",["a"],"apple","We say <b>an apple</b> because apple starts with a vowel sound."],
+ [1,"Choose: ___ ball","a",["an"],"ball","We say <b>a ball</b>."],
+ [1,"Choose: ___ egg","an",["a"],"eggs","We say <b>an egg</b>."],
+ [1,"Choose: ___ cat","a",["an"],"cat","We say <b>a cat</b>."],
+ [2,"Choose: ___ umbrella","an",["a"],"umbrella","We say <b>an umbrella</b>."],
+ [2,"Choose: ___ kite","a",["an"],"kite","We say <b>a kite</b>."],
+ [2,"Choose: ___ owl","an",["a"],"owl","We say <b>an owl</b>."],
+ [3,"Choose: ___ ice cream","an",["a"],"icecream","We say <b>an ice cream</b>."],
+ [3,"Choose: ___ elephant","an",["a"],"elephant","We say <b>an elephant</b>."],
+ [3,"Choose: ___ tiger","a",["an"],"tiger","We say <b>a tiger</b>."]];
+const E1_OPP=[
+ [1,"What is the opposite of BIG?","small",["tall","fat","happy"],null,"Big ↔ <b>small</b>"],
+ [1,"What is the opposite of HOT?","cold",["warm","wet","soft"],null,"Hot ↔ <b>cold</b>"],
+ [1,"What is the opposite of HAPPY?","sad",["glad","funny","kind"],"sad","Happy ↔ <b>sad</b>"],
+ [2,"What is the opposite of UP?","down",["over","top","high"],null,"Up ↔ <b>down</b>"],
+ [2,"What is the opposite of DAY?","night",["noon","sun","morning"],"moon","Day ↔ <b>night</b>"],
+ [2,"What is the opposite of OPEN?","close",["push","wide","door"],null,"Open ↔ <b>close</b>"],
+ [3,"What is the opposite of FAST?","slow",["quick","loud","near"],null,"Fast ↔ <b>slow</b>"],
+ [3,"What is the opposite of FULL?","empty",["heavy","big","more"],"cup","Full ↔ <b>empty</b>"],
+ [3,"What is the opposite of NEAR?","far",["close","next","here"],null,"Near ↔ <b>far</b>"]];
+const E1_RHYME=[
+ [1,"Which word rhymes with CAT?","hat",["dog","cup","sun"],"hat","Cat, <b>hat</b>."],
+ [1,"Which word rhymes with SUN?","bun",["moon","star","sky"],"sun","Sun, <b>bun</b>."],
+ [1,"Which word rhymes with BALL?","tall",["bat","bell","box"],"ball","Ball, <b>tall</b>."],
+ [2,"Which word rhymes with CAKE?","lake",["cook","cap","kite"],"cake","Cake, <b>lake</b>."],
+ [2,"Which word rhymes with TREE?","bee",["leaf","tray","toe"],"tree","Tree, <b>bee</b>."],
+ [3,"Which word rhymes with HANDS?","bands",["feet","hens","hats"],"hand","Hands, <b>bands</b>."],
+ [3,"Which word rhymes with RAIN?","train",["rice","road","run"],"train","Rain, <b>train</b>."]];
+
+/* ---------- Class 2 English (Mridang 2) ---------- */
+const E2_PICREAD=[
+ [1,"Where do we see doctors and nurses?","hospital",["bakery","zoo","park"],"hospital","At a <b>hospital</b>."],
+ [1,"Where do we see many wild animals in cages and enclosures?","zoo",["school","bank","kitchen"],"tiger","At a <b>zoo</b>."],
+ [2,"In a picture of a kitchen, which thing would you see?","@plate:Plate",["@slide:Slide","@tent:Tent","@rocket:Rocket"],null,"We see a <b>plate</b> in a kitchen."],
+ [2,"In a picture of a classroom, which thing would you see?","@book:Book",["@cow:Cow","@boat:Boat","@igloo:Igloo"],null,"We see <b>books</b> in a classroom."],
+ [3,"A picture shows children with umbrellas and puddles. What is the weather?","rainy",["sunny","snowy","windy and dry"],"umbrella","It is a <b>rainy</b> day."],
+ [3,"A picture shows a cake with candles and balloons. What is happening?","a birthday party",["a cricket match","a school test","a train journey"],"cake","It is a <b>birthday party</b>."]];
+const E2_FUN=[
+ [1,"Which game do we play with a bat and a ball?","cricket",["chess","carrom","kho-kho"],"ball","We play <b>cricket</b> with a bat and ball."],
+ [1,"Where do we swing and slide?","in a park",["in a kitchen","in a bank"],"slide","We swing and slide <b>in a park</b>."],
+ [2,"Which game is played on a board with black and white squares?","chess",["football","hide and seek","tag"],null,"<b>Chess</b> is a board game."],
+ [2,"Which one is an indoor game?","carrom",["football","kite flying","cycling"],null,"<b>Carrom</b> is played indoors."],
+ [3,"What should we do after playing outside?","wash our hands and feet",["eat without washing","sleep in muddy clothes"],"soap","We <b>wash our hands and feet</b>."],
+ [3,"Playing together and taking turns is called ...","sharing and fair play",["fighting","cheating","shouting"],"happy","<b>Sharing and fair play</b> make games fun."]];
+const E2_TRAVEL=[
+ [1,"Which one flies in the sky?","@aeroplane:Aeroplane",["@bus:Bus","@ship:Ship","@car:Car"],null,"An <b>aeroplane</b> flies."],
+ [1,"Which one sails on water?","@ship:Ship",["@train:Train","@bus:Bus","@bicycle:Bicycle"],null,"A <b>ship</b> sails on water."],
+ [1,"Which one runs on rails?","@train:Train",["@car:Car","@boat:Boat","@aeroplane:Aeroplane"],null,"A <b>train</b> runs on rails."],
+ [2,"Where do we get on a train?","railway station",["airport","bus stop","harbour"],"train","At the <b>railway station</b>."],
+ [2,"Where do aeroplanes land?","airport",["railway station","bus stop","park"],"aeroplane","At the <b>airport</b>."],
+ [3,"Which vehicle does not need fuel?","bicycle",["bus","car","aeroplane"],"bicycle","A <b>bicycle</b> runs on our leg power."],
+ [3,"When we visit grandparents in another town, we say goodbye and they say ...","come back soon",["go away","never come","stay outside"],"hand","They say <b>come back soon</b>."]];
+const E2_NAME=[
+ [1,"A person's name always starts with a ...","capital letter",["small letter","number","full stop"],"book","Names start with a <b>capital letter</b>."],
+ [1,"Which name is written correctly?","Ravi",["ravi","rAVI","r avi"],null,"<b>Ravi</b> starts with a capital R."],
+ [2,"Which one is a naming word for a person?","Meena",["run","happy","quickly"],"girl","<b>Meena</b> is a name of a person."],
+ [2,"Which place name is written correctly?","Chennai",["chennai","cHENNAI","chenNai"],null,"Place names start with a capital letter: <b>Chennai</b>."],
+ [3,"Fill in: 'My ___ is Arjun.'","name",["game","same","tame"],"boy","My <b>name</b> is Arjun."],
+ [3,"Which question asks for someone's name?","What is your name?",["How old are you?","Where do you live?","What is the time?"],"boy","<b>What is your name?</b>"]];
+const E2_DROPS=[
+ [1,"Should we leave the tap running while brushing?","no, turn it off",["yes, always"],"tap","<b>Turn off the tap</b> to save water."],
+ [1,"Little drops of water make a mighty ...","ocean",["mountain","forest","desert"],"river","Little drops make a mighty <b>ocean</b>."],
+ [2,"Which is a good way to save water?","use a bucket, not a hose, to wash a car",["leave taps open","throw water on the road"],"tap","Using a <b>bucket</b> saves water."],
+ [2,"Rain water can be collected and ...","used again",["thrown away","made dirty","sold to birds"],"rain","Rain water can be <b>used again</b>."],
+ [3,"A leaking tap wastes water. What should we do?","tell an adult to fix it",["ignore it","open it more","put a stone on it"],"tap","<b>Tell an adult</b> so it is fixed."],
+ [3,"Why must we save water?","clean water is limited",["water is endless","water is useless","fish do not need it"],"river","<b>Clean water is limited</b>, so we save it."]];
+const E2_PLURAL=[
+ [1,"One cat, two ...","cats",["cat","cates","caties"],"cat","One cat, two <b>cats</b>."],
+ [1,"One ball, three ...","balls",["ball","balles","ballz"],"ball","One ball, three <b>balls</b>."],
+ [2,"One box, two ...","boxes",["boxs","box","boxies"],null,"One box, two <b>boxes</b>."],
+ [2,"One bus, two ...","buses",["buss","bus","busies"],"bus","One bus, two <b>buses</b>."],
+ [3,"One child, many ...","children",["childs","childes","child"],"boy","One child, many <b>children</b>."],
+ [3,"One man, two ...","men",["mans","manes","man"],"boy","One man, two <b>men</b>."],
+ [3,"One baby, two ...","babies",["babys","babyes","baby"],"girl","One baby, two <b>babies</b>."]];
+const E2_VERB=[
+ [1,"Which one is an action word?","jump",["chair","red","book"],null,"<b>Jump</b> is something we do."],
+ [1,"Which one is an action word?","eat",["apple","happy","table"],null,"<b>Eat</b> is an action."],
+ [2,"Pick the action word: 'The dog runs fast.'","runs",["dog","fast","the"],"dog","<b>Runs</b> is the action word."],
+ [2,"Pick the action word: 'Mira sings a song.'","sings",["Mira","song","a"],"girl","<b>Sings</b> is the action word."],
+ [3,"Pick the describing word: 'The red kite flies high.'","red",["kite","flies","the"],"kite","<b>Red</b> describes the kite."],
+ [3,"Pick the describing word: 'It is a tall tree.'","tall",["tree","is","it"],"tree","<b>Tall</b> describes the tree."]];
+const E2_PRON=[
+ [1,"Ravi is a boy. ___ is my friend.","He",["She","It","They"],"boy","For a boy we say <b>he</b>."],
+ [1,"Anu is a girl. ___ likes to dance.","She",["He","It","They"],"girl","For a girl we say <b>she</b>."],
+ [2,"The cat is black. ___ drinks milk.","It",["He","She","We"],"cat","For an animal or thing we say <b>it</b>."],
+ [2,"Leo and Nila are friends. ___ play together.","They",["He","She","It"],"happy","For two or more we say <b>they</b>."],
+ [3,"Mum and I went to the shop. ___ bought rice.","We",["They","He","It"],"shop","Mum and I = <b>we</b>."]];
+
+/* ---------- Class 3 English (Santoor) ---------- */
+const E3_COLOURS=[
+ [1,"Which word starts with 'gr' like GRASS?","green",["blue","yellow","pink"],null,"<b>Gr</b>een starts with gr."],
+ [1,"Which word starts with 'cr' like CRAB?","crow",["cow","car","cat"],"crow","<b>Cr</b>ow starts with cr."],
+ [2,"Which word starts with 'dr'?","drum",["door","duck","dog"],null,"<b>Dr</b>um starts with dr."],
+ [2,"Which word starts with 'pr'?","prize",["pin","pot","pig"],"giftbox","<b>Pr</b>ize starts with pr."],
+ [2,"Grass is green and the sky is ...","blue",["red","black","brown"],"cloud","The sky is <b>blue</b>."],
+ [3,"Pick the action word: 'Nila paints a picture.'","paints",["Nila","picture","a"],"girl","<b>Paints</b> is the action word."],
+ [3,"Which word starts with 'tr'?","train",["tap","ten","tub"],"train","<b>Tr</b>ain starts with tr."]];
+const E3_FRIENDS=[
+ [1,"Which sentence asks a question?","Where is Moti?",["Moti is a dog.","Badal plays.","The sky is blue."],"dog","A question ends with <b>?</b>"],
+ [1,"Which mark comes at the end of 'I like my friend'?",".",["?","!",","],null,"A telling sentence ends with a <b>full stop (.)</b>."],
+ [2,"Which mark comes at the end of 'Will you play with me'?","?",[".",",","!"],null,"A question ends with a <b>question mark (?)</b>."],
+ [2,"A good friend ...","shares and helps",["breaks your toys","laughs at you","never talks"],"happy","A good friend <b>shares and helps</b>."],
+ [3,"Choose: Badal has ___ umbrella.","an",["a"],"umbrella","<b>An</b> umbrella."],
+ [3,"Choose: Moti is ___ dog.","a",["an"],"dog","<b>A</b> dog."]];
+const E3_GARDEN=[
+ [1,"Join with 'and': 'I see a bee. I see a butterfly.'","I see a bee and a butterfly.",["I see and a bee butterfly.","Bee and I see butterfly."],"bee","<b>I see a bee and a butterfly.</b>"],
+ [2,"Which one is a naming word?","garden",["grow","green","gently"],"flower","<b>Garden</b> is a naming word."],
+ [2,"Which one is an action word?","water",["flower","soil","pot"],"tap","We <b>water</b> the plants."],
+ [3,"One toy, many ...","toys",["toyes","toies","toy"],"teddy","Toy → <b>toys</b>."],
+ [3,"Which word describes a teddy bear?","soft",["run","sing","table"],"teddy","A teddy is <b>soft</b>."],
+ [3,"Which word describes a toy car?","shiny",["drive","ate","garden"],"toycar","<b>Shiny</b> describes the car."]];
+const E3_BOATS=[
+ [1,"The boat is ___ the water.","on",["under","in"],"boat","The boat floats <b>on</b> the water."],
+ [1,"The fish swims ___ the water.","in",["on","above"],"fish","The fish swims <b>in</b> the water."],
+ [2,"We make paper boats from ...","paper",["stone","wood only","glass"],"boat","We fold <b>paper</b> to make a boat."],
+ [2,"Ravi made a boat. ___ put it in the water.","He",["She","It","They"],"boy","<b>He</b> put it in the water."],
+ [3,"The cat sleeps ___ the table.","under",["on","in"],"cat","The cat is <b>under</b> the table."],
+ [3,"Leo and Mira raced their boats. ___ were happy.","They",["He","She","It"],"boat","<b>They</b> were happy."]];
+const E3_LADDOO=[
+ [1,"Which word starts with 'cl'?","clock",["cot","cake","cup"],"clock","<b>Cl</b>ock starts with cl."],
+ [1,"Which word starts with 'pl'?","plate",["pot","pen","pin"],"plate","<b>Pl</b>ate starts with pl."],
+ [2,"Which word starts with 'bl'?","blue",["bus","bat","book"],null,"<b>Bl</b>ue starts with bl."],
+ [2,"Which word describes a laddoo?","sweet",["sour","salty","bitter"],"cake","A laddoo is <b>sweet</b>."],
+ [3,"Pick the describing word: 'a big round laddoo'","round",["laddoo","a","eat"],"cake","<b>Round</b> (and big) describe the laddoo."]];
+const E3_THANK=[
+ [1,"Choose: The sun ___ bright.","is",["are"],"sun","One thing: <b>is</b>."],
+ [1,"Choose: The birds ___ singing.","are",["is"],"bird","Many: <b>are</b>."],
+ [2,"Choose: My mother ___ kind.","is",["are"],"girl","One person: <b>is</b>."],
+ [2,"What is the opposite of DARK?","light",["black","night","deep"],"bulb","Dark ↔ <b>light</b>"],
+ [3,"What is the opposite of GIVE?","take",["get","bring","keep"],"hand","Give ↔ <b>take</b>"],
+ [3,"We say thank you for food, family and ...","friends",["fights","mess","noise"],"happy","We are thankful for <b>friends</b> too."]];
+const E3_WISH=[
+ [1,"Join with 'but': 'I want to play. It is raining.'","I want to play but it is raining.",["I want but to play it raining.","It is but I raining play."],"rain","We use <b>but</b> for opposite ideas."],
+ [2,"Which word joins two ideas that go together?","and",["but","or not","no"],null,"<b>And</b> joins ideas that go together."],
+ [2,"Which word describes a person?","kind",["table","run","sky"],"happy","<b>Kind</b> describes a person."],
+ [3,"Which word describes a person?","brave",["window","jumped","ten"],"boy","<b>Brave</b> describes a person."],
+ [3,"Choose: Madhu wished for ___ orange kite.","an",["a"],"kite","<b>An</b> orange kite."]];
+const E3_NIGHT=[
+ [1,"Which word starts with 'st'?","star",["sun","sky","sea"],"star","<b>St</b>ar starts with st."],
+ [1,"Which word starts with 'sk'?","sky",["sun","sit","sea"],"cloud","<b>Sk</b>y starts with sk."],
+ [2,"Which word starts with 'sp'?","spoon",["soap","sun","sock"],null,"<b>Sp</b>oon starts with sp."],
+ [2,"What do we see in the sky at night?","@moon:Moon",["@sun:Sun","@rainbow:Rainbow","@kite:Kite"],null,"We see the <b>moon</b> and stars."],
+ [3,"'Moon' and 'moonlight' share the root word ...","moon",["light","night","noon"],"moon","<b>Moon</b> is the root word."],
+ [3,"Which word starts with 'sw'?","swing",["sing","sun","sea"],null,"<b>Sw</b>ing starts with sw."]];
+const E3_MOON=[
+ [1,"The moon is near. Point to it: 'The moon is up ___.'","there",["here"],"moon","Far away = <b>there</b>."],
+ [1,"Your book is in your hand: 'My book is ___.'","here",["there"],"book","Close to me = <b>here</b>."],
+ [2,"Chandrayaan is India's mission to the ...","moon",["sun","sea","mountain"],"rocket","<b>Chandrayaan</b> went to the moon."],
+ [2,"Choose: ___ astronaut","an",["a"],"astronaut","<b>An</b> astronaut: 'astronaut' begins with a vowel sound."],
+ [3,"Choose: ___ hour","an",["a"],"clock","<b>An</b> hour: the h is silent, so it begins with a vowel sound."],
+ [3,"Choose: ___ uniform","a",["an"],"tshirt","<b>A</b> uniform: it begins with a 'you' sound."],
+ [3,"Which Indian space group sent Chandrayaan?","ISRO",["NASA","a bank","the railways"],"rocket","<b>ISRO</b> sent Chandrayaan."]];
+
+/* ---------- Class 3 EVS (Our Wondrous World) ---------- */
+const V3_FAMILY=[
+ [1,"Your father's mother is your ...","grandmother",["aunt","sister","cousin"],"girl","Your father's mother is your <b>grandmother</b>."],
+ [1,"Your mother's brother is your ...","uncle",["cousin","grandfather","nephew"],"boy","Your mother's brother is your <b>uncle</b>."],
+ [2,"A family where grandparents, uncles and cousins live together is a ...","joint family",["small family","school","club"],"house","That is a <b>joint family</b>."],
+ [2,"How do we help at home?","set the table and keep our things tidy",["throw toys around","leave lights on","waste water"],"house","We <b>set the table and keep things tidy</b>."],
+ [3,"Your uncle's children are your ...","cousins",["nephews","grandparents","aunts"],"happy","They are your <b>cousins</b>."],
+ [3,"Friends help each other, share and ...","listen to each other",["fight daily","tell lies","break things"],"happy","Good friends <b>listen to each other</b>."]];
+const V3_MELA=[
+ [1,"At a mela we can ride a ...","giant wheel",["rocket","submarine","tractor"],"cake","We ride a <b>giant wheel</b> at a mela."],
+ [2,"At a mela, where should you go if you get lost?","to a helper or the police booth",["out of the mela alone","into the crowd","to a stranger's car"],"police","Go to a <b>helper or the police booth</b>."],
+ [2,"Clay pots at a mela are made by a ...","potter",["tailor","cobbler","barber"],"pot","A <b>potter</b> makes clay pots."],
+ [3,"Bangles and toys are sold at ...","stalls",["hospitals","schools","banks"],"shop","They are sold at <b>stalls</b>."],
+ [3,"How can we keep a mela clean?","put litter in the dustbin",["throw wrappers anywhere","spit on the ground","break the stalls"],"bin","Put litter in the <b>dustbin</b>."]];
+const V3_FEST=[
+ [1,"Which festival do we light diyas for?","Deepavali",["Pongal","Holi","Christmas"],"diya","We light diyas on <b>Deepavali</b>."],
+ [1,"Which festival is the harvest festival of Tamil Nadu?","Pongal",["Christmas","Eid","Holi"],"pot","<b>Pongal</b> is Tamil Nadu's harvest festival."],
+ [2,"Which festival is played with colours?","Holi",["Pongal","Onam","Diwali"],"rainbow","<b>Holi</b> is the festival of colours."],
+ [2,"Christmas is celebrated on ...","25 December",["15 August","1 January","26 January"],"star","Christmas is on <b>25 December</b>."],
+ [3,"Which festival of Kerala has a flower carpet called pookalam?","Onam",["Baisakhi","Bihu","Lohri"],"flower","<b>Onam</b> has a pookalam."],
+ [3,"Eid is celebrated by sharing sweets called ...","sevaiyan",["pongal","modak","cake only"],"cake","People share <b>sevaiyan</b> on Eid."]];
+const V3_PLANTS=[
+ [1,"Which part of a plant is under the soil?","roots",["flower","leaf","fruit"],"plant","The <b>roots</b> are under the soil."],
+ [1,"Which part of the plant makes food?","leaves",["roots","stem","seeds"],"leaf","<b>Leaves</b> make food using sunlight."],
+ [2,"A very big plant with a thick, hard stem is a ...","tree",["herb","grass","creeper"],"tree","A <b>tree</b> has a thick, woody trunk."],
+ [2,"A plant that climbs up a wall or stick is a ...","climber",["tree","shrub","herb"],"plant","A <b>climber</b> needs support."],
+ [3,"A small bushy plant, like a rose plant, is a ...","shrub",["tree","climber","grass"],"flower","A rose plant is a <b>shrub</b>."],
+ [3,"What do plants need to grow?","water, sunlight and air",["only stones","only darkness","only plastic"],"sprout","Plants need <b>water, sunlight and air</b>."]];
+const V3_TOGETHER=[
+ [1,"Where does a bird build its home?","@nest:Nest",["@hive:Hive","@kennel:Kennel","@igloo:Igloo"],null,"Birds build a <b>nest</b>, often on trees."],
+ [1,"Bees make honey from the juice of ...","flowers",["stones","leaves only","sand"],"bee","Bees take nectar from <b>flowers</b>."],
+ [2,"Trees give birds ...","shelter and food",["homework","toys","shoes"],"tree","Trees give birds <b>shelter and food</b>."],
+ [2,"Bees carry pollen and help flowers to make ...","fruits and seeds",["clouds","rocks","plastic"],"bee","Bees help flowers make <b>fruits and seeds</b>."],
+ [3,"Squirrels bury nuts and some grow into ...","new trees",["houses","cars","rivers"],"squirrel","Some buried nuts grow into <b>new trees</b>."]];
+const V3_HARMONY=[
+ [1,"Should we throw stones at animals?","no, we should be kind",["yes, for fun"],"dog","We should <b>be kind</b> to animals."],
+ [2,"How can we help birds in hot summer?","keep a bowl of water outside",["chase them","cut their trees","shout at them"],"bird","Keep a <b>bowl of water</b> for birds."],
+ [2,"Cutting many trees is bad because ...","animals lose their homes",["trees grow faster","air becomes cleaner","it rains more"],"tree","<b>Animals lose their homes</b>."],
+ [3,"Living in harmony with nature means ...","living together without harming",["owning all animals","cutting all forests","wasting water"],"earth","It means <b>living together without harming</b>."]];
+const V3_WATER=[
+ [1,"Where do we get water from?","rain, rivers and wells",["shops only","the moon","stones"],"rain","We get water from <b>rain, rivers and wells</b>."],
+ [1,"Can we drink dirty pond water directly?","no, it must be cleaned first",["yes, always"],"tap","Water must be <b>cleaned</b> before drinking."],
+ [2,"How can we make water safe to drink at home?","boil it or filter it",["add mud","add salt only","leave it open"],"pot","<b>Boil or filter</b> water."],
+ [2,"Collecting and storing rain water is called ...","rainwater harvesting",["water wasting","snow making","cloud washing"],"rain","It is <b>rainwater harvesting</b>."],
+ [3,"Why is water called a precious gift?","all living things need it to live",["it is coloured","it is heavy","it is noisy"],"river","<b>All living things need water</b>."]];
+const V3_FOOD=[
+ [1,"Which food comes from animals?","milk",["rice","spinach","apple"],"milk","<b>Milk</b> comes from cows and goats."],
+ [1,"Which food comes from plants?","rice",["eggs","milk","honey"],"rice","<b>Rice</b> comes from a plant."],
+ [2,"Which food gives us energy to play?","rice and roti",["chips","cola","sweets only"],"roti","<b>Rice and roti</b> give energy."],
+ [2,"Which food helps us grow and repair our body?","dal and pulses",["sugar","chips","jam"],"pot","<b>Dal and pulses</b> help us grow."],
+ [3,"Which part of the plant do we eat in a carrot?","root",["leaf","flower","stem"],"carrot","We eat the <b>root</b> of a carrot."],
+ [3,"Which part do we eat in spinach?","leaf",["root","fruit","seed"],"spinach","We eat the <b>leaves</b> of spinach."]];
+const V3_HEALTH=[
+ [1,"How many times a day should we brush our teeth?","two times",["never","once a week","ten times"],"toothbrush","Brush <b>two times</b> a day."],
+ [1,"Playing outside every day keeps us ...","fit and happy",["tired and sick","sad","lazy"],"ball","Play keeps us <b>fit and happy</b>."],
+ [2,"How many hours should a child sleep at night?","about 9 to 11 hours",["2 hours","no sleep","1 hour"],"bed","Children need about <b>9 to 11 hours</b> of sleep."],
+ [2,"When we cough or sneeze, we should ...","cover our mouth and nose",["sneeze on others","shout","run"],"nose","<b>Cover your mouth and nose</b>."],
+ [3,"Feeling happy is part of staying healthy. What helps?","talking to family and friends",["staying alone all day","being angry","not sleeping"],"happy","<b>Talking to family and friends</b> helps."]];
+const V3_THINGS=[
+ [1,"Which thing is made of wood?","@chair:Chair",["@cup:Cup","@bottle:Bottle","@pin:Pin"].filter(x=>D[x.slice(1).split(":")[0]]),null,"Many <b>chairs</b> are made of wood."],
+ [1,"Which thing is made of glass?","a window pane",["a pillow","a sweater","a book"],"house","A <b>window pane</b> is glass."],
+ [2,"Which material is soft and keeps us warm?","wool",["iron","stone","glass"],"wool","<b>Wool</b> is soft and warm."],
+ [2,"Which material is strong and is used to make nails?","iron",["paper","cotton","rubber"],"hammer","Nails are made of <b>iron</b>."],
+ [3,"Rubber is used to make tyres because it is ...","bendy and strong",["see-through","sweet","made of paper"],"car","Rubber is <b>bendy and strong</b>."]];
+const V3_MAKE=[
+ [1,"A potter makes pots from ...","clay",["glass","iron","cotton"],"pot","A potter uses <b>clay</b>."],
+ [1,"A carpenter makes things from ...","wood",["clay","milk","wool"],"chair","A carpenter uses <b>wood</b>."],
+ [2,"A weaver makes ...","cloth",["shoes","bread","houses"],"tshirt","A weaver makes <b>cloth</b>."],
+ [2,"Clothes are stitched by a ...","tailor",["cobbler","farmer","driver"],"tshirt","A <b>tailor</b> stitches clothes."],
+ [3,"Old newspaper can be made into ...","paper bags",["milk","glass","stones"],"book","Old newspaper can make <b>paper bags</b>."]];
+const V3_WASTE=[
+ [1,"Where should we throw a banana peel?","in the dustbin",["on the road","in the river","under the bench"],"bin","Throw it <b>in the dustbin</b>."],
+ [1,"Which bin is for wet waste like peels and leftover food?","the green bin",["the blue bin"],"bin","Wet waste goes in the <b>green bin</b>."],
+ [2,"Which bin is for dry waste like paper and plastic?","the blue bin",["the green bin"],"bin","Dry waste goes in the <b>blue bin</b>."],
+ [2,"Peels and leftover food can be turned into ...","compost for plants",["plastic","glass","toys"],"plant","Wet waste makes <b>compost</b>."],
+ [3,"Reduce, reuse and ...","recycle",["refuse to eat","remove trees","run"],"bin","<b>Reduce, reuse, recycle.</b>"],
+ [3,"Why should we carry a cloth bag to the shop?","to use less plastic",["to look funny","because shops are closed","to carry water"],"shop","A cloth bag means <b>less plastic</b>."]];
+
+/* ---------- the three Class sections ---------- */
+(function(){
+  const i=SUBJECTS.findIndex(s=>s.id==="c12");const old=i>=0?SUBJECTS[i].units:[];
+  const keep=(id,g)=>{const u=old.find(x=>x.id===id);return u?Object.assign({},u,g?{group:g}:{}):null;};
+  const JM1="NCERT · Joyful Mathematics (Class 1)",JM2="NCERT · Joyful Mathematics (Class 2)",MM3="NCERT · Maths Mela (Class 3)";
+  const MR1="NCERT · Mridang (Class 1 English)",MR2="NCERT · Mridang (Class 2 English)",SN3="NCERT · Santoor (Class 3 English)",OW3="NCERT · Our Wondrous World (Class 3 EVS)";
+  const G1="Class 1 grammar practice",G2="Class 2 grammar practice",EV2="EVS from CBSE schools (Class 1–2)";
+  const U=(group,id,t,art,ref,gen)=>({group,id,t,art,ref,gen});
+  const C1={id:"c1",name:"Class 1",lang:"en",color:"#f08c00",art:"kite",book:"Class 1 from NCERT Joyful Mathematics 1 and Mridang 1, chapter by chapter. Our own questions.",units:[
+    U(JM1,"c1m1","1. Finding the Furry Cat: Where Is It?","cat","Ch 1 · on, under, near, far",ZMIX(zPos,mBigSmall,mSort)),
+    U(JM1,"c1m2","2. What Is Long? What Is Round?","ball","Ch 2 · shapes",ZSHAPE("mix")),
+    U(JM1,"c1m3","3. Mango Treat: Numbers 1 to 9","apple","Ch 3 · count and compare",ZCOUNT(1,9)),
+    U(JM1,"c1m4","4. Making 10: Numbers 10 to 20","star","Ch 4 · make 10, tens and ones",ZMIX(ZMAKE10,mTens(10,20),ZCOUNT(10,20))),
+    U(JM1,"c1m5","5. How Many? Add and Take Away","duck","Ch 5 · within 9",ZMIX(mAdd,mSub)),
+    U(JM1,"c1m6","6. Vegetable Farm: Add and Subtract to 20","carrot","Ch 6 · within 20",ZMIX(ZAS("+",1,20),ZAS("-",1,20))),
+    U(JM1,"c1m7","7. Lina's Family: Long, Heavy, Far","elephant","Ch 7 · measurement",ZMIX(FQ("z1meas",Z_MEAS1),mPair("long"),mPair("tall"))),
+    U(JM1,"c1m8","8. Fun with Numbers: 21 to 99","ladder","Ch 8 · read, compare, order",ZMIX(mSeq(21,99),mGtLt(21,99),mOrder(21,99),mSkip(10))),
+    U(JM1,"c1m9","9. Utsav: Patterns","diya","Ch 9 · shape and number patterns",ZMIX(mPattern,Z_PATNUM)),
+    U(JM1,"c1m10","10. How Do I Spend My Day? Time","clock","Ch 10 · day, week, clock",ZMIX(FQ("z1day",Z_DAY),mDays,mMonths,mClock)),
+    U(JM1,"c1m11","11. How Many Times? Groups","cake","Ch 11 · repeated adding",ZTIMES([2,3,5])),
+    U(JM1,"c1m12","12. How Much Can We Spend? Money to ₹20","shop","Ch 12 · coins and notes",ZMONEY(20)),
+    U(JM1,"c1m13","13. So Many Toys: Picture Data","teddy","Ch 13 · data handling",mGraph),
+    keep("hands",MR1)||U(MR1,"hands","Two Little Hands","hand","Unit 1",FQ("e1h",E1_GREET)),
+    U(MR1,"c1e2","Greetings","hand","Unit 1: My Family and Me",FQ("e1gr",E1_GREET)),
+    U(MR1,"c1e3","Picture Time","cow","Unit 2: Life Around Us",FQ("e1pic",E1_PIC)),
+    keep("capseller",MR1),
+    U(MR1,"c1e5","A Farm","hen","Unit 2: Life Around Us",FQ("e1farm",E1_FARM)),
+    U(MR1,"c1e6","Fun with Pictures: Fruits and Vegetables","banana","Unit 3: Food",FQ("e1fr",E1_FRUIT)),
+    U(MR1,"c1e7","The Food We Eat","roti","Unit 3: Food",FQ("e1food",E1_FOOD)),
+    U(MR1,"c1e8","The Four Seasons","umbrella","Unit 4: Seasons",FQ("e1sea",E1_SEASON)),
+    U(MR1,"c1e9","Anandi's Rainbow","rainbow","Unit 4: Seasons",FQ("e1rb",E1_RAINBOW)),
+    U(G1,"c1g1","A or An","apple","Articles",FQ("e1aan",E1_AAN)),
+    U(G1,"c1g2","Opposites","sun","Opposite words",FQ("e1opp",E1_OPP)),
+    U(G1,"c1g3","Rhyming Words","hat","Rhymes",FQ("e1rh",E1_RHYME)),
+    keep("seasons",EV2)].filter(Boolean)};
+  const C2={id:"c2",name:"Class 2",lang:"en",color:"#e8590c",art:"bicycle",book:"Class 2 from NCERT Joyful Mathematics 2 and Mridang 2, chapter by chapter, plus EVS topics from CBSE schools. Our own questions.",units:[
+    U(JM2,"c2m1","1. A Day at the Beach: Counting in Tens","fish","Ch 1 · tens and ones to 99",ZMIX(mTens(10,99),mSkip(10),ZPV(10,99))),
+    U(JM2,"c2m2","2. Fun with Numbers: 1 to 100","ladder","Ch 2 · order, greatest, smallest",ZMIX(mOrder(1,99),ZDIGITS(),mMissing(1,100))),
+    U(JM2,"c2m3","3. Shapes Around Us: 3D Shapes","box","Ch 3 · faces and corners",ZSHAPE("3d")),
+    U(JM2,"c2m4","4. Shadow Story: 2D Shapes","tree","Ch 4 · sides, corners, shadows",ZMIX(ZSHAPE("2d"),zShadow)),
+    U(JM2,"c2m5","5. Playing with Lines","pen","Ch 5 · straight and curved",zLines),
+    U(JM2,"c2m6","6. Decoration for Festival: Add and Subtract","diya","Ch 6 · 2-digit numbers",ZMIX(ZAS("+",10,99),ZAS("-",10,99))),
+    U(JM2,"c2m7","7. Rani's Gift: Measurement","cup","Ch 7 · length, weight, capacity",ZMIX(FQ("z2meas",Z_MEAS1),mPair("long"))),
+    U(JM2,"c2m8","8. Grouping and Sharing","lollipop","Ch 8 · times and sharing",ZMIX(ZTIMES([2,3,4,5]),ZSHARE(5))),
+    U(JM2,"c2m9","9. Which Season Is It? Time","umbrella","Ch 9 · seasons, calendar, clock",ZMIX(FQ("z2sea",Z_SEASON),mMonths,mDays,ZCLOCK())),
+    U(JM2,"c2m10","10. Fun at the Fair: Money to ₹100","shop","Ch 10 · notes and coins",ZMONEY(100)),
+    U(JM2,"c2m11","11. Data Handling","calendar","Ch 11 · tables",ZMIX(ZTABLE(),mGraph)),
+    keep("bike",MR2),
+    U(MR2,"c2e2","Picture Reading","book","Unit 1: Fun with Friends",FQ("e2pr",E2_PICREAD)),
+    U(MR2,"c2e3","It Is Fun: Games We Play","ball","Unit 2: Welcome to My World",FQ("e2fun",E2_FUN)),
+    keep("touch",MR2),
+    U(MR2,"c2e5","Come Back Soon: Going Places","train","Unit 3: Going Places",FQ("e2tr",E2_TRAVEL)),
+    keep("town",MR2),
+    keep("clouds",MR2),
+    U(MR2,"c2e8","My Name","boy","Unit 4: Life Around Us",FQ("e2nm",E2_NAME)),
+    keep("crow",MR2),
+    U(MR2,"c2e10","Little Drops of Water","tap","Unit 5: Harmony",FQ("e2dr",E2_DROPS)),
+    keep("indians",MR2),
+    keep("naming",G2),keep("isare",G2),keep("order",G2),keep("gender",G2),
+    U(G2,"c2g5","One and Many","cat","Singular and plural",FQ("e2pl",E2_PLURAL)),
+    U(G2,"c2g6","Action and Describing Words","kite","Verbs and adjectives",FQ("e2vb",E2_VERB)),
+    U(G2,"c2g7","He, She, It, They","girl","Pronouns",FQ("e2pn",E2_PRON)),
+    ...["comm","timedir","sky","foodgrp","houses","fabric","waterw","bones","celebrate"].map(id=>keep(id,EV2))].filter(Boolean)};
+  const C3={id:"c3",name:"Class 3",lang:"en",color:"#7048e8",art:"rocket",book:"Class 3 from NCERT Maths Mela, Santoor and Our Wondrous World, chapter by chapter. Our own questions.",units:[
+    U(MM3,"c3m1","1. What's in a Name? Tally and Place Value","pen","Ch 1 · letters, tally, numbers to 99",ZMIX(zNameQ,zTallyQ,ZPV(10,99))),
+    U(MM3,"c3m2","2. Toy Joy: 2D and 3D Shapes","teddy","Ch 2 · faces of solids",ZSHAPE("mix")),
+    U(MM3,"c3m3","3. Double Century: Numbers to 200","ladder","Ch 3 · number line, place value",ZMIX(ZLINE(1,200,1),ZPV(100,200),mSeq(100,200))),
+    U(MM3,"c3m4","4. Vacation with My Nani-Maa: Add and Subtract","train","Ch 4 · to 200",ZMIX(ZAS("+",20,200),ZAS("-",20,200))),
+    U(MM3,"c3m5","5. Fun with Shapes","star","Ch 5 · sides and corners",ZSHAPE("2d")),
+    U(MM3,"c3m6","6. House of Hundreds I: Numbers to 500","house","Ch 6 · compare and order",ZMIX(mGtLt(100,500),mOrder(100,500),ZLINE(100,500,10))),
+    U(MM3,"c3m7","7. Raksha Bandhan: Tables and Sharing","giftbox","Ch 7 · ×2, ×3, ×4, ×5, ×10 and ÷",ZMIX(ZTIMES([2,3,4,5,10]),ZSHARE(10))),
+    U(MM3,"c3m8","8. Fair Share: Halves and Quarters","pie","Ch 8 · fractions",ZFRAC()),
+    U(MM3,"c3m9","9. House of Hundreds II: Numbers to 1000","house","Ch 9 · place value to 1000",ZMIX(ZPV(100,999),ZLINE(100,1000,100),mGtLt(500,999))),
+    U(MM3,"c3m10","10. Fun at Class Party: Length","pen","Ch 10 · cm and m",FQ("z3u",Z_UNITS.filter(r=>/length|metre|centimetre|ribbon|classroom|pencil/i.test(r[1])))),
+    U(MM3,"c3m11","11. Filling and Lifting: Weight and Capacity","cup","Ch 11 · kg, g, L, mL",FQ("z3w",Z_UNITS.filter(r=>!/length|metre|centimetre|ribbon|classroom|pencil/i.test(r[1])))),
+    U(MM3,"c3m12","12. Give and Take: Add, Subtract and Money","shop","Ch 12 · 3-digit numbers, money",ZMIX(ZAS("+",100,999),ZAS("-",100,999),ZMONEY(100))),
+    U(MM3,"c3m13","13. Time Goes On","clock","Ch 13 · clock and calendar",ZCLOCK()),
+    U(MM3,"c3m14","14. The Surajkund Fair: Symmetry and Patterns","flower","Ch 14 · symmetry",ZMIX(zSym,mPattern,Z_PATNUM)),
+    U(SN3,"c3e1","1. Colours","rainbow","Unit 1 · gr, cr, dr, pr",FQ("e3col",E3_COLOURS)),
+    U(SN3,"c3e2","2–3. Badal and Moti, Best Friends","dog","Unit 1 · . ? and a/an",FQ("e3fr",E3_FRIENDS)),
+    U(SN3,"c3e3","4–5. Out in the Garden, Talking Toys","flower","Unit 2 · and, nouns, plurals",FQ("e3gd",E3_GARDEN)),
+    U(SN3,"c3e4","6. Paper Boats","boat","Unit 2 · in, on, under, pronouns",ZMIX(FQ("e3bt",E3_BOATS),zPos)),
+    U(SN3,"c3e5","7. The Big Laddoo","cake","Unit 3 · cl, pl, bl",FQ("e3ld",E3_LADDOO)),
+    U(SN3,"c3e6","8. Thank God","sun","Unit 3 · is, are, opposites",FQ("e3tg",E3_THANK)),
+    U(SN3,"c3e7","9. Madhu's Wish","kite","Unit 3 · and, but",FQ("e3mw",E3_WISH)),
+    U(SN3,"c3e8","10. Night","moon","Unit 4 · sp, sk, st",FQ("e3nt",E3_NIGHT)),
+    U(SN3,"c3e9","11–12. Chanda Mama, Chandrayaan","rocket","Unit 4 · here, there, a/an",FQ("e3mn",E3_MOON)),
+    U(OW3,"c3v1","1. Family and Friends","house","Unit 1",FQ("v3fam",V3_FAMILY)),
+    U(OW3,"c3v2","2. Going to the Mela","shop","Unit 1",FQ("v3mel",V3_MELA)),
+    U(OW3,"c3v3","3. Celebrating Festivals","diya","Unit 1",FQ("v3fes",V3_FEST)),
+    U(OW3,"c3v4","4. Getting to Know Plants","plant","Unit 2",FQ("v3pl",V3_PLANTS)),
+    U(OW3,"c3v5","5. Plants and Animals Live Together","nest","Unit 2",FQ("v3tg",V3_TOGETHER)),
+    U(OW3,"c3v6","6. Living in Harmony","earth","Unit 2",FQ("v3hm",V3_HARMONY)),
+    U(OW3,"c3v7","7. Water: A Precious Gift","tap","Unit 3",FQ("v3wt",V3_WATER)),
+    U(OW3,"c3v8","8. Food We Eat","rice","Unit 3",FQ("v3fd",V3_FOOD)),
+    U(OW3,"c3v9","9. Staying Healthy and Happy","toothbrush","Unit 3",FQ("v3hl",V3_HEALTH)),
+    U(OW3,"c3v10","10. This World of Things","chair","Unit 4",FQ("v3th",V3_THINGS)),
+    U(OW3,"c3v11","11. Making Things","pot","Unit 4",FQ("v3mk",V3_MAKE)),
+    U(OW3,"c3v12","12. Taking Charge of Waste","bin","Unit 4",FQ("v3ws",V3_WASTE))]};
+  if(i>=0)SUBJECTS.splice(i,1,C1,C2,C3);else SUBJECTS.push(C1,C2,C3);
 })();
 
 /* ===================== v5.2 =====================
